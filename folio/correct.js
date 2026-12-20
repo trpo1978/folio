@@ -94,15 +94,17 @@ function historical(volume){
 // Periodical names (Bluebook table T13): abbreviate listed words, use "&" for "and",
 // omit "a", "at", "in", "of" and "the", and close up adjacent single capitals
 // ("N.Y. U." -> "N.Y.U.", "J. L." -> "J.L."). Proper names not in the table stay as written.
-function journalName(name){
+function journalName(name,keepSmallWords=false){
   const dict=abbreviations.journals;
   let text=name;
   for(const [phrase,abbr] of Object.entries(abbreviations.journalPhrases||{}))text=text.split(phrase).join(abbr);
   const known=new Set(Object.values(dict).map(straight));
   const out=[];
   for(const w of text.split(/\s+/)){
-    if(/^(?:a|at|in|of|the|The)$/.test(w)&&out.length)continue;
-    if(/^The$/.test(w))continue;
+    if(!keepSmallWords){
+      if(/^(?:a|at|in|of|the|The)$/.test(w)&&out.length)continue;
+      if(/^The$/.test(w))continue;
+    } else if(/^(?:a|at|in|of|the|on|for)$/.test(w)){out.push(w);continue;}
     const key=straight(w);
     if(Object.hasOwn(dict,key))out.push(dict[key]);
     else if(known.has(key)||/^\p{Lu}/u.test(w)||/^(?:&|\d+d|\d+th)$/u.test(w))out.push(w);
@@ -162,7 +164,7 @@ function newspaper(x,ends){
   const names=Object.keys(abbreviations.newspapers).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
   const month='(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\.?';
   const page='[A-Z]?\\d+[A-Z]?(?:\\s*[-–]\\s*[A-Z]?\\d+[A-Z]?)?';
-  const re=new RegExp('^(.{3,300}?),\\s+('+names.join('|')+')(?:,\\s+|\\s+\\()('+month+'\\s+\\d{1,2},\\s+\\d{4})\\)?(?:,\\s+at\\s+'+page+'(?:,\\s*'+page+')*)?(?:,\\s+(?:https?:\\/\\/|www\\.)\\S+?)?(?=$|;|\\.(?:\\s|$)|\\s+\\()','u');
+  const re=new RegExp('^(.{3,300}?),\\s+('+names.join('|')+')(?:,\\s+|\\s+\\()((?:'+month+'\\s+(?:\\d{1,2},\\s+)?|(?:Spring|Summer|Fall|Autumn|Winter)\\s+)\\d{4})\\)?(?:,\\s+at\\s+'+page+'(?:,\\s*'+page+')*)?(?:,\\s+(?:https?:\\/\\/|www\\.)\\S+?)?(?=$|;|\\.(?:\\s|$)|\\s+\\()','u');
   const m=re.exec(x);
   if(!m||!ends(m[0].length))return null;
   const prefix=m[1];
@@ -180,6 +182,26 @@ function newspaper(x,ends){
   if(!/^[\p{Lu}\d“"‘]/u.test(title))return null;
   const paperStart=m[0].indexOf(m[2],prefix.length);
   return {end:m[0].length,title,titleStart,paper:m[2],abbr:abbreviations.newspapers[m[2]],paperStart,date:m[3],dateStart:m[0].indexOf(m[3],paperStart+m[2].length)};
+}
+// Websites and blogs (Bluebook 18.2.2): Author, Title of Page, WEBSITE NAME (date), URL.
+// The page title is italic and the website's name is in small caps (law review footnotes).
+function website(x,ends){
+  const url=String.raw`(?:https?:\/\/|www\.)\S+?`;
+  const a=new RegExp(String.raw`^(.{3,300}?),\s+([^,;()]{2,80}?)\s+\(([^()]*\b(?:1[5-9]|20)\d\d\b[^()]*)\),\s+(${url})(?=$|;|\.(?:\s|$)|\s+\()`,'u').exec(x);
+  const b=a?null:new RegExp(String.raw`^(.{3,300}?),\s+([^,;()]{2,80}?),\s+(${url})(?:\s+\((?:last visited|Last visited)[^()]*\))?(?=$|;|\.(?:\s|$))`,'u').exec(x);
+  const m=a||b;
+  if(!m||!ends(m[0].length))return null;
+  const prefix=m[1],site=m[2];
+  if(/\p{Ll}{2,}[.!?]\s+\p{Lu}|(?:^|,\s+|\.\s+)(?:see|See|cf\.|Cf\.|accord|But see)\s|\d{1,4}\s+\p{Lu}[\p{L}.]*\s+\d/u.test(prefix))return null;
+  if(!/^\p{Lu}/u.test(site)||site.split(/\s+/).length>8||/\b(?:at|ed\.|trans\.)\b|\d{3,}/u.test(site))return null;
+  // "Author, Title": the part before the first comma is the author or institutional owner.
+  // Only "Author, Title, Site": with two parts Folio can't tell an author from a title or site.
+  const cut=prefix.indexOf(', ');
+  if(cut<1)return null;
+  const titleStart=cut+2, title=prefix.slice(titleStart);
+  if(!/^[\p{Lu}\d“"‘]/u.test(title)||/^(?:Note|Comment|Recent Cases?|Book Review|Essay|Editorial|Op-Ed|Letter to the Editor)$/u.test(title.trim()))return null;
+  const siteStart=m[0].indexOf(site,prefix.length);
+  return {end:m[0].length,title,titleStart,site,abbr:journalName(site,true)||site,siteStart,date:a?m[3]:null,dateStart:a?m[0].indexOf('('+m[3]+')',siteStart)+1:-1};
 }
 function caseMarks(name){
   const phrase=/^(?:Ex parte|In re)\b|\bex rel\./.exec(name);
@@ -235,7 +257,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
     const sig=hist?null:/^((?:But see|But cf\.|See also|See generally|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?|with)\s+/i.exec(s);
     const skip=hist?hist[0].length:sig?.[0].length||0;
     const x=s.slice(skip), pos=at+skip;
-    let m,book,paper,used=0;
+    let m,book,paper,site,used=0;
     const put=(before,after,type,style,token)=>add(pos,before,after,type,style,token);
     const ends=len=>new RegExp('^(?:$|;|\\.(?:$|\\s)|\\s+\\(|,\\s+with\\s|,?\\s+'+HISTORY+')','u').test(x.slice(len));
     const hit=(re)=>{m=re.exec(x);return m&&ends(m[0].length)};
@@ -294,6 +316,12 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
       const date=months(n.date);
       if(date!==n.date)add(pos+n.dateStart,n.date,date,'Date');
       used=n.end;
+    } else if(note&&(site=website(x,ends))){
+      const w=site;
+      add(pos+w.titleStart,w.title,w.title,'Web page title','i');
+      add(pos+w.siteStart,w.site,w.abbr,'Website name','smallCaps!',w.abbr);
+      if(w.date){const date=months(w.date);if(date!==w.date)add(pos+w.dateStart,w.date,date,'Date');}
+      used=w.end;
     } else if(hit(/^Congressional Globe,\s*(\d+(?:st|nd|rd|th)) Congress,\s*(\d+(?:st|nd|rd|th)) Session,\s*p\.\s*(\d+) (\(\d{4}\))/)){
       put(m[0],'Cong. Globe, '+m[1]+' Cong., '+m[2]+' Sess. '+m[3]+' '+m[4],'Congressional Globe');
     } else {
@@ -665,7 +693,7 @@ function scanCounts(state) {
     state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation Folio recognizes.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.9 (beta) | Citation correction log',
+  const lines=['Folio 5.10 (beta) | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Footnote numbers match the numbers in your draft.',
     'This is a partial mechanical check. Verify citations against the sources.', '',

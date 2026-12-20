@@ -86,7 +86,7 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   const ct=await applied(fx('case-typeface.docx'));
   ok(ct[1].startsWith('Escott v. BarChris')&&ct[4].startsWith('[i:Ex parte ]McCardle')&&ct[3].startsWith('[i:Brown]'),'case typeface applied correctly');
   // Applying corrections produces a valid file
-  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx','case-typeface.docx','books.docx','coverage.docx']){
+  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx','case-typeface.docx','books.docx','coverage.docx','web-magazines.docx']){
     try{const a=await applied(fx(n));ok(Object.keys(a).length>0,'apply '+n);}catch(e){ok(false,'apply '+n+': '+e.message);}
   }
   const a=await applied(fx('folio-test-manuscript.docx'));
@@ -173,6 +173,15 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   ok(lk[12].includes('[i:overruled by] Brown')&&lk[15].includes('[i:superseded by statute]'),'history phrase italic before unrecognized citations');
   lk=await applied(T('cites2-reporters.docx'));
   ok(lk[20].includes("200 F. App'x 100")&&lk[28].includes('at *3 (')&&lk[29].includes('at *3–4 ('),"Fed. Appx. -> F. App'x; Westlaw star pages");
+  // Magazines by month and websites (Bluebook 16.6, 18.2.2)
+  r=await scan(fx('web-magazines.docx'));
+  const wm=await applied(fx('web-magazines.docx'));
+  ok(wm[1].includes('[i:The Robots Are Coming], [sc:New Yorker], Mar. 4, 2019')&&wm[2].includes("[sc:Harper's Mag.], May 2022, at 40"),'magazines with a day or a month only');
+  ok(wm[3].includes('[i:Opinion Analysis: Court Refuses to Resurrect Nondelegation Doctrine], [sc:SCOTUSblog] (June 20, 2019, 4:41 PM)')&&wm[4].includes('[sc:Volokh Conspiracy] (Jan. 5, 2024)'),'blog posts: title italic, blog name small caps, month abbreviated');
+  ok(wm[5].includes('[sc:Mitchell Hamline Sch. of L.]')&&quiet(r,6),'website names keep small words; two-part web cites left alone');
+  ok(wm[7].startsWith('For background, [i:see] Jane Doe, [i:Title of Post]'),'prose before a website citation is not italicized');
+  ok(quiet(r,8)&&quiet(r,9)&&quiet(r,11),'prose with a URL, quoted URL, and a case with a URL are left alone');
+  ok(flagged(r,10,/Website/),'undated website still flagged');
   // Faculty-facing labels use printed footnote numbers
   r=await scan(fx('folio-test-manuscript.docx'));
   ok(r.state.changes.every(c=>/^(Footnote \d+|Main text, paragraph \d+)( |$|,)/.test(c.where)),'labels use footnote numbers');

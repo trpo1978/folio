@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.10 beta (2026-12-20)
+
+- Magazines dated by month or season ("May 2022", "Fall 2021") are now recognized: article title italic, magazine name in small caps and abbreviated (Harper's Mag., Nat'l Rev.).
+- Websites and blogs cited as Author, Title, Site (Bluebook 18.2.2): the page title is italicized and the site name is set in small caps (not italic); months in the date are abbreviated. Two-part web citations, where an author can't be told from a title, are left alone. Designations such as "Note" stay roman.
+- More magazine names added.
+
 ## 5.9 beta (2026-12-20)
 
 ### Citation corrector: four new areas
