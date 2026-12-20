@@ -66,6 +66,11 @@ function directLayout(root,styles,fields) {
     else if(i<=2 && i>0 && centered && plain && /^(?:By )?(?:\p{Lu}[\p{L}’'.-]* ){1,4}\p{Lu}[\p{L}’'.-]*$/u.test(text) &&
             (['title','subtitle'].includes(plan.get(rows[i-1].p))||['title','subtitle'].includes(roleFor(rows[i-1].p,styles,rows[i-1].id))) &&
             label.test(rows[i+1]?.text||'')) role='author';
+    // Converter output often leaves the byline as an ordinary left-aligned paragraph
+    // directly under the title. Treat a short name there as the author line.
+    else if(i===1 && plain && /^(?:By )?(?:\p{Lu}[\p{L}’'.-]* ){1,4}\p{Lu}[\p{L}’'.-]*$/u.test(text) &&
+            (['title','subtitle'].includes(plan.get(rows[0].p))||['title','subtitle','h1'].includes(roleFor(rows[0].p,styles,rows[0].id))) &&
+            (label.test(rows[2]?.text||'')||/^h[123]$/.test(roleFor(rows[2]?.p,styles,rows[2]?.id))||rows[2]?.text.split(' ').length>=12)) role='author';
     else if(plain && (bold || centered) && titleLike(text) && !/\bv\. /.test(text) &&
             child(child(p,'pPr'),'keepNext') && rows[i+1]?.text.split(' ').length>=6 && !/^[A-Z]\./.test(text)) role='h1';
     else if(plain && (bold||centered)) {

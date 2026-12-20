@@ -295,7 +295,7 @@ async function formatStory(root,styles,notes,report,font,step) {
     }
     const rule=profile.layout[role];
     const runs=children(p,'r').filter(r=>!fields.has(r) && children(r,'t').some(t=>t.textContent.trim()) &&
-      Array.from(r.children).every(e=>e.namespaceURI===W && ['rPr','t','tab','br','cr','softHyphen','noBreakHyphen'].includes(e.localName)));
+      Array.from(r.children).every(e=>e.namespaceURI===W && ['rPr','t','tab','br','cr','softHyphen','noBreakHyphen','lastRenderedPageBreak'].includes(e.localName)));
     if(!runs.length) {report.skipped++;continue;}
     if(plan.has(p)) report.detected++;
     if(/^h[123]$/.test(role)) report[role]++;

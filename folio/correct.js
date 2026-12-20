@@ -9,6 +9,43 @@ const reporterNames={
   fsupp:'F. Supp.',fsupp2d:'F. Supp. 2d',fsupp3d:'F. Supp. 3d'
 };
 const normalized=s=>s.replace(/[.\s,–—-]/gu,'');
+const straight=s=>s.replace(/[’‘]/g,"'");
+// Inline markers that carry no text and must not split a citation.
+const markers=new Set(['proofErr','bookmarkStart','bookmarkEnd','permStart','permEnd','commentRangeStart','commentRangeEnd']);
+function within(node,names){
+  for(let n=node.parentElement;n;n=n.parentElement) if(names.includes(n.localName)) return true;
+  return false;
+}
+// Quotations and URLs are never edited. Return their [start,end) spans.
+function protectedSpans(text){
+  const spans=[];
+  for(const re of [/“[^”]*”?/gu,/‘[^’]*’(?![\p{L}])/gu,/"[^"]*"?/gu,/(?:https?:\/\/|www\.)\S+/giu])
+    for(const m of text.matchAll(re)) spans.push([m.index,m.index+m[0].length]);
+  return spans;
+}
+// Start of the next citation clause after `from`: past a semicolon, or before a
+// signal that opens a new sentence or follows a comma. Skips parentheses and quotations.
+const opener=/^(?:See(?: also| generally|, e\.g\.,)?|But see|But cf\.|Cf\.|Compare|Accord|Contra|E\.g\.,|Id\.)\s/u;
+function nextClause(text,from){
+  let depth=0,quote=false;
+  for(let i=from;i<text.length;i++){
+    const c=text[i];
+    if(c==='“'||(c==='"'&&!quote)){quote=true;continue;}
+    if(c==='”'||(c==='"'&&quote)){quote=false;continue;}
+    if(quote)continue;
+    if(c==='(')depth++;
+    else if(c===')')depth=Math.max(0,depth-1);
+    else if(depth)continue;
+    else if(c===';'){let j=i+1;while(/\s/.test(text[j]||''))j++;return j<text.length?j:-1;}
+    else if((c==='.'||c===',')&&/\s/.test(text[i+1]||'')){
+      let j=i+1;while(/\s/.test(text[j]||''))j++;
+      const rest=text.slice(j);
+      if(c==='.'&&opener.test(rest))return j;
+      if(c===','&&/^see(?: also| generally)?\s/.test(rest))return j;
+    }
+  }
+  return -1;
+}
 const cue=/\b(?:supra note|infra note|ibid\.|id\.?\s+at|U\.?\s*S\.?\s*C\b|Fed\. R\.|F\.\s*(?:Supp|[234])|L\.\s*(?:Rev|J)\b)|§|\d\s+U\.?\s*S\.?\s+\d/iu;
 function pinRange(s){
   return s.replace(/(\d+)\s*[-–—]\s*(\d+)/g,(_,a,b)=>{
@@ -31,9 +68,10 @@ function historical(volume){
 function journalName(name){
   const dict=abbreviations.journals;
   const words=name.replace(/New York/g,'N.Y.').split(/\s+/);
-  const known=new Set(Object.values(dict));
-  if(words.some(w=>!Object.hasOwn(dict,w)&&!known.has(w)))return null;
-  return words.map(w=>dict[w]||w).join(' ').replace(/L\. J\./g,'L.J.');
+  const known=new Set(Object.values(dict).map(straight));
+  if(words.some(w=>!Object.hasOwn(dict,straight(w))&&!known.has(straight(w))))return null;
+  // Keep the author's own apostrophe style in words that need no change.
+  return words.map(w=>known.has(straight(w))?w:(dict[straight(w)]||w)).join(' ').replace(/L\. J\./g,'L.J.');
 }
 function party(s){
   return s.split(' ').map((word,i)=>i&&Object.hasOwn(abbreviations.parties,word)?abbreviations.parties[word]:word).join(' ');
@@ -43,7 +81,7 @@ function party(s){
 function proposals(text,note=false,warn=()=>{},source=()=>{}){
   const hits=[];
   hits.recognized=false;
-  if(/[“”"‘]|(?:^|\s)'[^']+'|https?:\/\/|www\./iu.test(text))return hits;
+  const shielded=protectedSpans(text);
   const pages=String.raw`\d{1,6}(?:\s*[-–—]\s*\d{1,6})?`;
   const reporter=String.raw`(?:U\.?\s*S\.?|S\.?\s*Ct\.?|F\.?\s*(?:Supp\.?(?:\s*[23]d)?|[23]d|4th)|F\.)`;
   const reporting=new RegExp('^(\\d{1,4})\\s+('+reporter+')(?:\\s+(\\(\\d+ (?:Dall\\.|Cranch|Wheat\\.|Pet\\.|How\\.|Black|Wall\\.)\\)))?\\s+'+tail,'u');
@@ -51,10 +89,14 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
   const proper=/^[\p{Lu}][\p{L}.’'&-]*(?: (?:[\p{Lu}][\p{L}.’'&-]*|of|the|and|&|in|on|for|ex|rel\.)){0,15}$/u;
   function add(start,before,after,type,style,token=after){
     check(before&&text.slice(start,start+before.length)===before,'Could not isolate a citation.');
+    // Never propose a change that only swaps a non-breaking space for a plain one.
+    const plain=x=>x.replace(/[\u00a0\u202f]/gu,' ');
+    if(plain(before)===plain(after))after=before;
+    if(token&&!after.includes(token))token=after.slice(plain(after).indexOf(plain(token)),plain(after).indexOf(plain(token))+token.length);
     hits.push({start,end:start+before.length,before,after,type,style,token});
   }
   function parse(s,at){
-    const sig=/^((?:But see|See also|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?)\s+/i.exec(s);
+    const sig=/^((?:But see|But cf\.|See also|See generally|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?)\s+/i.exec(s);
     const x=s.slice(sig?.[0].length||0), pos=at+(sig?.[0].length||0);
     let m,used=0;
     const put=(before,after,type,style,token)=>add(pos,before,after,type,style,token);
@@ -64,15 +106,15 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
       const ibid=/ibid/i.test(m[1]), name=ibid?'Id.':m[1]+'.';
       if(ibid)warn('Confirm that Id. refers to the immediately preceding source.');
       put(m[0],name+(m[2]?' at '+pinRange(m[2]):''),'Id. reference','i',name);
-    } else if(hit(/^([A-Z][\p{L}.’'-]*(?: [A-Z][\p{L}.’'-]*){0,3}),\s*supra note (\d+),\s*at (?:pp?\.\s*)?(\d+(?:\s*[-–—]\s*\d+)?)/u)){
-      put(m[0],m[1]+', supra note '+m[2]+', at '+pinRange(m[3]),'Short form');
+    } else if(hit(/^([A-Z][\p{L}.’'-]*(?: [A-Z][\p{L}.’'-]*){0,3}),\s*supra note (\d+)(?:,\s*at (?:pp?\.\s*)?(\d+(?:\s*[-–—]\s*\d+)?))?/u)){
+      put(m[0],m[1]+', supra note '+m[2]+(m[3]?', at '+pinRange(m[3]):''),'Short form','i','supra');
     } else if(hit(short)){
       put(m[0],m[1]+', '+m[2]+' at '+pinRange(m[3]),'Case pinpoint');
     } else if(hit(/^(\d{1,2})\s+U\.?\s*S\.?\s*C\.?\s*(§§?|secs?\.|sections?)\s*(\d+[A-Za-z0-9-]*(?:\([A-Za-z0-9]+\))*)/i)){
       put(m[0],m[1]+' U.S.C. '+(/^(§§|secs\.|sections)$/i.test(m[2])?'§§':'§')+' '+m[3],'U.S. Code');
     } else if(hit(/^(U\.S\. Const\.) ((?:amend\.|art\.) [IVXLCDM]+)(?:,\s*(sections?|secs?\.|§§?)\s*(\d+))?/i)){
       put(m[0],m[1]+' '+m[2]+(m[3]?', '+(/^(§§|secs\.|sections)$/i.test(m[3])?'§§':'§')+' '+m[4]:''),'Constitution','smallCaps',m[1]);
-    } else if(hit(/^(Fed\. R\. (?:(?:Civ|Crim|App)\. P\.|Evid\.)) \d+(?:\(\w+\))*/)){
+    } else if(hit(/^(Fed\. R\. (?:(?:Civ|Crim|App)\. P\.|Evid\.)) \d+(?:\(\w+\))*(?: advisory committee[’']s note(?: to (?:\d{4} )?amendments?)?(?: (?:to )?\d{4} amendments?)?)?/)){
       put(m[0],m[0],'Federal rule','smallCaps',m[1]);
     } else if(hit(/^Congressional Globe,\s*(\d+(?:st|nd|rd|th)) Congress,\s*(\d+(?:st|nd|rd|th)) Session,\s*p\.\s*(\d+) (\(\d{4}\))/)){
       put(m[0],'Cong. Globe, '+m[1]+' Cong., '+m[2]+' Sess. '+m[3]+' '+m[4],'Congressional Globe');
@@ -100,7 +142,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
         add(start,report[0],vol+' '+canonical+parallelText+' '+first+(pin?', '+pinRange(pin):'')+' ('+date.trim()+')','Reported case');
         used=start-pos+report[0].length;
       } else {
-        const article=/^([^,;()]{3,80}),\s*([^,;()]{2,160}),\s*(?=\d)/u.exec(x);
+        const article=/^([^,;()]{3,80}),\s*([^;()]{2,200}?),\s*(?=\d{1,4}\s+\p{Lu})/u.exec(x);
         const part=x.slice(article?.[0].length||0);
         const j=/^(\d{1,4})\s+((?:[A-Z&][A-Za-z'’.&-]*|of)(?: +(?:[A-Z&][A-Za-z'’.&-]*|of)){1,10})\s+(\d{1,6})(?:,\s*(\d{1,6}(?:\s*[-–—]\s*\d{1,6})?))?\s*\((\d{4})\)/.exec(part);
         if(j&&ends(x.length-part.length+j[0].length)){
@@ -118,7 +160,8 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
           add(pos+x.length-part.length,j[0],data,'Law journal','smallCaps',abbrev);
           source('journal '+j[1]+' '+abbrev+' '+j[3],article&&article[1]+', '+article[2]);
           used=x.length-part.length+j[0].length;
-        } else if(/^\d{1,4} [A-Z][\w.'’ &-]{1,80}(?:Journal|Review|L\.J\.|Rev\.|Q\.)\s*\(\d{4}\)/.test(part)){
+        } else if(/^\d{1,4} [A-Z][\w.'’ &-]{1,80}(?:Journal|Review|L\.J\.|Rev\.|Q\.)\s*\(\d{4}\)/.test(part)||
+                  (article&&/^\d{1,4} [A-Z][\w.'’ &-]{1,80}\s*\(\d{4}\)/.test(part))){
           warn('Journal citation is missing its first page.');
           used=x.length;
         } else if(note&&hit(/^([^,;()]{3,80}),\s*([A-Z][^,;()]{2,130}?) (?:\d+(?:[–-]\d+)? \(\d{4}\)|\(ed\. \d{4}\))/)){
@@ -138,18 +181,19 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
     }
     return pos-at+(used||m[0].length);
   }
+  // Evaluate every clause on its own. An unrecognized clause never stops the scan.
   let offset=text.match(/^\s*/)[0].length;
-  while(offset<text.length){
+  while(offset>=0&&offset<text.length){
     const consumed=parse(text.slice(offset),offset);
-    if(!consumed)break;
-    hits.recognized=true;
-    if(offset&&text[offset-1]===';')add(offset-1,';','; ','Citation spacing');
-    offset+=consumed;
-    const separator=/^(?:;\s*|\.\s+(?=(?:See|Compare|Id\.|But see) ))/.exec(text.slice(offset));
-    if(!separator)break;
-    offset+=separator[0].length;
+    if(consumed){
+      hits.recognized=true;
+      if(offset&&text[offset-1]===';')add(offset-1,';','; ','Citation spacing');
+    }
+    offset=nextClause(text,offset+Math.max(consumed,1));
   }
-  return hits.sort((a,b)=>a.start-b.start);
+  const safe=hits.filter(h=>!shielded.some(([a,b])=>h.start<b&&h.end>a));
+  safe.recognized=hits.recognized;
+  return safe.sort((a,b)=>a.start-b.start);
 }
 // Align individual characters within bounded edits. Equal characters keep
 // their original run properties. New characters inherit adjacent properties.
@@ -185,7 +229,10 @@ function project(hit,owners) {
 function scanParagraph(p,where,fields,state,path,story) {
   const W=p.namespaceURI;
   const visible=all(p,'t').map(t=>t.textContent).join('');
-  const flag=(reason,excerpt=visible)=>state.flags.push({where,reason,excerpt:excerpt.slice(0,200)});
+  const flag=(reason,excerpt=visible)=>{
+    state.flags.push({where,reason,excerpt:excerpt.slice(0,200)});
+    if(path===NOTES)state.touched.add(story);
+  };
   const source=(...keys)=>{
     if(path!==NOTES)return;
     const id=attr(story,'id');
@@ -198,7 +245,7 @@ function scanParagraph(p,where,fields,state,path,story) {
   state.paragraphs++;
   if(visible.length>32000) {flag('Long paragraph skipped');return;}
   if(/quote|quotation|extract/i.test(value(child(p,'pPr'),'pStyle')||'')||all(p,'*').some(n=>['txbxContent','sdt','fldSimple','fldChar','instrText','hyperlink','drawing','object','pict','sym','vanish','del','moveFrom','altChunk'].includes(n.localName)||fields.has(n)) ||
-    p.closest('*|sdt, *|txbxContent, *|hyperlink') || /[“”"]/.test(visible)) {
+    within(p,['sdt','txbxContent','hyperlink'])) {
     if(cue.test(visible)) flag('Protected structure, field, link or quotation');
     return;
   }
@@ -236,13 +283,16 @@ function scanParagraph(p,where,fields,state,path,story) {
       edits.push(item);state.changes.push(item);
     }
 
-    if(edits.length) state.groups.push({owners,edits});
+    if(edits.length){
+      state.groups.push({owners,edits});
+      if(path===NOTES)state.touched.add(story);
+    }
   }
   for(const node of p.children) {
-    if(node.namespaceURI===W&&node.localName==='pPr') continue;
+    if(node.namespaceURI===W&&(node.localName==='pPr'||markers.has(node.localName))) continue;
     const rp=child(node,'rPr');
     if(node.namespaceURI!==W||node.localName!=='r'||children(node,'t').length!==1||
-       Array.from(node.children).some(n=>n.namespaceURI!==W||!['t','rPr'].includes(n.localName))||
+       Array.from(node.children).some(n=>n.namespaceURI!==W||!['t','rPr','lastRenderedPageBreak'].includes(n.localName))||
        ['rStyle','vertAlign','position','webHidden'].some(key=>child(rp,key))) {
       analyze();
       if(cue.test(node.textContent)) flag('Special run left intact',node.textContent);
@@ -257,7 +307,7 @@ async function scanCitations(bytes,step) {
   const jobs=[];
   let space;
   for(const n of [DOC,'[Content_Types].xml','_rels/.rels']) check(parts.has(n),'Select a standard .docx file.');
-  const state={parts,trees:new Map(),groups:[],changes:[],flags:[],clean:0,paragraphs:0,matched:0,unknown:new Set(),sources:new Map()};
+  const state={parts,trees:new Map(),groups:[],changes:[],flags:[],clean:0,paragraphs:0,matched:0,unknown:new Set(),notes:new Set(),touched:new Set(),sources:new Map()};
   for(const [path,{data}] of parts) {
     check(!/_xmlsignatures|vbaproject|\/activex\//i.test(path),'Signed, macro-enabled or ActiveX files are unsupported.');
     if(!/\.(xml|rels)$/i.test(path)) continue;
@@ -276,7 +326,7 @@ async function scanCitations(bytes,step) {
     const roots=path===DOC?children(root,'body'):children(root,kind.slice(0,-1)).filter(n=>!attr(n,'type')||attr(n,'type')==='normal');
     if(path===DOC) check(roots.length===1);
     for(const story of roots) {
-      if(path===NOTES)state.unknown.add(story);
+      if(path===NOTES){state.unknown.add(story);state.notes.add(story);}
       const fields=fieldRuns(story);
       const label=path===DOC?'Body':(path===NOTES?'Footnote':'Endnote')+' ID '+attr(story,'id');
       Array.from(story.getElementsByTagNameNS(space,'p')).forEach((p,i)=>tasks.push([p,label+' · ¶'+(i+1),fields,state,path,story]));
@@ -288,7 +338,9 @@ async function scanCitations(bytes,step) {
     scanParagraph(...args);
   }
   await step?.(4,'Preparing review…');
-  state.unrecognized=state.unknown.size;
+  state.unrecognized=[...state.unknown].filter(n=>!state.touched.has(n)).length;
+  state.cleanNotes=[...state.notes].filter(n=>!state.unknown.has(n)&&!state.touched.has(n)).length;
+  state.touchedNotes=state.touched.size;
   return state;
 }
 function rewriteGroup({owners,edits}) {
@@ -315,8 +367,9 @@ function rewriteGroup({owners,edits}) {
   for(const run of ordered) {
     const pieces=chunks.get(run)||[{text:''}];
     if(pieces.length===1&&!pieces[0].style&&child(run,'t').textContent===pieces[0].text) continue;
-    for(const piece of pieces) {
+    for(const [k,piece] of pieces.entries()) {
       const copy=run.cloneNode(true), t=child(copy,'t');
+      if(k) children(copy,'lastRenderedPageBreak').forEach(n=>n.remove());
       t.textContent=piece.text;
       if(/^\s|\s$/u.test(piece.text)) t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
       if(piece.style) val(prop(copy,'rPr'),piece.style,1);
@@ -350,10 +403,11 @@ async function exportCitations(state,step) {
 
 function scanCounts(state) {
   const plural=(n,word)=>n+' '+word+(n===1?'':'s');
-  return state.changes.length+' proposed '+(state.changes.length===1?'fix':'fixes')+' · '+plural(state.flags.length,'flag')+' · '+plural(state.unrecognized,'footnote')+' with no recognized citation.';
+  return state.changes.length+' proposed '+(state.changes.length===1?'fix':'fixes')+' · '+plural(state.flags.length,'flag')+'. Footnotes: '+
+    state.touchedNotes+' with fixes or flags · '+state.cleanNotes+' matched, no change needed · '+state.unrecognized+' not recognized.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.2 review | Citation correction log',
+  const lines=['Folio 5.3 | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Locations use Word XML paragraph positions and internal note IDs.',
     'This is a partial mechanical check. Verify citations against the sources.', '',

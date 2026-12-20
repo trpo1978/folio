@@ -52,7 +52,7 @@ function setupCorrection() {
       box.type='checkbox';box.checked=true;
       box.onchange=()=>{change.selected=box.checked;counts();};
       const info=document.createElement('span'),context=document.createElement('small');
-      context.textContent=change.where+' · '+change.type+(change.styleChange?(change.style==='i'?' · italics':' · journal in small caps'):'');
+      context.textContent=change.where+' · '+change.type+(change.styleChange?(change.style==='i'?' · italics':' · small caps'):'');
       const pair=document.createElement('span'),was=document.createElement('span'),now=document.createElement('span');
       was.textContent=change.before;was.className='was';now.className='now';
       if(change.style){

@@ -1,0 +1,23 @@
+# Changelog
+
+## 5.3 (2026-12-19)
+
+### Formatter
+- Paragraphs whose runs contain Word's page-break marker (`w:lastRenderedPageBreak`) were skipped, which left some headings and body paragraphs unformatted in any file saved by Word. The marker is now treated as transparent.
+- A short name directly under the title is now formatted as the author line, even when a converter gave it an ordinary paragraph style.
+
+### Citation corrector
+- Every citation clause in a note is now checked independently. Previously, an unrecognized first clause stopped the scan of the rest of the note.
+- A quotation or URL anywhere in a note no longer skips the whole note. Folio still never edits text inside quotations or URLs.
+- Spell-check and bookmark markers no longer split citations ("crosses protected formatting").
+- Curly apostrophes (Soc’y) are recognized in journal names, and the author's apostrophe style is kept.
+- Federal rule citations followed by "advisory committee's note …" are recognized.
+- A journal citation with no first page is now flagged whenever the author and title are identified.
+- Article titles that contain commas are recognized.
+- *supra* is italicized in short forms, and a short form without a pinpoint is accepted.
+- Changes that would only swap a non-breaking space for a plain space are no longer proposed.
+- Counts now split notes into: with fixes or flags, matched with no change needed, and not recognized.
+- Correction labels say "small caps" instead of "journal in small caps" for every type.
+
+### Tests
+- Added `tests/`: a Node harness that runs the same code as Folio.html, plus fixtures and 51 acceptance tests covering both fix plans.
