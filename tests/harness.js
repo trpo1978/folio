@@ -36,7 +36,7 @@ async function format(file,options){
 }
 async function scan(file){
   const st=await F.scanCitations(bytes(file));
-  const note=w=>{const m=/ID (\d+)/.exec(w);return m?+m[1]:'body'};
+  const note=w=>{const m=/^(?:Foot|End)note (\d+)/.exec(w);return m?+m[1]:'body'};
   return {state:st,counts:F.scanCounts(st),
     changes:st.changes.map(c=>({note:note(c.where),type:c.type,before:c.before,after:c.after,style:c.styleChange?c.style:null,token:c.token})),
     flags:st.flags.map(f=>({note:note(f.where),reason:f.reason}))};

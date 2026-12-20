@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Folio 5.5 · Manuscripts and citations</title>
+<title>Folio 5.6 · Manuscripts and citations</title>
 <style>*{box-sizing:border-box}
 body{margin:0;background:#f8f7f2;color:#183830;font:16px/1.55 system-ui,sans-serif}
 .wrap{width:min(960px,90%);margin:auto}
@@ -41,17 +41,14 @@ summary,a{font-weight:600;cursor:pointer;color:#164838}
 .error{color:#9c341c}
 @media(max-width:740px){.grid{grid-template-columns:1fr}header div{height:68px}.intro{margin-bottom:24px}}
 .private{font-size:14px;margin:16px 0 0}
-.choice{display:flex;align-items:center;gap:10px;font:600 16px system-ui}
-#cg{width:18px;height:18px;margin:0;accent-color:#124b3b}
+.choice{display:flex;align-items:center;gap:10px;font:600 16px system-ui;margin:0 0 20px}
+.choice input{flex:none;width:18px;height:18px;margin:0;padding:0;border:0;accent-color:#124b3b}
+details b{color:#173c32}
 .fontnote{font-size:14px}
 nav,.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
 nav button,.tools button{background:transparent;color:#174638;width:auto;font-size:15px;padding:9px 14px;border:1px solid #a7b9ac}
 nav button[aria-pressed=true],nav button:enabled:hover,.tools button:enabled:hover{background:#164838;color:white}
 main .label{margin-top:32px}
-#builder label{display:block;font:600 15px system-ui;margin-bottom:12px}
-#builder input,#builder select{display:block;box-sizing:border-box;width:100%;font:400 16px system-ui;padding:10px;margin:5px 0;border-radius:5px;border:1px solid #899d92;color:#173c32;background:white}
-#hintCite{font-size:14px}
-#preview{font:21px/1.6 Georgia,serif;overflow-wrap:anywhere;margin:22px 0;background:white;padding:18px;border-left:3px solid #9c5528}
 #citations aside{align-self:start}
 #citations aside p{margin-top:18px}
 @media(max-width:500px){nav button{font-size:13px;padding:9px 6px}}
@@ -82,7 +79,7 @@ main .label{margin-top:32px}
 </head>
 <body>
 <header><div class="wrap"><strong><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9Q11 4 3 5v23q8-1 15 4 7-5 15-4V5q-8-1-15 4v23M7 10q4 0 8 2m-8 3q4 0 8 2m-8 3q4 0 8 2M21 12q4-2 8-2m-8 7q4-2 8-2m-8 7q4-2 8-2"/></svg>Folio</strong>
-<span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> 5.5 · Works offline</span></div></header>
+<span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> Your files stay on your computer</span></div></header>
 <main class="wrap">
 <nav aria-label="Folio tools"><button aria-pressed="true" aria-controls="manuscript">Manuscript formatter</button><button aria-pressed="false" aria-controls="correction">Correct citations</button></nav>
 <div id="manuscript">
@@ -93,11 +90,9 @@ main .label{margin-top:32px}
 <section>
 <form>
 <label for="file">Choose a manuscript</label>
-<p id="hint">Word document (.docx) · Up to 20 MiB</p>
+<p id="hint">Word document (.docx), up to 20 MB</p>
 <input id="file" type="file" accept=".docx" aria-describedby="hint">
 <label class="choice"><input id="toc" type="checkbox" checked> Add a table of contents after the abstract</label>
-<label class="choice"><input id="cg" type="checkbox"> Use CG Times if installed</label>
-<p class="fontnote">The default is Times New Roman. Word may substitute a missing font.</p>
 <button disabled>Format <span aria-hidden="true">→</span></button>
 </form>
 <div class="meter" id="formatMeter" hidden>
@@ -105,21 +100,22 @@ main .label{margin-top:32px}
 <progress aria-labelledby="formatMeterLabel" max="5" value="0"></progress>
 </div>
 
-<p class="private">Your file stays in this browser. No upload or account required.</p>
+<p class="private">Nothing is uploaded and no account is needed. Your file is processed in this browser tab.</p>
 <div role="status" aria-live="polite" id="status"></div>
 <a hidden id="download">Download formatted copy</a>
 </section>
 <aside>
 <h2>Formatting profile</h2>
 <dl id="profile"></dl>
-<p>Based on Eugene Volokh’s UCLA article template. Folio recognizes selected bold or centered labels and keeps numbering intact.</p>
+<p>Based on Eugene Volokh’s law review article template, in Times New Roman on US Letter paper. Folio keeps your wording, citations and heading numbers as they are.</p>
 </aside>
 </div>
 <details><summary>What changes in my copy?</summary>
-<p>Use a separate paragraph for ABSTRACT. Folio adds 8 points below the label and leaves existing blank lines in place. If you leave “Add a table of contents” checked, Folio inserts a Word table of contents after the abstract (or after the author line if there is no abstract), listing every heading that follows. When you open the copy, Word asks whether to update fields; choose Yes to fill in page numbers. Folio skips this step if your draft already has a table of contents. For reliable results use Word’s Title and Heading 1–3 styles. Review directly formatted headings after download.</p>
-<p>Folio sets portrait US Letter and margins and directly formats recognized paragraphs and ordinary text runs, including pasted fonts, sizes and spacing. It replaces title and heading colors and paragraph borders. It leaves wording, citations, headings and numbering in place. It does not check Bluebook rules. Folio centers recognized lettered headings and removes uniform heading bold. Word keeps control of automatic labels. Check alignment and numbering in Word. Folio skips ordinary lists, tables, fields, links and special runs during direct formatting. Changing the document’s default font can affect inherited text there. Narrower pages can affect wrapping. Review wide objects in Word.</p>
-<p>Use a trusted single-section draft. Signed files, macros, protection and externally linked resources other than hyperlinks are unsupported. Tracking or unresolved revisions will stop formatting. Check the copy in Word for page breaks, note references, fields, links and figures before sharing. Metadata, comments and external hyperlinks remain.</p>
-<p>Folio processes your file in memory in this browser. Choose a private download folder outside cloud sync and save under a new name. Close the tab when finished.</p></details>
+<p><b>Tips for the best results.</b> Put the word Abstract on its own line above the abstract. If you can, use Word’s Title and Heading 1–3 styles; Folio also recognizes headings that are bold or centered, or that start with I., II., A., B. and so on.</p>
+<p><b>What Folio changes.</b> Page size, margins, fonts, type sizes, spacing and alignment, following the profile above. It does not change your wording, citations or heading numbers. To fix citations, use the Correct citations tab.</p>
+<p><b>Table of contents.</b> With the box checked, Folio adds a table of contents after the abstract (or after your name if there is no abstract) listing every heading that follows. When you open the copy, Word asks whether to update the document’s fields. Choose Yes to add page numbers. If your draft already has a table of contents, Folio leaves it alone.</p>
+<p><b>What Folio leaves alone.</b> Lists, tables, images and equations keep their own formatting, so check them in Word. Comments stay in the copy.</p>
+<p><b>Before you start.</b> Accept or reject any tracked changes first; Folio won’t format a draft that has them. Drafts with section breaks, macros or password protection aren’t supported. Your original file is never changed. Folio saves a new copy.</p></details>
 </div>
 <div id="correction" hidden>
 <p class="label">Manuscript-wide review</p>
@@ -128,7 +124,7 @@ main .label{margin-top:32px}
 <div class="grid">
 <section>
 <label for="draft">Choose a manuscript</label>
-<p class="fontnote" id="sizeLimit">Word document (.docx) · Up to 20 MiB · Local only</p>
+<p class="fontnote" id="sizeLimit">Word document (.docx), up to 20 MB</p>
 <input type="file" id="draft" accept=".docx" aria-describedby="sizeLimit">
 <button type="button" id="scan" disabled>Scan citations <span aria-hidden="true">→</span></button>
 <div class="meter" id="citeMeter" hidden>
@@ -138,16 +134,16 @@ main .label{margin-top:32px}
 <div class="tools"><button type="button" id="forget">Clear file and results</button></div>
 </section>
 <aside><h2>Law review conventions</h2>
-<p>Review suggested fixes for citation signals, case names in notes, reporters, page ranges, U.S. codes, journals and books. Check abbreviations and historical parallels against your sources.</p>
-<p>It cannot verify authorities, page numbers or what <i>Id.</i> refers to. Unrecognized forms may pass without a warning. Review quotations and context before applying.</p>
+<p>Folio suggests fixes to signals, case names, reporters, page ranges, the U.S. Code, the Constitution, federal rules, journals and books in your footnotes. You choose which fixes to apply. Check abbreviations and reporter parallels against your sources.</p>
+<p>It cannot confirm that a source exists, that a page number is right, or what <i>Id.</i> refers to. Citations it doesn’t recognize pass without comment.</p>
 </aside>
 </div>
 <p id="summary" role="status" aria-live="polite"></p>
 <a hidden id="saved">Download corrected copy</a>
-<p><a hidden id="logLink">Save review log (.txt with private excerpts)</a></p>
+<p><a hidden id="logLink">Save a list of the suggested changes (text file)</a></p>
 <div id="review" hidden>
 <div id="selection">
-<h2>Proposed corrections</h2>
+<h2>Suggested fixes</h2>
 <div class="tools"><button id="every">Select all</button><button id="none">Select none</button><span id="counts" role="status"></span></div>
 <div id="choices"></div>
 <button id="apply" disabled>Apply and download</button>
@@ -155,8 +151,8 @@ main .label{margin-top:32px}
 <details id="flags"><summary id="flagCount">Review separately</summary><ul id="flagList"></ul></details>
 </div>
 <details><summary>How the scan works</summary>
-<p>Each check box applies one displayed citation fragment. Clear any you want to keep. The original stays untouched. The copy keeps the existing layout, although punctuation and typeface changes can affect line breaks. To change layout too, use the manuscript formatter on the corrected copy.</p>
-<p>Folio checks each citation clause in a note separately, so one unusual citation does not stop it from checking the next. It never edits quotations, URLs, fields, hyperlinks or protected runs. Check unmarked quotations, unusual citations and missing pinpoints manually. It refuses detected revisions or active tracking. Review notes are partial and refer to Word’s internal note IDs. No changes are recorded as Word revisions. Use Compare in Word.</p>
+<p>Each suggestion has a check box. Uncheck any you don’t want, then choose Apply and download. Folio saves a corrected copy and never changes your original. Suggestions are listed by footnote number. Items under “Review separately” are possible problems Folio can’t fix on its own, such as a missing court or first page.</p>
+<p>Folio checks each citation in a footnote separately. It never edits quoted text or web addresses. Accept or reject any tracked changes first; Folio won’t scan a draft that has them. Changes in the copy are not marked as tracked changes, so use Word’s Compare feature if you want to see every edit. To format the corrected copy too, run it through the Manuscript formatter.</p>
 <p>The rules use selected conventions from The Indigo Book and Cornell LII, with separate law review typography. See <a target="_blank" rel="noopener noreferrer" href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html">The Indigo Book</a> and Cornell’s <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/">Introduction to Basic Legal Citation</a>. This is a mechanical check, with no guarantee of Bluebook compliance.</p>
 </details>
 </div>
@@ -164,7 +160,6 @@ main .label{margin-top:32px}
 </main><script>'use strict';
 const profile = {
   "font": "Times New Roman",
-  "referenceFont": "CG Times",
   "side": 1.7,
   "vertical": 1.4,
   "roles": {
@@ -390,7 +385,7 @@ function inspect(path,tree) {
     if(!wordSpace(e.namespaceURI) && !/wordml/.test(e.namespaceURI)) continue;
     if(name==='trackRevisions' && ['false','0','off'].includes(attr(e,'val'))) continue;
     check(!/^(ins|del|delText|delInstrText|trackRevisions|cellIns|cellDel|cellMerge|conflictIns|conflictDel)$|^(moveFrom|moveTo|customXml(Ins|Del|Move|Conflict))|Change$/.test(name),
-      'Tracked changes or active tracking found. Review in Word. No copy created.');
+      'This draft has tracked changes, or Track Changes is turned on. Accept or reject the changes and turn tracking off, then try again.');
     check(!['documentProtection','writeProtection','altChunk'].includes(name),'Protected files and imported chunks are unsupported.');
   }
 }
@@ -682,7 +677,7 @@ async function formatDocx(bytes,font=profile.font,step,options={}) {
   }
   const doc=trees.get(DOC), body=child(doc.documentElement,'body');
   const sections=doc.getElementsByTagNameNS(space,'sectPr');
-  check(body && sections.length===1 && sections[0].parentNode===body,'Only single-section manuscripts are supported.');
+  check(body && sections.length===1 && sections[0].parentNode===body,'This draft has section breaks. Remove them (page breaks are fine) and try again.');
   const margins=children(sections[0],'pgMar');
   check(margins.length===1,'Missing or ambiguous page margins.');
   const x=twips(profile.side), y=twips(profile.vertical);
@@ -1063,7 +1058,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
           if(article&&(!proper.test(article[1])||!/^\p{Lu}/u.test(article[2])))return 0;
           const name=journalName(j[2]);
           if(!article&&!/(?:Review|Journal|L\.? ?(?:Rev|J)\.?|Q\.|Communication|Commc'n)$/.test(j[2]))return 0;
-          if(!name)warn('Check journal abbreviation.');
+          if(!name)warn('Check the journal abbreviation (Bluebook table T13).');
           const abbrev=name||j[2].replace(/L\.?\s*(Rev|J)\.?$/u,'L. $1.');
           if(article){
             const title=article[2],i=article[0].lastIndexOf(title);
@@ -1080,7 +1075,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
           used=x.length;
         } else if(note&&hit(/^([^,;()]{3,80}),\s*([A-Z][^,;()]{2,130}?) (?:\d+(?:[–-]\d+)? \(\d{4}\)|\(ed\. \d{4}\))/)){
           if(!proper.test(m[1])||!m[1].includes(' ')||!proper.test(m[2])||/\b(?:Rev\.|Journal|L\.J\.|Law Review|Q\.)$/.test(m[2])){
-            warn('Book citation: author and title should be in small caps.');
+            warn('Book citation: put the author and title in small caps.');
           } else {
             const before=m[0].slice(0,m[0].indexOf(m[2],m[1].length)+m[2].length);
             put(before,m[1]+', '+m[2],'Book author and title','smallCaps');
@@ -1164,10 +1159,10 @@ function scanParagraph(p,where,fields,state,path,story) {
   };
   if(!visible.trim()) return;
   state.paragraphs++;
-  if(visible.length>32000) {flag('Long paragraph skipped');return;}
+  if(visible.length>32000) {flag('Long paragraph not checked. Review its citations yourself.');return;}
   if(/quote|quotation|extract/i.test(value(child(p,'pPr'),'pStyle')||'')||all(p,'*').some(n=>['txbxContent','sdt','fldSimple','fldChar','instrText','hyperlink','drawing','object','pict','sym','vanish','del','moveFrom','altChunk'].includes(n.localName)||fields.has(n)) ||
     within(p,['sdt','txbxContent','hyperlink'])) {
-    if(cue.test(visible)) flag('Protected structure, field, link or quotation');
+    if(cue.test(visible)) flag('Not checked: this paragraph contains a field, link, text box or other special content.');
     return;
   }
   let group=[];
@@ -1177,7 +1172,7 @@ function scanParagraph(p,where,fields,state,path,story) {
     const text=rs.map(r=>child(r,'t').textContent).join('');
     // A fragment following a special run is not a fresh citation boundary.
     if(text.trim()!==visible.trim()) {
-      if(cue.test(text))flag('Citation crosses protected formatting. Review in Word.');
+      if(cue.test(text))flag('Not checked: this citation runs across special formatting, such as a link or character style. Review it yourself.');
       return;
     }
     const hits=proposals(text,path!==DOC,flag,source);
@@ -1185,7 +1180,7 @@ function scanParagraph(p,where,fields,state,path,story) {
       state.matched++;
       if(path===NOTES)state.unknown.delete(story);
     } else if(path!==DOC&&/^\s*(?:See |Cf\.|But see |\d+ (?:U\.|F\.)|Id\. at )/.test(text)&&cue.test(text)){
-      flag('Check citation structure and page or section numbers.');
+      flag('Folio couldn\'t read this citation\'s structure. Check its page or section numbers.');
     }
     const owners=[];
     if(hits.length) for(const run of rs) {
@@ -1217,7 +1212,7 @@ function scanParagraph(p,where,fields,state,path,story) {
        Array.from(node.children).some(n=>n.namespaceURI!==W||!['t','rPr','lastRenderedPageBreak'].includes(n.localName))||
        ['rStyle','vertAlign','position','webHidden'].some(key=>child(rp,key))) {
       analyze();
-      if(cue.test(node.textContent)) flag('Special run left intact',node.textContent);
+      if(cue.test(node.textContent)) flag('Some specially formatted text in this paragraph was not checked.',node.textContent);
     } else group.push(node);
   }
   analyze();
@@ -1243,6 +1238,20 @@ async function scanCitations(bytes,step) {
     jobs.push({path,root,kind});
   }
   await step?.(2,'Finding paragraphs and notes…');
+  // Label notes by the number the reader sees. Word's internal IDs can drift from
+  // the printed numbers after notes are added, moved or deleted.
+  const shown=new Map();
+  {
+    const doc=state.trees.get(DOC);
+    for(const kind of ['footnoteReference','endnoteReference']){
+      let n=0;
+      for(const ref of doc?all(doc,kind):[]){
+        const custom=['1','true','on'].includes(attr(ref,'customMarkFollows')||'');
+        const mark=custom?(all(ref.parentNode.nextElementSibling||ref,'t')[0]?.textContent||'*'):String(++n);
+        shown.set(kind[0]+attr(ref,'id'),mark);
+      }
+    }
+  }
   const tasks=[];
   for(const {path,root,kind} of jobs) {
     const roots=path===DOC?children(root,'body'):children(root,kind.slice(0,-1)).filter(n=>!attr(n,'type')||attr(n,'type')==='normal');
@@ -1250,8 +1259,10 @@ async function scanCitations(bytes,step) {
     for(const story of roots) {
       if(path===NOTES){state.unknown.add(story);state.notes.add(story);}
       const fields=fieldRuns(story);
-      const label=path===DOC?'Body':(path===NOTES?'Footnote':'Endnote')+' ID '+attr(story,'id');
-      Array.from(story.getElementsByTagNameNS(space,'p')).forEach((p,i)=>tasks.push([p,label+' · ¶'+(i+1),fields,state,path,story]));
+      const id=attr(story,'id'),mark=path===DOC?'':shown.get((path===NOTES?'f':'e')+id);
+      const label=path===DOC?'Main text':(path===NOTES?'Footnote ':'Endnote ')+(mark??'(unnumbered, Word ID '+id+')');
+      const paras=Array.from(story.getElementsByTagNameNS(space,'p'));
+      paras.forEach((p,i)=>tasks.push([p,label+(path===DOC||paras.length>1?', paragraph '+(i+1):''),fields,state,path,story]));
     }
   }
   await step?.(3,'Scanning paragraphs for citations…');
@@ -1327,11 +1338,11 @@ async function exportCitations(state,step) {
 const typefaceName=s=>({i:'italics','-i':'roman (not italic)',smallCaps:'small caps'})[s]||s;
 function scanCounts(state) {
   const plural=(n,word)=>n+' '+word+(n===1?'':'s');
-  return state.changes.length+' proposed '+(state.changes.length===1?'fix':'fixes')+' · '+plural(state.flags.length,'flag')+'. Footnotes: '+
-    state.touchedNotes+' with fixes or flags · '+state.cleanNotes+' matched, no change needed · '+state.unrecognized+' not recognized.';
+  return state.changes.length+' suggested '+(state.changes.length===1?'fix':'fixes')+' and '+plural(state.flags.length,'item')+' to review. Footnotes: '+
+    state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation Folio recognizes.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.5 | Citation correction log',
+  const lines=['Folio 5.6 | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Locations use Word XML paragraph positions and internal note IDs.',
     'This is a partial mechanical check. Verify citations against the sources.', '',
@@ -1393,7 +1404,7 @@ function setupCorrection() {
     updateLog();
     const n=state.changes.filter(c=>c.selected).length;
     apply.disabled=n===0;
-    apply.textContent='Apply '+n+' correction'+(n===1?'':'s')+' and download';
+    apply.textContent='Apply '+n+' fix'+(n===1?'':'es')+' and download';
     $('#counts').textContent=n+' of '+state.changes.length+' selected';
   }
   function setAll(value){
@@ -1407,7 +1418,7 @@ function setupCorrection() {
   $('#forget').onclick=()=>{file.value='';reset();file.focus();};
   function present(){
     const {changes,paragraphs}=state;
-    summary.textContent=scanCounts(state)+' '+state.matched+' of '+paragraphs+' paragraphs matched a known pattern. Folio checks form only. Footnotes it doesn\'t recognize are not verified.';
+    summary.textContent=scanCounts(state)+' Folio checks citation form only. It does not confirm that sources exist or say what they are cited for, and it does not check footnotes it doesn\'t recognize.';
     result.hidden=false;flags.hidden=!state.flags.length;
     flags.open=state.flags.length>0&&state.flags.length<=5;
     $('#flagCount').textContent='Review separately ('+state.flags.length+')';
@@ -1459,7 +1470,7 @@ function setupCorrection() {
       await meter.step(0,'Opening manuscript…');
       state=await scanCitations(new Uint8Array(await f.arrayBuffer()),meter.step);
       present();
-      await meter.step(5,'Scan complete · '+state.changes.length+' proposed changes');
+      await meter.step(5,'Scan complete · '+state.changes.length+' suggested fix'+(state.changes.length===1?'':'es'));
     }
     catch(e){fail(e);}
     finally {scan.disabled=file.disabled=$('#forget').disabled=false;}
@@ -1491,7 +1502,7 @@ const file = $('#file'), button = $('#manuscript button'), statusBox = $('#statu
 {
   const p = profile;
   for (const [name,value] of [['Body','12 pt · single spaced'],['Footnotes','10 pt · single spaced'],
-    ['Title & subtitle','Centered · all caps'],['Abstract label','Centered · 8 pt after'],['Heading 1','Centered · small caps'],['Heading 2','Centered · italic'],
+    ['Title & subtitle','Centered · all caps'],['Author','Centered · italic'],['Abstract label','Centered · all caps'],['Heading 1','Centered · small caps'],['Heading 2','Centered · italic'],
     ['Margins',p.side+'″ sides · '+p.vertical+'″ vertical']]) {
     const row = document.createElement('div');
     for (const [tag,text] of [['dt',name],['dd',value]]) {
@@ -1518,33 +1529,35 @@ file.onchange = () => {
   const f = file.files[0];
   const valid = f && /\.docx$/i.test(f.name) && f.size && f.size <= 20971520;
   button.disabled = !valid;
-  message(!f || valid ? '' : 'Choose a nonempty .docx up to 20 MiB.', !valid);
+  message(!f || valid ? '' : 'Choose a Word document (.docx) up to 20 MB.', !valid);
 };
 $('#manuscript form').onsubmit = async event => {
   event.preventDefault();
   const f = file.files[0];
   if (!f || button.disabled) return;
   clearLink();
-  button.disabled = file.disabled = $('#cg').disabled = $('#toc').disabled = true;
+  button.disabled = file.disabled = $('#toc').disabled = true;
   message('You can switch windows. Keep this tab open.');
   try {
     await meter.step(0,'Opening manuscript…');
-    const font=$('#cg').checked?profile.referenceFont:profile.font;
-    const {blob,report:r}=await formatDocx(new Uint8Array(await f.arrayBuffer()),font,meter.step,{contents:$('#toc').checked});
+    const {blob,report:r}=await formatDocx(new Uint8Array(await f.arrayBuffer()),profile.font,meter.step,{contents:$('#toc').checked});
     link.download = f.name.slice(0,-5) + '-formatted.docx';
     link.href = URL.createObjectURL(blob);
     link.hidden = false;
     await meter.step(5,'Formatting complete');
     const toc=!r.contents?'':r.contents.added?' Table of contents added with '+r.contents.count+' headings. When Word asks to update fields, choose Yes to add page numbers.':
       r.contents.reason==='existing'?' Your draft already has a table of contents, so Folio left it alone.':' No headings found after the abstract, so no table of contents was added.';
-    message('Copy ready — '+link.download+'. Headings found — '+r.h1+' level 1, '+r.h2+' level 2, '+r.h3+' level 3.'+toc+' Review headings, numbering and notes in Word. '+r.skipped+' paragraphs skipped.');
+    const n=(k,one,many)=>k+' '+(k===1?one:many);
+    const found=[r.h1&&n(r.h1,'main heading','main headings'),r.h2&&n(r.h2,'subheading','subheadings'),r.h3&&n(r.h3,'third-level heading','third-level headings')].filter(Boolean);
+    message('Your formatted copy is ready: '+link.download+'. Folio found '+(found.length?found.join(', '):'no headings')+'.'+toc+
+      (r.skipped?' '+n(r.skipped,'paragraph was','paragraphs were')+' left as is (lists, tables or special formatting).':'')+' Look it over in Word before you send it.');
     link.click();
   } catch (error) {
     meter.reset();
     message('Formatting stopped. No download. '+(error instanceof Refusal ? error.message : 'Could not safely read this file. Check it in Word or try a current Chrome or Edge browser.'),true);
     statusBox.scrollIntoView({block:'nearest'});
   } finally {
-    file.disabled = button.disabled = $('#cg').disabled = $('#toc').disabled = false;
+    file.disabled = button.disabled = $('#toc').disabled = false;
   }
 };
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.6 (2026-12-20)
+
+Cleanup for faculty users.
+
+- Removed the "Use CG Times if installed" option (and the unused `referenceFont` setting). Folio always uses Times New Roman.
+- Citation suggestions and flags are now labeled by the footnote number readers see ("Footnote 14"), not Word's internal note ID, which can differ after notes are moved or deleted. Notes with a custom mark (such as *) use that mark.
+- Removed the "N of M paragraphs matched a known pattern" count, and reworded the summary counts in plain language.
+- Rewrote the "What changes in my copy?" and "How the scan works" text, the error messages for tracked changes and section breaks, and the review flags in plain language. Units now read MB instead of MiB.
+- The header now says "Your files stay on your computer" instead of the version number and "Works offline."
+- The formatting profile lists the author line, and the Abstract label row now describes its typeface instead of its spacing.
+- Fixed the layout of the table-of-contents checkbox.
+- Removed leftover Citation builder styles.
+
 ## 5.5 (2026-12-20)
 
 - Removed the Citation builder tab and `citation.js`. Tab switching moved to `app.js`. The Correct citations tab now links its sources (The Indigo Book and Cornell LII) directly.

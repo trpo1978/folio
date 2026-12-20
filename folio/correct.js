@@ -161,7 +161,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
           if(article&&(!proper.test(article[1])||!/^\p{Lu}/u.test(article[2])))return 0;
           const name=journalName(j[2]);
           if(!article&&!/(?:Review|Journal|L\.? ?(?:Rev|J)\.?|Q\.|Communication|Commc'n)$/.test(j[2]))return 0;
-          if(!name)warn('Check journal abbreviation.');
+          if(!name)warn('Check the journal abbreviation (Bluebook table T13).');
           const abbrev=name||j[2].replace(/L\.?\s*(Rev|J)\.?$/u,'L. $1.');
           if(article){
             const title=article[2],i=article[0].lastIndexOf(title);
@@ -178,7 +178,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
           used=x.length;
         } else if(note&&hit(/^([^,;()]{3,80}),\s*([A-Z][^,;()]{2,130}?) (?:\d+(?:[–-]\d+)? \(\d{4}\)|\(ed\. \d{4}\))/)){
           if(!proper.test(m[1])||!m[1].includes(' ')||!proper.test(m[2])||/\b(?:Rev\.|Journal|L\.J\.|Law Review|Q\.)$/.test(m[2])){
-            warn('Book citation: author and title should be in small caps.');
+            warn('Book citation: put the author and title in small caps.');
           } else {
             const before=m[0].slice(0,m[0].indexOf(m[2],m[1].length)+m[2].length);
             put(before,m[1]+', '+m[2],'Book author and title','smallCaps');
@@ -262,10 +262,10 @@ function scanParagraph(p,where,fields,state,path,story) {
   };
   if(!visible.trim()) return;
   state.paragraphs++;
-  if(visible.length>32000) {flag('Long paragraph skipped');return;}
+  if(visible.length>32000) {flag('Long paragraph not checked. Review its citations yourself.');return;}
   if(/quote|quotation|extract/i.test(value(child(p,'pPr'),'pStyle')||'')||all(p,'*').some(n=>['txbxContent','sdt','fldSimple','fldChar','instrText','hyperlink','drawing','object','pict','sym','vanish','del','moveFrom','altChunk'].includes(n.localName)||fields.has(n)) ||
     within(p,['sdt','txbxContent','hyperlink'])) {
-    if(cue.test(visible)) flag('Protected structure, field, link or quotation');
+    if(cue.test(visible)) flag('Not checked: this paragraph contains a field, link, text box or other special content.');
     return;
   }
   let group=[];
@@ -275,7 +275,7 @@ function scanParagraph(p,where,fields,state,path,story) {
     const text=rs.map(r=>child(r,'t').textContent).join('');
     // A fragment following a special run is not a fresh citation boundary.
     if(text.trim()!==visible.trim()) {
-      if(cue.test(text))flag('Citation crosses protected formatting. Review in Word.');
+      if(cue.test(text))flag('Not checked: this citation runs across special formatting, such as a link or character style. Review it yourself.');
       return;
     }
     const hits=proposals(text,path!==DOC,flag,source);
@@ -283,7 +283,7 @@ function scanParagraph(p,where,fields,state,path,story) {
       state.matched++;
       if(path===NOTES)state.unknown.delete(story);
     } else if(path!==DOC&&/^\s*(?:See |Cf\.|But see |\d+ (?:U\.|F\.)|Id\. at )/.test(text)&&cue.test(text)){
-      flag('Check citation structure and page or section numbers.');
+      flag('Folio couldn\'t read this citation\'s structure. Check its page or section numbers.');
     }
     const owners=[];
     if(hits.length) for(const run of rs) {
@@ -315,7 +315,7 @@ function scanParagraph(p,where,fields,state,path,story) {
        Array.from(node.children).some(n=>n.namespaceURI!==W||!['t','rPr','lastRenderedPageBreak'].includes(n.localName))||
        ['rStyle','vertAlign','position','webHidden'].some(key=>child(rp,key))) {
       analyze();
-      if(cue.test(node.textContent)) flag('Special run left intact',node.textContent);
+      if(cue.test(node.textContent)) flag('Some specially formatted text in this paragraph was not checked.',node.textContent);
     } else group.push(node);
   }
   analyze();
@@ -341,6 +341,20 @@ async function scanCitations(bytes,step) {
     jobs.push({path,root,kind});
   }
   await step?.(2,'Finding paragraphs and notes…');
+  // Label notes by the number the reader sees. Word's internal IDs can drift from
+  // the printed numbers after notes are added, moved or deleted.
+  const shown=new Map();
+  {
+    const doc=state.trees.get(DOC);
+    for(const kind of ['footnoteReference','endnoteReference']){
+      let n=0;
+      for(const ref of doc?all(doc,kind):[]){
+        const custom=['1','true','on'].includes(attr(ref,'customMarkFollows')||'');
+        const mark=custom?(all(ref.parentNode.nextElementSibling||ref,'t')[0]?.textContent||'*'):String(++n);
+        shown.set(kind[0]+attr(ref,'id'),mark);
+      }
+    }
+  }
   const tasks=[];
   for(const {path,root,kind} of jobs) {
     const roots=path===DOC?children(root,'body'):children(root,kind.slice(0,-1)).filter(n=>!attr(n,'type')||attr(n,'type')==='normal');
@@ -348,8 +362,10 @@ async function scanCitations(bytes,step) {
     for(const story of roots) {
       if(path===NOTES){state.unknown.add(story);state.notes.add(story);}
       const fields=fieldRuns(story);
-      const label=path===DOC?'Body':(path===NOTES?'Footnote':'Endnote')+' ID '+attr(story,'id');
-      Array.from(story.getElementsByTagNameNS(space,'p')).forEach((p,i)=>tasks.push([p,label+' · ¶'+(i+1),fields,state,path,story]));
+      const id=attr(story,'id'),mark=path===DOC?'':shown.get((path===NOTES?'f':'e')+id);
+      const label=path===DOC?'Main text':(path===NOTES?'Footnote ':'Endnote ')+(mark??'(unnumbered, Word ID '+id+')');
+      const paras=Array.from(story.getElementsByTagNameNS(space,'p'));
+      paras.forEach((p,i)=>tasks.push([p,label+(path===DOC||paras.length>1?', paragraph '+(i+1):''),fields,state,path,story]));
     }
   }
   await step?.(3,'Scanning paragraphs for citations…');
@@ -425,11 +441,11 @@ async function exportCitations(state,step) {
 const typefaceName=s=>({i:'italics','-i':'roman (not italic)',smallCaps:'small caps'})[s]||s;
 function scanCounts(state) {
   const plural=(n,word)=>n+' '+word+(n===1?'':'s');
-  return state.changes.length+' proposed '+(state.changes.length===1?'fix':'fixes')+' · '+plural(state.flags.length,'flag')+'. Footnotes: '+
-    state.touchedNotes+' with fixes or flags · '+state.cleanNotes+' matched, no change needed · '+state.unrecognized+' not recognized.';
+  return state.changes.length+' suggested '+(state.changes.length===1?'fix':'fixes')+' and '+plural(state.flags.length,'item')+' to review. Footnotes: '+
+    state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation Folio recognizes.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.5 | Citation correction log',
+  const lines=['Folio 5.6 | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Locations use Word XML paragraph positions and internal note IDs.',
     'This is a partial mechanical check. Verify citations against the sources.', '',

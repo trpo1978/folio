@@ -138,7 +138,7 @@ function inspect(path,tree) {
     if(!wordSpace(e.namespaceURI) && !/wordml/.test(e.namespaceURI)) continue;
     if(name==='trackRevisions' && ['false','0','off'].includes(attr(e,'val'))) continue;
     check(!/^(ins|del|delText|delInstrText|trackRevisions|cellIns|cellDel|cellMerge|conflictIns|conflictDel)$|^(moveFrom|moveTo|customXml(Ins|Del|Move|Conflict))|Change$/.test(name),
-      'Tracked changes or active tracking found. Review in Word. No copy created.');
+      'This draft has tracked changes, or Track Changes is turned on. Accept or reject the changes and turn tracking off, then try again.');
     check(!['documentProtection','writeProtection','altChunk'].includes(name),'Protected files and imported chunks are unsupported.');
   }
 }
@@ -430,7 +430,7 @@ async function formatDocx(bytes,font=profile.font,step,options={}) {
   }
   const doc=trees.get(DOC), body=child(doc.documentElement,'body');
   const sections=doc.getElementsByTagNameNS(space,'sectPr');
-  check(body && sections.length===1 && sections[0].parentNode===body,'Only single-section manuscripts are supported.');
+  check(body && sections.length===1 && sections[0].parentNode===body,'This draft has section breaks. Remove them (page breaks are fine) and try again.');
   const margins=children(sections[0],'pgMar');
   check(margins.length===1,'Missing or ambiguous page margins.');
   const x=twips(profile.side), y=twips(profile.vertical);

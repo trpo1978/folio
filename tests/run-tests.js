@@ -77,7 +77,7 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   // Case-name typeface in footnotes (Bluebook 2.1(a)): full citations roman, procedural
   // phrases italic, one-party short forms italic, textual sentences untouched.
   r=await scan(fx('case-typeface.docx'));
-  const sty=(n,t)=>r.state.changes.find(c=>/ID (\d+)/.exec(c.where)[1]==n&&c.type===t)?.styles||[];
+  const sty=(n,t)=>r.state.changes.find(c=>/^Footnote (\d+)/.exec(c.where)?.[1]==n&&c.type===t)?.styles||[];
   ok(sty(1,'Case name').join()==='-i','case 1 italic full-cite name -> roman');
   ok(quiet(r,2),'case 2 Mata (comma in party name) recognized, already correct');
   ok(sty(3,'Case pinpoint').join()==='i','case 3 one-party short form -> italic');
@@ -91,6 +91,9 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   }
   const a=await applied(fx('folio-test-manuscript.docx'));
   ok(/\[sc:Yale L\.J\.\]/.test(a[3])&&/\[i:See, e\.g\.,\]/.test(a[4])&&/\[i:supra\]/.test(a[12]),'applied formatting lands on the right words');
+  // Faculty-facing labels use printed footnote numbers
+  r=await scan(fx('folio-test-manuscript.docx'));
+  ok(r.state.changes.every(c=>/^(Footnote \d+|Main text, paragraph \d+)( |$|,)/.test(c.where)),'labels use footnote numbers');
   console.log(pass+' passed, '+fail+' failed');
   process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1);});

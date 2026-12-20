@@ -4,7 +4,7 @@ const file = $('#file'), button = $('#manuscript button'), statusBox = $('#statu
 {
   const p = profile;
   for (const [name,value] of [['Body','12 pt · single spaced'],['Footnotes','10 pt · single spaced'],
-    ['Title & subtitle','Centered · all caps'],['Abstract label','Centered · 8 pt after'],['Heading 1','Centered · small caps'],['Heading 2','Centered · italic'],
+    ['Title & subtitle','Centered · all caps'],['Author','Centered · italic'],['Abstract label','Centered · all caps'],['Heading 1','Centered · small caps'],['Heading 2','Centered · italic'],
     ['Margins',p.side+'″ sides · '+p.vertical+'″ vertical']]) {
     const row = document.createElement('div');
     for (const [tag,text] of [['dt',name],['dd',value]]) {
@@ -31,33 +31,35 @@ file.onchange = () => {
   const f = file.files[0];
   const valid = f && /\.docx$/i.test(f.name) && f.size && f.size <= 20971520;
   button.disabled = !valid;
-  message(!f || valid ? '' : 'Choose a nonempty .docx up to 20 MiB.', !valid);
+  message(!f || valid ? '' : 'Choose a Word document (.docx) up to 20 MB.', !valid);
 };
 $('#manuscript form').onsubmit = async event => {
   event.preventDefault();
   const f = file.files[0];
   if (!f || button.disabled) return;
   clearLink();
-  button.disabled = file.disabled = $('#cg').disabled = $('#toc').disabled = true;
+  button.disabled = file.disabled = $('#toc').disabled = true;
   message('You can switch windows. Keep this tab open.');
   try {
     await meter.step(0,'Opening manuscript…');
-    const font=$('#cg').checked?profile.referenceFont:profile.font;
-    const {blob,report:r}=await formatDocx(new Uint8Array(await f.arrayBuffer()),font,meter.step,{contents:$('#toc').checked});
+    const {blob,report:r}=await formatDocx(new Uint8Array(await f.arrayBuffer()),profile.font,meter.step,{contents:$('#toc').checked});
     link.download = f.name.slice(0,-5) + '-formatted.docx';
     link.href = URL.createObjectURL(blob);
     link.hidden = false;
     await meter.step(5,'Formatting complete');
     const toc=!r.contents?'':r.contents.added?' Table of contents added with '+r.contents.count+' headings. When Word asks to update fields, choose Yes to add page numbers.':
       r.contents.reason==='existing'?' Your draft already has a table of contents, so Folio left it alone.':' No headings found after the abstract, so no table of contents was added.';
-    message('Copy ready — '+link.download+'. Headings found — '+r.h1+' level 1, '+r.h2+' level 2, '+r.h3+' level 3.'+toc+' Review headings, numbering and notes in Word. '+r.skipped+' paragraphs skipped.');
+    const n=(k,one,many)=>k+' '+(k===1?one:many);
+    const found=[r.h1&&n(r.h1,'main heading','main headings'),r.h2&&n(r.h2,'subheading','subheadings'),r.h3&&n(r.h3,'third-level heading','third-level headings')].filter(Boolean);
+    message('Your formatted copy is ready: '+link.download+'. Folio found '+(found.length?found.join(', '):'no headings')+'.'+toc+
+      (r.skipped?' '+n(r.skipped,'paragraph was','paragraphs were')+' left as is (lists, tables or special formatting).':'')+' Look it over in Word before you send it.');
     link.click();
   } catch (error) {
     meter.reset();
     message('Formatting stopped. No download. '+(error instanceof Refusal ? error.message : 'Could not safely read this file. Check it in Word or try a current Chrome or Edge browser.'),true);
     statusBox.scrollIntoView({block:'nearest'});
   } finally {
-    file.disabled = button.disabled = $('#cg').disabled = $('#toc').disabled = false;
+    file.disabled = button.disabled = $('#toc').disabled = false;
   }
 };
 

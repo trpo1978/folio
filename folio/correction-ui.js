@@ -23,7 +23,7 @@ function setupCorrection() {
     updateLog();
     const n=state.changes.filter(c=>c.selected).length;
     apply.disabled=n===0;
-    apply.textContent='Apply '+n+' correction'+(n===1?'':'s')+' and download';
+    apply.textContent='Apply '+n+' fix'+(n===1?'':'es')+' and download';
     $('#counts').textContent=n+' of '+state.changes.length+' selected';
   }
   function setAll(value){
@@ -37,7 +37,7 @@ function setupCorrection() {
   $('#forget').onclick=()=>{file.value='';reset();file.focus();};
   function present(){
     const {changes,paragraphs}=state;
-    summary.textContent=scanCounts(state)+' '+state.matched+' of '+paragraphs+' paragraphs matched a known pattern. Folio checks form only. Footnotes it doesn\'t recognize are not verified.';
+    summary.textContent=scanCounts(state)+' Folio checks citation form only. It does not confirm that sources exist or say what they are cited for, and it does not check footnotes it doesn\'t recognize.';
     result.hidden=false;flags.hidden=!state.flags.length;
     flags.open=state.flags.length>0&&state.flags.length<=5;
     $('#flagCount').textContent='Review separately ('+state.flags.length+')';
@@ -89,7 +89,7 @@ function setupCorrection() {
       await meter.step(0,'Opening manuscript…');
       state=await scanCitations(new Uint8Array(await f.arrayBuffer()),meter.step);
       present();
-      await meter.step(5,'Scan complete · '+state.changes.length+' proposed changes');
+      await meter.step(5,'Scan complete · '+state.changes.length+' suggested fix'+(state.changes.length===1?'':'es'));
     }
     catch(e){fail(e);}
     finally {scan.disabled=file.disabled=$('#forget').disabled=false;}
