@@ -1,0 +1,88 @@
+{
+  "font": "Times New Roman",
+  "referenceFont": "CG Times",
+  "side": 1.7,
+  "vertical": 1.4,
+  "roles": {
+    "Normal": "body",
+    "BodyText": "body",
+    "BodyText2": "body",
+    "BodyText3": "body",
+    "Title": "title",
+    "ArticleTitle": "title",
+    "YourName": "author",
+    "Author": "author",
+    "Heading1": "h1",
+    "Heading2": "h2",
+    "Heading3": "h3",
+    "BlockQuote": "quote",
+    "Quote": "quote",
+    "FootnoteText": "note",
+    "Subtitle": "subtitle",
+    "ArticleSubtitle": "subtitle"
+  },
+  "layout": {
+    "body": {
+      "points": 12,
+      "alignment": "both",
+      "first": 0.25
+    },
+    "title": {
+      "points": 12,
+      "alignment": "center",
+      "caps": true,
+      "after": 6
+    },
+    "author": {
+      "points": 12,
+      "alignment": "center",
+      "italic": true,
+      "after": 6
+    },
+    "h1": {
+      "points": 12,
+      "alignment": "center",
+      "smallCaps": true,
+      "before": 12,
+      "after": 6
+    },
+    "h2": {
+      "points": 12,
+      "alignment": "center",
+      "italic": true,
+      "before": 9,
+      "after": 6
+    },
+    "h3": {
+      "points": 12,
+      "alignment": "left",
+      "before": 6,
+      "after": 3
+    },
+    "quote": {
+      "points": 10.5,
+      "alignment": "both",
+      "inset": 0.25,
+      "before": 6,
+      "after": 6
+    },
+    "note": {
+      "points": 10,
+      "alignment": "both",
+      "first": 0.25
+    },
+    "abstract": {
+      "points": 12,
+      "alignment": "center",
+      "caps": true,
+      "before": 12,
+      "after": 8
+    },
+    "subtitle": {
+      "points": 12,
+      "alignment": "center",
+      "caps": true,
+      "after": 6
+    }
+  }
+}

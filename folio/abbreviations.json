@@ -1,0 +1,17 @@
+{
+ "journals": {
+   "Journal":"J.", "Law":"L.", "Review":"Rev.", "Quarterly":"Q.", "Communication":"Commc'n",
+   "Society":"Soc'y", "University":"U.", "Legal":"Legal", "Rhetoric":"Rhetoric","Writing":"Writing",
+   "Written":"Written","Composition":"Composition","Studies":"Stud.","American":"Am.","Association":"Ass'n",
+   "Technology":"Tech.","Science":"Sci.","Engaging":"Engaging","Yale":"Yale","Harvard":"Harv.",
+   "Vanderbilt":"Vand.","Dickinson":"Dick.","Stanford":"Stan.","California":"Cal.","Michigan":"Mich.",
+   "Virginia":"Va.","Texas":"Tex.","Pennsylvania":"Pa.","Columbia":"Colum.","Georgetown":"Geo.",
+   "Chicago":"Chi.","New York":"N.Y.","L":"L.","J":"J.","Rev":"Rev.","Q":"Q.","L.J.":"L.J.","of":"of","&":"&"
+ },
+ "parties":{
+   "Board":"Bd.","Education":"Educ.","Corporation":"Corp.","Company":"Co.","Construction":"Constr.",
+   "Department":"Dep't","Association":"Ass'n","International":"Int'l","National":"Nat'l","Commission":"Comm'n",
+   "Government":"Gov't","Insurance":"Ins.","Manufacturing":"Mfg.","University":"Univ."
+ },
+ "reporters":[[4,"Dall."],[13,"Cranch"],[25,"Wheat."],[41,"Pet."],[65,"How."],[67,"Black"],[90,"Wall."]]
+}

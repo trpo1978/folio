@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Folio 5.2 review · Manuscripts and citations</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#183830;font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(960px,90%);margin:auto}
+header{border-bottom:1px solid #ccd3cb}
+header div,header strong,header span,button,dl div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header div{height:82px}
+strong,h1,h2{font:normal 32px Georgia,serif;letter-spacing:-.035em}
+header span{font-size:14px}
+.label{margin:clamp(38px,8vh,90px) 0 10px;text-transform:uppercase;font:bold 12px system-ui;letter-spacing:.16em;color:#93522d}
+h1{font-size:clamp(42px,6vw,66px);line-height:1.09;margin:0}
+p{color:#50605b;margin:6px 0 16px}
+.intro{font-size:18px;margin:16px 0 36px}
+.grid{display:grid;grid-template-columns:1.42fr 1fr;gap:26px}
+section,aside{border:1px solid #ced5cc;border-radius:12px;padding:clamp(22px,3vw,36px);min-width:0}
+section{background:#fff;box-shadow:0 5px 18px #203b3010}
+aside{background:#eaf0e9}
+label,h2{font:normal 26px Georgia,serif;margin:0}
+input,button{width:100%;font:inherit;border-radius:6px}
+input{border:1px dashed #869b92;padding:24px 14px;margin:6px 0 20px;background:#fafbf9}
+input::file-selector-button{background:white;color:#193d32;border:1px solid #94a69f;padding:10px 14px;border-radius:4px;margin-right:14px;font:600 14px system-ui;cursor:pointer}
+button{padding:10px 22px;background:#124b3b;color:white;border:0;cursor:pointer;font-weight:600}
+button span{font-size:24px}
+button:disabled{background:#50665f;cursor:default}
+button:enabled:hover{background:#092f24}
+:focus-visible{outline:3px solid #b05415;outline-offset:4px}
+dl div{border-bottom:1px solid #cad5c9;padding:6px 0;font-size:15px}
+dd{margin:0;text-align:right;font-weight:600}
+aside p,#hint{font-size:14px}
+aside p{margin-bottom:0}
+details{margin:28px 0 70px;border-top:1px solid #ccd3cb;padding-top:20px}
+summary,a{font-weight:600;cursor:pointer;color:#164838}
+#status{overflow-wrap:anywhere;font-size:15px}
+#status:not(:empty){margin-top:16px}
+.error{color:#9c341c}
+@media(max-width:740px){.grid{grid-template-columns:1fr}header div{height:68px}.intro{margin-bottom:24px}}
+.private{font-size:14px;margin:16px 0 0}
+.choice{display:flex;align-items:center;gap:10px;font:600 16px system-ui}
+#cg{width:18px;height:18px;margin:0;accent-color:#124b3b}
+.fontnote{font-size:14px}
+nav,.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+nav button,.tools button{background:transparent;color:#174638;width:auto;font-size:15px;padding:9px 14px;border:1px solid #a7b9ac}
+nav button[aria-pressed=true],nav button:enabled:hover,.tools button:enabled:hover{background:#164838;color:white}
+main .label{margin-top:32px}
+#builder label{display:block;font:600 15px system-ui;margin-bottom:12px}
+#builder input,#builder select{display:block;box-sizing:border-box;width:100%;font:400 16px system-ui;padding:10px;margin:5px 0;border-radius:5px;border:1px solid #899d92;color:#173c32;background:white}
+#hintCite{font-size:14px}
+#preview{font:21px/1.6 Georgia,serif;overflow-wrap:anywhere;margin:22px 0;background:white;padding:18px;border-left:3px solid #9c5528}
+#citations aside{align-self:start}
+#citations aside p{margin-top:18px}
+@media(max-width:500px){nav button{font-size:13px;padding:9px 6px}}
+#summary:not(:empty){margin:22px 0;padding:16px;background:#eaf0e9;color:#193d32;border-left:3px solid #124b3b;overflow-wrap:anywhere}
+#choices{max-height:52vh;overflow:auto;border:1px solid #ccd3cb;border-radius:8px;background:white;margin:16px 0}
+#choices label{display:flex;align-items:flex-start;gap:14px;padding:18px;border-bottom:1px solid #d9ded8;cursor:pointer;font:19px/1.5 Georgia,serif;overflow-wrap:anywhere}
+#choices label:hover,#choices label:focus-within{background:#f4f7f3}
+#choices input{flex:none;width:20px;height:20px;margin:1px;accent-color:#164838}
+#choices small{display:block;font:14px/1.6 system-ui;color:#50605b}
+#choices small:first-child{font-weight:600}
+.was,.now{white-space:pre-wrap}
+.was{color:#89381e}.now{color:#114a34}
+#counts{align-self:center;margin-left:10px}
+#flagList{max-height:40vh;overflow:auto;overflow-wrap:anywhere}
+#flagList li{padding:7px}
+#apply{justify-content:center}
+
+.meter{margin:16px 0 8px;color:#124b3b;scroll-margin:24px}
+.meter div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:baseline}
+.meter small{font-variant-numeric:tabular-nums}
+.meter progress{display:block;width:100%;height:12px;margin-top:8px;accent-color:#14604a;border:0;background:#dbe6df;border-radius:8px;overflow:hidden}
+.meter progress::-webkit-progress-bar{background:#dbe6df}
+.meter progress::-webkit-progress-value{background:#14604a;border-radius:8px}
+.meter progress::-moz-progress-bar{background:#14604a}
+#status.error,#summary.error{background:#fff1e9;border-left:4px solid #993715;padding:14px;color:#812d13;font-weight:600}
+</style>
+
+</head>
+<body>
+<header><div class="wrap"><strong><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9Q11 4 3 5v23q8-1 15 4 7-5 15-4V5q-8-1-15 4v23M7 10q4 0 8 2m-8 3q4 0 8 2m-8 3q4 0 8 2M21 12q4-2 8-2m-8 7q4-2 8-2m-8 7q4-2 8-2"/></svg>Folio</strong>
+<span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> 5.2 review · Works offline</span></div></header>
+<main class="wrap">
+<nav aria-label="Folio tools"><button aria-pressed="true" aria-controls="manuscript">Manuscript formatter</button><button aria-pressed="false" aria-controls="correction">Correct citations</button><button aria-pressed="false" aria-controls="citations">Citation builder</button></nav>
+<div id="manuscript">
+<p class="label">Law review manuscripts</p>
+<h1>Format your manuscript</h1>
+<p class="intro">Choose a Word draft and download a formatted copy. Your original stays untouched.</p>
+<div class="grid">
+<section>
+<form>
+<label for="file">Choose a manuscript</label>
+<p id="hint">Word document (.docx) · Up to 20 MiB</p>
+<input id="file" type="file" accept=".docx" aria-describedby="hint">
+<label class="choice"><input id="cg" type="checkbox"> Use CG Times if installed</label>
+<p class="fontnote">The default is Times New Roman. Word may substitute a missing font.</p>
+<button disabled>Format <span aria-hidden="true">→</span></button>
+</form>
+<div class="meter" id="formatMeter" hidden>
+<div><strong role="status" id="formatMeterLabel"></strong><small></small></div>
+<progress aria-labelledby="formatMeterLabel" max="5" value="0"></progress>
+</div>
+
+<p class="private">Your file stays in this browser. No upload or account required.</p>
+<div role="status" aria-live="polite" id="status"></div>
+<a hidden id="download">Download formatted copy</a>
+</section>
+<aside>
+<h2>Formatting profile</h2>
+<dl id="profile"></dl>
+<p>Based on Eugene Volokh’s UCLA article template. Folio recognizes selected bold or centered labels and keeps numbering intact.</p>
+</aside>
+</div>
+<details><summary>What changes in my copy?</summary>
+<p>Use a separate paragraph for ABSTRACT. Folio adds 8 points below the label and leaves existing blank lines in place. For reliable results use Word’s Title and Heading 1–3 styles. Review directly formatted headings after download.</p>
+<p>Folio sets portrait US Letter and margins and directly formats recognized paragraphs and ordinary text runs, including pasted fonts, sizes and spacing. It replaces title and heading colors and paragraph borders. It leaves wording, citations, headings and numbering in place. It does not check Bluebook rules. Folio centers recognized lettered headings and removes uniform heading bold. Word keeps control of automatic labels. Check alignment and numbering in Word. Folio skips ordinary lists, tables, fields, links and special runs during direct formatting. Changing the document’s default font can affect inherited text there. Narrower pages can affect wrapping. Review wide objects in Word.</p>
+<p>Use a trusted single-section draft. Signed files, macros, protection and externally linked resources other than hyperlinks are unsupported. Tracking or unresolved revisions will stop formatting. Check the copy in Word for page breaks, note references, fields, links and figures before sharing. Metadata, comments and external hyperlinks remain.</p>
+<p>Folio processes your file in memory in this browser. Choose a private download folder outside cloud sync and save under a new name. Close the tab when finished.</p></details>
+</div>
+<div id="correction" hidden>
+<p class="label">Manuscript-wide review</p>
+<h1>Correct citations</h1>
+<p class="intro">Scan the document, including tables, footnotes and endnotes. Review the changes together and download a separate Word copy.</p>
+<div class="grid">
+<section>
+<label for="draft">Choose a manuscript</label>
+<p class="fontnote" id="sizeLimit">Word document (.docx) · Up to 20 MiB · Local only</p>
+<input type="file" id="draft" accept=".docx" aria-describedby="sizeLimit">
+<button type="button" id="scan" disabled>Scan citations <span aria-hidden="true">→</span></button>
+<div class="meter" id="citeMeter" hidden>
+<div><strong role="status" id="citeMeterLabel"></strong><small></small></div>
+<progress aria-labelledby="citeMeterLabel" max="5" value="0"></progress>
+</div>
+<div class="tools"><button type="button" id="forget">Clear file and results</button></div>
+</section>
+<aside><h2>Law review conventions</h2>
+<p>Review suggested fixes for citation signals, case names in notes, reporters, page ranges, U.S. codes, journals and books. Check abbreviations and historical parallels against your sources.</p>
+<p>It cannot verify authorities, page numbers or what <i>Id.</i> refers to. Unrecognized forms may pass without a warning. Review quotations and context before applying.</p>
+</aside>
+</div>
+<p id="summary" role="status" aria-live="polite"></p>
+<a hidden id="saved">Download corrected copy</a>
+<p><a hidden id="logLink">Save review log (.txt with private excerpts)</a></p>
+<div id="review" hidden>
+<div id="selection">
+<h2>Proposed corrections</h2>
+<div class="tools"><button id="every">Select all</button><button id="none">Select none</button><span id="counts" role="status"></span></div>
+<div id="choices"></div>
+<button id="apply" disabled>Apply and download</button>
+</div>
+<details id="flags"><summary id="flagCount">Review separately</summary><ul id="flagList"></ul></details>
+</div>
+<details><summary>How the scan works</summary>
+<p>Each check box applies one displayed citation fragment. Clear any you want to keep. The original stays untouched. The copy keeps the existing layout, although punctuation and typeface changes can affect line breaks. To change layout too, use the manuscript formatter on the corrected copy.</p>
+<p>Folio checks recognizable citation clauses at paragraph starts and after separators. It skips detected quotations, fields, hyperlinks and protected runs. Check unmarked quotations, unusual citations and missing pinpoints manually. It refuses detected revisions or active tracking. Review notes are partial and refer to Word’s internal note IDs. No changes are recorded as Word revisions. Use Compare in Word.</p>
+<p>The rules use selected conventions from The Indigo Book and Cornell LII, with separate law review typography. See Citation builder for sources. This is a mechanical check, with no guarantee of Bluebook compliance.</p>
+</details>
+</div>
+<div id="citations" hidden>
+<p class="label">Legal citations</p>
+<h1>Build a citation</h1>
+<p class="intro">Draft one Bluebook-style full citation from your source details. Your manuscript stays separate.</p>
+<div class="grid">
+<section>
+<form id="builder" autocomplete="off">
+<label>Source type<select id="kind"><option value="case">Reported case</option><option value="statute">U.S. Code section</option><option value="article">Law journal article</option></select></label>
+<label>Typeface convention<select id="mode"><option value="law">Law review footnote</option><option value="practice">Brief or memorandum</option></select></label>
+<p id="hintCite"></p>
+<div id="inputs"></div>
+<button type="submit">Format citation <span aria-hidden="true">→</span></button>
+<div class="tools"><button id="example" type="button">Try example</button><button id="resetCite" type="button">Clear fields</button></div>
+</form></section>
+<aside><h2>Citation preview</h2>
+<div id="preview" aria-live="polite"></div>
+<button disabled id="copy" type="button">Copy citation</button>
+<p role="status" id="feedback"></p>
+<p>Folio uses local patterns. It cannot verify authorities or abbreviate names for you. No manuscript scan, short forms, signals or citation history.</p>
+<p>Law review mode uses roman case names and small caps for journal names. Brief mode italicizes case names. Article titles use italics in both modes.</p>
+</aside></div>
+<details><summary>Sources and limits</summary>
+<p>This independent drafting aid uses selected conventions from The Indigo Book 2.0 and Cornell LII’s Introduction to Basic Legal Citation. It does not reproduce or certify compliance with The Bluebook. The law review typography is a separate editorial choice.</p>
+<p>Optional reading opens external sites in a new tab. Folio sends no field values. See <a target="_blank" rel="noopener noreferrer" href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html">The Indigo Book</a> (R2, R11–12, R16, R30) and Cornell on <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/2-200">cases</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/2-300">statutes</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/2-800">articles</a>.</p>
+</details></div>
+<noscript>Enable JavaScript in this browser to format your document locally.</noscript>
+</main><script>'use strict';
+const profile = {
+  "font": "Times New Roman",
+  "referenceFont": "CG Times",
+  "side": 1.7,
+  "vertical": 1.4,
+  "roles": {
+    "Normal": "body",
+    "BodyText": "body",
+    "BodyText2": "body",
+    "BodyText3": "body",
+    "Title": "title",
+    "ArticleTitle": "title",
+    "YourName": "author",
+    "Author": "author",
+    "Heading1": "h1",
+    "Heading2": "h2",
+    "Heading3": "h3",
+    "BlockQuote": "quote",
+    "Quote": "quote",
+    "FootnoteText": "note",
+    "Subtitle": "subtitle",
+    "ArticleSubtitle": "subtitle"
+  },
+  "layout": {
+    "body": {
+      "points": 12,
+      "alignment": "both",
+      "first": 0.25
+    },
+    "title": {
+      "points": 12,
+      "alignment": "center",
+      "caps": true,
+      "after": 6
+    },
+    "author": {
+      "points": 12,
+      "alignment": "center",
+      "italic": true,
+      "after": 6
+    },
+    "h1": {
+      "points": 12,
+      "alignment": "center",
+      "smallCaps": true,
+      "before": 12,
+      "after": 6
+    },
+    "h2": {
+      "points": 12,
+      "alignment": "center",
+      "italic": true,
+      "before": 9,
+      "after": 6
+    },
+    "h3": {
+      "points": 12,
+      "alignment": "left",
+      "before": 6,
+      "after": 3
+    },
+    "quote": {
+      "points": 10.5,
+      "alignment": "both",
+      "inset": 0.25,
+      "before": 6,
+      "after": 6
+    },
+    "note": {
+      "points": 10,
+      "alignment": "both",
+      "first": 0.25
+    },
+    "abstract": {
+      "points": 12,
+      "alignment": "center",
+      "caps": true,
+      "before": 12,
+      "after": 8
+    },
+    "subtitle": {
+      "points": 12,
+      "alignment": "center",
+      "caps": true,
+      "after": 6
+    }
+  }
+};
+'use strict';
+// ZIP32 with stored or raw DEFLATE parts. Validate before any edits.
+const MB = 1048576, encoder = new TextEncoder(), decoder = new TextDecoder('utf-8',{fatal:true});
+const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const STRICT='http://purl.oclc.org/ooxml/wordprocessingml/main';
+const wordSpace=ns=>ns===W||ns===STRICT;
+const saveAdvice='In Word, save a separate copy as Word Document (.docx) and try that copy.';
+function validateWordPart(root,kind,space) {
+  const label=({document:'main text',styles:'styles',footnotes:'footnotes',endnotes:'endnotes',numbering:'numbering'})[kind];
+  check(root.localName===kind&&wordSpace(root.namespaceURI),'Unrecognized Word format in the '+label+'. '+saveAdvice);
+  check(!space||root.namespaceURI===space,'The '+label+' and other parts use different Word formats. '+saveAdvice);
+  const other=root.namespaceURI===STRICT?W:STRICT;
+  for(const e of all(root.ownerDocument,'*')) {
+    check(e.namespaceURI!==other&&!Array.from(e.attributes).some(a=>a.namespaceURI===other),
+      'Mixed Strict and standard Word formats in the '+label+'. '+saveAdvice);
+  }
+  return root.namespaceURI;
+}
+const DOC='word/document.xml', STY='word/styles.xml', FX='word/stylesWithEffects.xml';
+const MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+class Refusal extends Error {}
+function check(ok, reason='Unsupported or damaged Word file. No copy created.') {
+  if (!ok) throw new Refusal(reason);
+}
+const table=Uint32Array.from({length:256},(_,i)=>{
+  for(let k=0;k<8;k++) i=(i>>>1)^((i&1)?0xedb88320:0);
+  return i;
+});
+function crc(data) {
+  let c=-1;
+  for(const byte of data) c=(c>>>8)^table[(c^byte)&255];
+  return (c^-1)>>>0;
+}
+async function inflate(raw,size) {
+  const reader=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const data=new Uint8Array(size);
+  let offset=0;
+  try {
+    while(true) {
+      const {value,done}=await reader.read();
+      if(done) break;
+      check(offset+value.length<=size);
+      data.set(value,offset);
+      offset+=value.length;
+    }
+    check(offset===size);
+    return data;
+  } finally { await reader.cancel().catch(()=>{}); }
+}
+async function unpack(bytes) {
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+  const u=i=>view.getUint16(i,true), l=i=>view.getUint32(i,true);
+  const end=bytes.length-22;
+  check(end>=0 && end<20*MB && l(end)===0x06054b50 && !l(end+4) && !u(end+20),
+    'Choose an unencrypted .docx up to 20 MiB without a ZIP comment.');
+  let pos=l(end+16), total=0;
+  const count=u(end+10), start=pos, parts=new Map(), names=new Set();
+  check(count<=1500 && count===u(end+8) && pos+l(end+12)===end);
+  for(let i=0;i<count;i++) {
+    check(l(pos)===0x02014b50 && !u(pos+34));
+    const flags=u(pos+8), method=u(pos+10), sum=l(pos+16), len=l(pos+20), size=l(pos+24);
+    const n=u(pos+28), at=l(pos+42);
+    check(!(flags & ~0x80e) && [0,8].includes(method) && l(at)===0x04034b50 &&
+          u(at+6)===flags && u(at+8)===method && u(at+26)===n);
+    const name=decoder.decode(bytes.subarray(pos+46,pos+46+n)), key=name.toLowerCase();
+    check(name && !names.has(key) && !/[\\\x00-\x1f]|^\/|(^|\/)\.\.?(\/|$)/.test(name)
+      && decoder.decode(bytes.subarray(at+30,at+30+n))===name);
+    names.add(key);
+    total+=size;
+    check(total<=64*MB && (!/\.(xml|rels)$/.test(key)||size<=8*MB),'Document is too large when expanded.');
+    const offset=at+30+n+u(at+28);
+    check(offset+len<=start);
+    const raw=bytes.subarray(offset,offset+len);
+    const data=method===8?await inflate(raw,size):raw;
+    check(data.length===size && crc(data)===sum);
+    parts.set(name,{data,raw,method,sum});
+    pos+=46+n+u(pos+30)+u(pos+32);
+  }
+  check(pos===end);
+  return parts;
+}
+async function replacePart(parts,name,data) {
+  const compressed=new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  const raw=new Uint8Array(await new Response(compressed).arrayBuffer());
+  parts.set(name,{data,raw,method:8,sum:crc(data)});
+}
+function pack(parts) {
+  const files=[], directory=[];
+  let offset=0, length=0;
+  for(const [name,{data,raw,method,sum}] of parts) {
+    const id=encoder.encode(name);
+    for(const central of [false,true]) {
+      const head=new Uint8Array(central?46:30), view=new DataView(head.buffer);
+      const u=(i,v)=>view.setUint16(i,v,true), l=(i,v)=>view.setUint32(i,v,true);
+      const b=central?6:4;
+      l(0,central?0x02014b50:0x04034b50);
+      u(4,20); u(b,20); u(b+2,2048); u(b+4,method); u(b+8,33);
+      l(b+10,sum); l(b+14,raw.length); l(b+18,data.length); u(b+22,id.length);
+      if(central) {
+        l(42,offset);
+        directory.push(head,id);
+        length+=46+id.length;
+      } else files.push(head,id,raw);
+    }
+    offset+=30+id.length+raw.length;
+  }
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,parts.size,true); end.setUint16(10,parts.size,true);
+  end.setUint32(12,length,true); end.setUint32(16,offset,true);
+  return new Blob([...files,...directory,end],{type:MIME});
+}
+
+function parseXml(data) {
+  const text=decoder.decode(data);
+  check(!/<!DOCTYPE|<\?xml-stylesheet|\x00/i.test(text) &&
+    !/^<\?xml\s[^?]*encoding\s*=\s*["'](?!utf-8["'])/i.test(text),'Use UTF-8 Word XML without DTDs or linked stylesheets.');
+  const tree=new DOMParser().parseFromString(text,'application/xml');
+  check(!tree.getElementsByTagNameNS('*','parsererror').length);
+  return tree;
+}
+const all=(root,name)=>Array.from(root.getElementsByTagNameNS('*',name));
+const children=(node,name)=>Array.from(node.children).filter(e=>e.namespaceURI===node.namespaceURI && e.localName===name);
+const attr=(node,key)=>node.getAttributeNS(node.namespaceURI,key);
+function inspect(path,tree) {
+  if(path==='[Content_Types].xml') {
+    check(all(tree,'Override').some(n=>n.getAttribute('PartName')==='/'+DOC &&
+      n.getAttribute('ContentType')===MIME+'.main+xml'),'Choose a standard Word .docx.');
+    check(!all(tree,'*').some(n=>/signature|macroenabled|vbaProject|activex/i.test(n.getAttribute('ContentType'))));
+  }
+  for(const e of tree.getElementsByTagName('*')) {
+    const name=e.localName;
+    if(name==='Relationship') {
+      const kind=e.getAttribute('Type')||'';
+      check(!kind.includes('digital-signature') && (e.getAttribute('TargetMode')!=='External'||kind.endsWith('/hyperlink')),
+        'Signed documents and external resources other than hyperlinks are unsupported.');
+    }
+    if(!wordSpace(e.namespaceURI) && !/wordml/.test(e.namespaceURI)) continue;
+    if(name==='trackRevisions' && ['false','0','off'].includes(attr(e,'val'))) continue;
+    check(!/^(ins|del|delText|delInstrText|trackRevisions|cellIns|cellDel|cellMerge|conflictIns|conflictDel)$|^(moveFrom|moveTo|customXml(Ins|Del|Move|Conflict))|Change$/.test(name),
+      'Tracked changes or active tracking found. Review in Word. No copy created.');
+    check(!['documentProtection','writeProtection','altChunk'].includes(name),'Protected files and imported chunks are unsupported.');
+  }
+}
+// Apply local properties only. Editing Normal globally would also reflow unrelated
+// styles, lists, headers, tables and comments through inheritance.
+const NOTES='word/footnotes.xml';
+const order={
+  styles:'docDefaults latentStyles style',docDefaults:'rPrDefault pPrDefault',rPrDefault:'rPr',
+  sectPr:'headerReference footerReference footnotePr endnotePr type pgSz pgMar paperSrc pgBorders lnNumType pgNumType cols formProt vAlign noEndnote titlePg textDirection bidi rtlGutter docGrid printerSettings sectPrChange',
+  p:'pPr', r:'rPr',
+  pPr:'pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi adjustRightInd snapToGrid spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection textAlignment textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange',
+  rPr:'rStyle rFonts b bCs i iCs caps smallCaps strike dstrike outline shadow emboss imprint noProof snapToGrid vanish webHidden color spacing w kern position sz szCs highlight u effect bdr shd fitText vertAlign rtl cs em lang eastAsianLayout specVanish oMath rPrChange',
+  pBdr:'top left bottom right between bar'
+};
+function borders(node) {
+  return node.namespaceURI===STRICT?'top start bottom end between bar':order.pBdr;
+}
+function prop(parent,name) {
+  const W=parent.namespaceURI;
+  check(wordSpace(W));
+  const found=children(parent,name);
+  check(found.length<2,'Duplicate formatting property. Check this file in Word.');
+  if(found.length) return found[0];
+  const keys=(parent.localName==='pBdr'?borders(parent):order[parent.localName]).split(' ');
+  check(keys.includes(name));
+  const next=Array.from(parent.children).find(e=>e.namespaceURI!==W || !keys.includes(e.localName) || keys.indexOf(e.localName)>keys.indexOf(name));
+  return parent.insertBefore(parent.ownerDocument.createElementNS(W,parent.prefix?parent.prefix+':'+name:name),next||null);
+}
+function set(node,attrs) {
+  const W=node.namespaceURI;
+  check(wordSpace(W));
+  // A default namespace covers elements only. Use an in-scope prefix for attributes.
+  let prefix=node.prefix||node.lookupPrefix(W);
+  if(!prefix) {
+    prefix='folioWord';
+    while(node.lookupNamespaceURI(prefix)) prefix+='X';
+    node.setAttributeNS('http://www.w3.org/2000/xmlns/','xmlns:'+prefix,W);
+  }
+  for(const [k,v] of Object.entries(attrs)) {
+    if(v===null) node.removeAttributeNS(W,k);
+    else node.setAttributeNS(W,(node.getAttributeNodeNS(W,k)?.prefix||prefix)+':'+k,String(v));
+  }
+}
+const child=(e,key)=>e && children(e,key)[0];
+const value=(e,key)=>child(e,key)?.getAttributeNS(e.namespaceURI,'val');
+const val=(e,key,v)=>set(prop(e,key),{val:v});
+const twips=inches=>Math.round(1440*(inches||0));
+function styleIndex(tree) {
+  const index=new Map();
+  let standard;
+  for(const s of children(tree.documentElement,'style')) {
+    const id=attr(s,'styleId');
+    if(!id) continue;
+    check(!index.has(id),'Duplicate styles found.');
+    index.set(id,s);
+    if(attr(s,'type')==='paragraph' && ['1','true','on'].includes(attr(s,'default'))) standard=id;
+  }
+  return {index,standard:standard||'Normal'};
+}
+function chain(index,id) {
+  const list=[];
+  while(id && index.has(id)) {
+    const s=index.get(id);
+    check(!list.includes(s),'Circular style inheritance.');
+    list.push(s);
+    id=value(s,'basedOn');
+  }
+  return list;
+}
+function applyParagraph(pp,rule,display) {
+  const W=pp.namespaceURI;
+  if(display) {
+    val(pp,'keepNext',1);
+    val(pp,'keepLines',1);
+    const border=prop(pp,'pBdr');
+    for(const side of borders(pp).split(' ')) {
+      const edge=prop(border,side);
+      for(const k of ['color','themeColor','themeTint','themeShade','sz','space','shadow','frame'])
+        edge.removeAttributeNS(W,k);
+      set(edge,{val:'nil'});
+    }
+  }
+  set(prop(pp,'spacing'),{line:240,lineRule:'auto',before:(rule.before||0)*20,after:(rule.after||0)*20,
+    beforeLines:null,afterLines:null,beforeAutospacing:0,afterAutospacing:0});
+  const inset=twips(rule.inset);
+  set(prop(pp,'ind'),{left:W===STRICT?null:inset,right:W===STRICT?null:inset,firstLine:twips(rule.first),hanging:null,
+    leftChars:null,rightChars:null,firstLineChars:null,hangingChars:null,start:W===STRICT?inset:null,end:W===STRICT?inset:null,startChars:null,endChars:null});
+  val(pp,'contextualSpacing',0);
+  val(pp,'jc',W===STRICT&&rule.alignment==='left'?'start':rule.alignment);
+}
+function applyText(rp,rule,display,font) {
+  set(prop(rp,'rFonts'),{ascii:font,hAnsi:font,asciiTheme:null,hAnsiTheme:null});
+  val(rp,'sz',rule.points*2);
+  if(display) {
+    set(prop(rp,'color'),{val:'000000',themeColor:null,themeTint:null,themeShade:null});
+    val(rp,'spacing',0);
+    if(!child(rp,'b')) val(rp,'b',0);
+    if(rule.italic) val(rp,'i',1);
+    if(rule.caps || rule.smallCaps) {
+      if(rule.caps) val(rp,'caps',1);
+      else child(rp,'caps')?.remove();
+      val(rp,'smallCaps',rule.smallCaps?1:0);
+    }
+  }
+}
+// A complex field can span several paragraphs. Treat all its runs as opaque,
+// including results, even when they look like ordinary prose.
+function fieldRuns(root) {
+  const protectedRuns=new Set();
+  let depth=0;
+  for(const r of root.getElementsByTagNameNS(root.namespaceURI,'r')) {
+    if(depth) protectedRuns.add(r);
+    for(const marker of children(r,'fldChar')) {
+      protectedRuns.add(r);
+      const type=attr(marker,'fldCharType');
+      if(type==='begin') depth++;
+      else if(type==='end') depth--;
+      else check(type==='separate' && depth>0,'Malformed field markers.');
+      check(depth>=0,'Unbalanced fields. Review the document in Word.');
+    }
+  }
+  check(depth===0,'Unbalanced fields. Review the document in Word.');
+  return protectedRuns;
+}
+async function formatStory(root,styles,notes,report,font,step) {
+  const W=root.namespaceURI;
+  const fields=fieldRuns(root);
+  const plan=notes?new Map():directLayout(root,styles,fields);
+  const letters=notes?new Map():letterHeadings(root,styles,fields,plan);
+  const paragraphs=children(root,'p');
+  for(const [i,p] of paragraphs.entries()) {
+    if(step && i && i%32===0) await step(2,'Formatting paragraphs…',i,paragraphs.length);
+    const letter=letters.get(p);
+    const pp=child(p,'pPr');
+    const id=value(pp,'pStyle')||styles.standard;
+    let role=notes?'note':roleFor(p,styles,id);
+    if(role==='preserve'){report.skipped++;continue;}
+    if(plan.get(p)==='preserve') {report.centered++;continue;}
+    if(plan.has(p)) role=plan.get(p);
+    const ancestors=chain(styles.index,id);
+    const props=[pp,...ancestors.map(s=>child(s,'pPr'))];
+    const display=['title','subtitle','author','abstract','h1','h2','h3'].includes(role);
+    // Word's built-in Subtitle can carry just an ilvl without a list ID.
+    // Exempt that style-only hint, never direct or linked list numbering.
+    const numbered=props.some((q,i)=>{
+      const num=child(q,'numPr');
+      return num && !(role==='subtitle' && i>0 && !styles.linked.has(id) &&
+        num.children.length===1 && child(num,'ilvl'));
+    });
+    if(!role || (numbered && !letter?.automatic && !/^h[123]$/.test(roleFor(p,styles,id))) || props.some(q=>child(q,'framePr')||child(q,'bidi')) ||
+       (!display && props.some(q=>['hanging','hangingChars'].some(k=>child(q,'ind')?.hasAttributeNS(W,k)))) ||
+       !ancestors.length || attr(ancestors[0],'type')!=='paragraph') {
+      report.skipped++; continue;
+    }
+    const rule=profile.layout[role];
+    const runs=children(p,'r').filter(r=>!fields.has(r) && children(r,'t').some(t=>t.textContent.trim()) &&
+      Array.from(r.children).every(e=>e.namespaceURI===W && ['rPr','t','tab','br','cr','softHyphen','noBreakHyphen'].includes(e.localName)));
+    if(!runs.length) {report.skipped++;continue;}
+    if(plan.has(p)) report.detected++;
+    if(/^h[123]$/.test(role)) report[role]++;
+    const paragraph=prop(p,'pPr');
+    applyParagraph(paragraph,rule,display);
+    const mark=prop(paragraph,'rPr');
+    applyText(mark,rule,display,font);
+    if(letter) {
+      report[letter.automatic?'automatic':'manual']++;
+      if(letter.uniformBold) val(mark,'b',0);
+    }
+    report[notes?'notes':'paragraphs']++;
+    for(const r of runs) {
+      const rp=child(r,'rPr');
+      const character=value(rp,'rStyle');
+      const face=child(rp,'rFonts');
+      if((character && !['DefaultParagraphFont','Emphasis','Strong','TitleChar','SubtitleChar','Heading1Char','Heading2Char','Heading3Char'].includes(character)) ||
+         child(rp,'vertAlign') || child(rp,'position') || child(rp,'vanish') ||
+         (face && ['ascii','hAnsi'].some(key=>/symbol|ding|math|icon/i.test(attr(face,key)||'')))) {
+        report.special++;continue;
+      }
+      const local=prop(r,'rPr');
+      applyText(local,rule,display,font);
+      if(letter?.uniformBold) val(local,'b',0);
+      report.runs++;
+    }
+  }
+}
+async function formatDocx(bytes,font=profile.font,step) {
+  try {new DecompressionStream('deflate-raw');new CompressionStream('deflate-raw');}
+  catch {throw new Refusal('Use a current desktop version of Chrome or Edge.');}
+  const parts=await unpack(bytes), trees=new Map(), linked=new Set();
+  await step?.(1,'Checking document structure…');
+  let numbering,space;
+  for(const name of [DOC,STY,'[Content_Types].xml','_rels/.rels','word/_rels/document.xml.rels'])
+    check(parts.has(name),'Missing standard Word document or styles parts.');
+  for(const [name,{data}] of parts) {
+    check(!/_xmlsignatures|vbaproject|\/activex\//i.test(name),'Macros, signatures and ActiveX are unsupported.');
+    if(!/\.(xml|rels)$/i.test(name)) continue;
+    const tree=parseXml(data);
+    inspect(name,tree);
+    const kind=({[DOC]:'document',[STY]:'styles',[NOTES]:'footnotes','word/numbering.xml':'numbering'})[name];
+    if(kind) space=validateWordPart(tree.documentElement,kind,space);
+    if(name==='word/numbering.xml') numbering=tree.documentElement;
+    if(name==='word/numbering.xml') for(const ref of tree.getElementsByTagNameNS(space,'pStyle')) linked.add(attr(ref,'val'));
+    if([DOC,STY,NOTES].includes(name)) {
+      trees.set(name,tree);
+    }
+  }
+  const doc=trees.get(DOC), body=child(doc.documentElement,'body');
+  const sections=doc.getElementsByTagNameNS(space,'sectPr');
+  check(body && sections.length===1 && sections[0].parentNode===body,'Only single-section manuscripts are supported.');
+  const margins=children(sections[0],'pgMar');
+  check(margins.length===1,'Missing or ambiguous page margins.');
+  const x=twips(profile.side), y=twips(profile.vertical);
+  set(margins[0],{left:x,right:x,top:y,bottom:y});
+  const page=prop(sections[0],'pgSz');
+  check(!attr(page,'orient')||attr(page,'orient')==='portrait','Landscape layouts need manual review. No copy created.');
+  set(page,{w:12240,h:15840,code:null});
+  const defaults=prop(prop(prop(trees.get(STY).documentElement,'docDefaults'),'rPrDefault'),'rPr');
+  const fonts=prop(defaults,'rFonts');
+  set(fonts,{ascii:font,hAnsi:font,asciiTheme:null,hAnsiTheme:null});
+  for(const k of ['cs','eastAsia']) if(/^(Calibri|Aptos)$/i.test(attr(fonts,k)||'')) set(fonts,{[k]:font});
+  const styles=styleIndex(trees.get(STY));
+  styles.linked=linked;
+  styles.numbering=numbering;
+  const report={h1:0,h2:0,h3:0,paragraphs:0,notes:0,runs:0,skipped:0,special:0,centered:0,detected:0,manual:0,automatic:0};
+  await step?.(2,'Formatting paragraphs…');
+  await formatStory(body,styles,false,report,font,step);
+  check(report.paragraphs,'No supported prose or heading paragraphs found. Check paragraph styles in Word.');
+  await step?.(3,'Processing footnotes…');
+  const notes=trees.has(NOTES)?children(trees.get(NOTES).documentElement,'footnote'):[];
+  for(const [i,note] of notes.entries()) {
+    if(step && i && i%16===0) await step(3,'Processing footnotes…',i,notes.length);
+    if(!attr(note,'type') || attr(note,'type')==='normal') await formatStory(note,styles,true,report,font);
+  }
+  await step?.(4,'Verifying and packaging copy…');
+  for(const [name,tree] of trees) {
+    if(name===NOTES && !report.notes) continue;
+    const data=encoder.encode(new XMLSerializer().serializeToString(tree));
+    check(tree.isEqualNode(parseXml(data)),'Could not preserve XML safely. No copy created.');
+    await replacePart(parts,name,data);
+  }
+  return {blob:pack(parts),report};
+}
+
+// Read the original layout before any edits. Roles never change pStyle or text.
+// Resolve explicit semantic styles before visual heuristics. Outline 9 means body.
+function roleFor(p,styles,id) {
+  const lineage=chain(styles.index,id);
+  const labels=lineage.flatMap(s=>[attr(s,'styleId'),value(s,'name')]).filter(Boolean).map(s=>s.toLowerCase().replace(/[ _-]/g,''));
+  for(const key of labels) {
+    if(/^heading[1-9]$/.test(key)) return 'h'+Math.min(3,+key.at(-1));
+    if(['author','yourname','byline'].includes(key))return 'author';
+    if(['title','articletitle','subtitle','quote','blockquote'].includes(key))return key==='articletitle'?'title':key==='blockquote'?'quote':key;
+    if(/^(caption|toc|index|bibliography|header|footer|list|tableof|footnotetext|endnotetext|code|verbatim)/.test(key))return 'preserve';
+  }
+  const level=[child(p,'pPr'),...lineage.map(s=>child(s,'pPr'))].map(q=>value(q,'outlineLvl')).find(v=>v!=null);
+  if(/^[0-8]$/.test(level))return 'h'+Math.min(3,1+Number(level));
+  return Object.hasOwn(profile.roles,id)?profile.roles[id]:'body';
+}
+function directLayout(root,styles,fields) {
+  const rows=children(root,'p').map(p=>{
+    const pp=child(p,'pPr');
+    const id=value(pp,'pStyle')||styles.standard;
+    const runs=children(p,'r').filter(r=>children(r,'t').some(t=>t.textContent.trim()));
+    const text=all(p,'*').filter(n=>n.namespaceURI===root.namespaceURI && ['t','br','cr'].includes(n.localName))
+      .map(n=>n.localName==='t'?n.textContent:' ').join('').trim().replace(/\s+/gu,' ');
+    const centered=value(pp,'jc')==='center';
+    const isBold=r=>{
+      const rp=child(r,'rPr'), b=child(rp,'b');
+      return b?!['0','false','off'].includes(attr(b,'val')):value(rp,'rStyle')==='Strong';
+    };
+    const bold=runs.length>0 && runs.every(isBold);
+    // A subtitle may switch to a lighter weight after the title separator.
+    let boldPrefix='';
+    for(const r of runs) {
+      if(!isBold(r)) break;
+      boldPrefix+=children(r,'t').map(n=>n.textContent).join('');
+    }
+    const prominent=bold || /[:—–]\s*$/.test(boldPrefix);
+    const simple=!all(p,'*').some(n=>['hyperlink','fldSimple','fldChar','instrText','drawing','object','pict','sdt','tab','vanish','sym','numPr','framePr','bidi'].includes(n.localName) || fields.has(n))
+      && !['hanging','hangingChars'].some(k=>child(pp,'ind')?.hasAttributeNS(root.namespaceURI,k));
+    const plain=simple && !all(p,'br').length && !all(p,'cr').length;
+    const titleSafe=simple && all(p,'br').every(n=>!attr(n,'type')||attr(n,'type')==='textWrapping');
+    return {p,id,text,centered,bold,prominent,plain,titleSafe};
+  }).filter(row=>row.text);
+  const plan=new Map();
+  const label=/^abstract\s*[:.]?$/i;
+  const section=/^(?:(?:[IVXLCDM]+|\d{1,2})[.)]\s+)?(?:introduction|conclusion)\s*[:.]?$/i;
+  const front=rows.slice(1,9).some(r=>r.plain && (r.bold||r.centered) && (label.test(r.text)||section.test(r.text)));
+  const titleLike=text=>{
+    if(text.length>130 || /[.!?;:]$/.test(text) || /[,;=]/.test(text)) return false;
+    const words=text.split(' ');
+    return words.length<=14 && words.every(w=>/^[“‘"'(]?[\p{Lu}\d]/u.test(w) ||
+      /^(a|an|and|as|at|by|for|from|in|into|of|on|or|the|to|under|v\.|with|&)$/.test(w));
+  };
+  rows.forEach(({p,id,text,centered,bold,prominent,plain,titleSafe},i)=>{
+    const explicit=roleFor(p,styles,id);
+    if(explicit!=='body') return;
+    // Do not force ambiguous centered material (e.g. bylines or epigraphs)
+    // through the body layout. Never split a mixed label and sentence.
+    let role=centered?'preserve':null;
+    if(plain && (bold || centered) && i<12 && label.test(text)) role='abstract';
+    else if(plain && (bold || centered) && section.test(text)) role='h1';
+    else if(i===0 && titleSafe && centered && prominent && front && text.length<=200 &&
+            !/[.!;]$/.test(text) && !/^(draft|confidential|working paper|by)\b/i.test(text) &&
+            (titleLike(text)||text.includes(':')||text===text.toUpperCase()||!plain)) role='title';
+    else if(i===1 && plain && centered && (bold||titleLike(text)) &&
+            (plan.get(rows[0].p)==='title'||profile.roles[rows[0].id]==='title') &&
+            /[:—–]$/.test(rows[0].text) && !/^(by|draft)\b/i.test(text)) role='subtitle';
+    else if(i<=2 && i>0 && centered && plain && /^(?:By )?(?:\p{Lu}[\p{L}’'.-]* ){1,4}\p{Lu}[\p{L}’'.-]*$/u.test(text) &&
+            (['title','subtitle'].includes(plan.get(rows[i-1].p))||['title','subtitle'].includes(roleFor(rows[i-1].p,styles,rows[i-1].id))) &&
+            label.test(rows[i+1]?.text||'')) role='author';
+    else if(plain && (bold || centered) && titleLike(text) && !/\bv\. /.test(text) &&
+            child(child(p,'pPr'),'keepNext') && rows[i+1]?.text.split(' ').length>=6 && !/^[A-Z]\./.test(text)) role='h1';
+    else if(plain && (bold||centered)) {
+      const numbered=text.match(/^([IVXLCDM]+|[A-Z]|\d{1,2})[.)]\s+(.+)$/);
+      if(numbered && titleLike(numbered[2])) {
+        role=/^[IVXLCDM]+$/.test(numbered[1])?'h1':/^\d/.test(numbered[1])?'h3':'h2';
+      }
+    }
+    if(role) plan.set(p,role);
+  });
+  return plan;
+}
+
+// Resolve Word list semantics without changing counters, definitions or labels.
+function listLevel(tree,props) {
+  const nums=props.map(q=>child(q,'numPr')).filter(Boolean);
+  if(!nums.length) return null;
+  const unknown={letter:false};
+  const inherited=key=>nums.map(n=>value(n,key)).find(v=>v!=null);
+  const id=inherited('numId'), level=inherited('ilvl')??'0';
+  if(!tree || !/^[1-9]\d*$/.test(id) || !/^[0-8]$/.test(level)) return unknown;
+  const one=(el,name,k,v)=>{
+    const hits=children(el,name).filter(n=>attr(n,k)===v);
+    return hits.length===1?hits[0]:null;
+  };
+  const num=one(tree,'num','numId',id);
+  if(!num) return unknown;
+  const base=one(tree,'abstractNum','abstractNumId',value(num,'abstractNumId'));
+  if(!base || child(base,'numStyleLink')) return unknown;
+  const overrides=children(num,'lvlOverride').filter(n=>attr(n,'ilvl')===level);
+  if(overrides.length>1) return unknown;
+  const def=child(overrides[0],'lvl') || one(base,'lvl','ilvl',level);
+  if(!def || attr(def,'ilvl')!==level || child(def,'isLgl')) return unknown;
+  const pattern=value(def,'lvlText')||'';
+  return {letter:value(def,'numFmt')==='upperLetter' &&
+    ['%'+(+level+1)+'.','%'+(+level+1)+')'].includes(pattern)};
+}
+
+function letterHeadings(root,styles,fields,plan) {
+  const candidates=new Map();
+  const on=(rp,key)=>{
+    const n=child(rp,key);
+    return n && !['0','false','off'].includes(attr(n,'val'));
+  };
+  const rows=children(root,'p').map(p=>{
+    const pp=child(p,'pPr'), id=value(pp,'pStyle')||styles.standard;
+    const props=[pp,...chain(styles.index,id).map(s=>child(s,'pPr'))];
+    const list=listLevel(styles.numbering,props);
+    const text=all(p,'*').filter(n=>n.namespaceURI===root.namespaceURI && ['t','tab'].includes(n.localName))
+      .map(n=>n.localName==='tab'?'\t':n.textContent).join('');
+    return {p,pp,id,list,text};
+  }).filter(row=>row.text.trim()||row.list);
+  rows.forEach(({p,pp,id,list,text},i)=>{
+    const styled=roleFor(p,styles,id)==='h2';
+    if(!styled && roleFor(p,styles,id)!=='body') return;
+    if(list && !list.letter) return;
+    const prefix=list?null:/^\s*([A-Z])[.)]\s+/u.exec(text);
+    if(!list && !prefix) return;
+    if(!list && styled) return;
+    // Recheck v3 letter guesses so declined cases cannot fall back to
+    // title-case matching (e.g. a case name with no terminal period).
+    const previous=plan.get(p)==='h2';
+    if(previous) {
+      if(value(pp,'jc')==='center') plan.set(p,'preserve');
+      else plan.delete(p);
+    }
+    const title=text.slice(prefix?.[0].length||0).trim().replace(/\s+/gu,' ');
+    const runs=children(p,'r');
+    if(runs.some(r=>fields.has(r)) || all(p,'*').some(n=>['hyperlink','fldSimple','fldChar','instrText','drawing','object','pict','sdt','vanish','sym','br','cr','framePr','bidi','footnoteReference','endnoteReference'].includes(n.localName))) return;
+    if(text.slice(prefix?.[0].length||0).includes('\t')) return;
+    // A typed label can be plain, or broken into several runs before a tab.
+    let offset=0;
+    const body=runs.filter(r=>{
+      const part=Array.from(r.children).map(n=>n.localName==='t'?n.textContent:n.localName==='tab'?'\t':'').join('');
+      const rest=part.slice(Math.max(0,(prefix?.[0].length||0)-offset));
+      offset+=part.length;
+      return rest.trim();
+    });
+    if(!body.length || offset!==text.length) return;
+    const uniform=key=>body.every(r=>on(child(r,'rPr'),key));
+    const bold=uniform('b'), italic=uniform('i');
+    const repeat=!bold && value(pp,'jc')==='center' && on(pp,'keepNext') && italic;
+    if(!styled && !repeat && !(bold && italic) && !(bold && !list && previous)) return;
+    if(!styled) {
+      if(title.length>140 || title.split(' ').length>16 ||
+         !/^[“"'‘(]?[\p{Lu}\d]/u.test(title) || /[.!?;:,]["”’')]*$|[;=§]|\bv\.\s|\b\d+\s+(U\.S\.|F\.)/u.test(title)) return;
+      const outline=value(pp,'outlineLvl')==='1' || on(pp,'keepNext');
+      const next=rows[i+1];
+      const prose=next && !next.list && roleFor(next.p,styles,next.id)==='body' &&
+        next.text.trim().split(/\s+/).length>=6 && !/^\s*[A-Z][.)]\s/.test(next.text);
+      const adjacent=rows[i-1]?.list || next?.list;
+      const capitals=title.split(' ').filter(w=>/^\p{Lu}/u.test(w)).length;
+      if(list && (adjacent || (!outline && !prose))) return;
+      if(!outline && capitals<2 && !(prose && (repeat||bold&&italic) && /^[A-Z][a-z]{2,}$/.test(title)) && !(prose && /^(How|Why|What|When|Whether|The|A|An|Limits|Scope|Effects)\b/.test(title))) return;
+      if(!list && !outline && !prose && !previous) return;
+      if(!list && /^[IVXLCDM]$/.test(prefix[1]) && !italic) return;
+    }
+    plan.set(p,'h2');
+    candidates.set(p,{automatic:!!list,uniformBold:bold});
+  });
+  return candidates;
+}
+
+// Construct DOM nodes from plain fields. No source lookup or manuscript access.
+function citation(kind,d,law=true) {
+  const out=document.createElement('span');
+  function add(text,style='') {
+    const n=document.createElement(style==='italic'?'i':'span');
+    n.textContent=text;
+    if(style==='caps') n.style.fontVariant='small-caps';
+    out.append(n);
+  }
+  const pin=d.pin?', '+d.pin.replace(/(\d)-(\d)/g,'$1–$2'):'';
+  if(kind==='case') {
+    add(d.name,law?'':'italic');
+    add(', '+d.volume+' '+d.reporter+' '+d.page+pin+' ('+(d.court?d.court+' ':'')+d.year+').');
+  } else if(kind==='article') {
+    add(d.author+', ');
+    add(d.title,'italic');
+    add(', '+d.volume+' ');
+    add(d.journal,law?'caps':'');
+    add(' '+d.page+pin+' ('+d.year+').');
+  } else {
+    add(d.number+' U.S.C. § '+d.section.replace(/^§\s*/,'')+(d.year?' ('+d.year+')':'')+'.');
+  }
+  return out;
+}
+function setupCitations() {
+  const get=id=>document.getElementById(id);
+  const form=get('builder'),kind=get('kind'),fields=get('inputs'),preview=get('preview'),copy=get('copy');
+  const types={
+    case:['name','volume','reporter','page','pin','court','year'],
+    article:['author','title','volume','journal','page','pin','year'],
+    statute:['number','section','year']
+  };
+  const examples={
+    case:{name:'Brown v. Bd. of Educ.',volume:'347',reporter:'U.S.',page:'483',pin:'495',year:'1954'},
+    article:{author:'Alex Reed',title:'The Price of Notice',volume:'42',journal:'Example L. Rev.',page:'101',pin:'109-10',year:'2024'},
+    statute:{number:'42',section:'1983'}
+  };
+  const labels={name:'Abbreviated case name',volume:'Volume',reporter:'Reporter abbreviation',page:'First page',
+    pin:'Pinpoint page or range',court:'Court abbreviation',year:'Year',author:'Author as cited',title:'Article title',
+    journal:'Journal abbreviation',number:'U.S. Code title number',section:'One section and subsections'};
+  function clear() {
+    copy.disabled=true;
+    preview.textContent='Enter the source details and select Format citation.';
+    get('feedback').textContent='';
+  }
+  function draw() {
+    fields.replaceChildren();
+    clear();
+    for(const key of types[kind.value]) {
+      const item=document.createElement('label'), input=document.createElement('input');
+      input.name=key;
+      input.required=!(key==='pin'||key==='court'||(key==='year'&&kind.value==='statute'));
+      input.placeholder=examples[kind.value][key]|| (key==='court'?'Omit for U.S. Supreme Court':'Edition year');
+      input.maxLength=320;
+      if(['volume','number','page'].includes(key)) input.pattern='[0-9]+';
+      if(key==='year') input.pattern='[0-9]{4}';
+      if(key==='pin') input.pattern='[0-9]+([–\\x2D][0-9]+)?';
+      if(key==='section') input.pattern='(§\\s*)?[0-9][a-zA-Z0-9.\\x2D]*(\\([a-zA-Z0-9]+\\))*';
+      item.textContent=labels[key]+(input.required?'':' (optional)');
+      item.append(input);
+      fields.append(item);
+    }
+    get('hintCite').textContent={
+      case:'Use one published reporter. Leave court blank for a U.S. Supreme Court decision. Include the court for other reporters.',
+      article:'For consecutively paginated law journals. Use the published author order and abbreviated journal name. The example is fictional.',
+      statute:'For one provision of the official U.S. Code. Omit the edition year for the current code or enter a historical edition year.'
+    }[kind.value];
+  }
+  kind.onchange=draw;
+  form.oninput=e=>{e.target.setCustomValidity('');clear();};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const d=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+    for(const field of fields.querySelectorAll('input')) {
+      if(field.required&&!d[field.name]) {
+        field.setCustomValidity('Enter a value.');field.reportValidity();return;
+      }
+    }
+    preview.replaceChildren(citation(kind.value,d,get('mode').value==='law'));
+    copy.disabled=false;
+    get('feedback').textContent='Check abbreviations, pincites and typography against your journal’s rules.';
+  };
+  get('example').onclick=()=>{
+    draw();
+    for(const [key,v] of Object.entries(examples[kind.value])) form.elements.namedItem(key).value=v;
+    form.requestSubmit();
+  };
+  get('resetCite').onclick=draw;
+  copy.onclick=async()=>{
+    const selection=window.getSelection(), range=document.createRange();
+    range.selectNodeContents(preview); selection.removeAllRanges();selection.addRange(range);
+    let ok=false;
+    try {
+      if(navigator.clipboard?.write && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([preview.innerHTML],{type:'text/html'}),
+          'text/plain':new Blob([preview.textContent],{type:'text/plain'})
+        })]);
+        ok=true;
+      }
+    } catch {}
+    if(!ok) try {ok=document.execCommand('copy');} catch {}
+    get('feedback').textContent=ok?'Copied. Check italics and small caps after pasting into Word.':'Citation selected. Press Command+C or Ctrl+C to copy.';
+  };
+  draw();
+  for(const btn of document.querySelectorAll('nav button')) btn.onclick=()=>{
+    for(const other of document.querySelectorAll('nav button')) {
+      const active=other===btn;
+      other.setAttribute('aria-pressed',String(active));
+      get(other.getAttribute('aria-controls')).hidden=!active;
+    }
+  };
+}
+
+const abbreviations={"journals": {"Journal": "J.", "Law": "L.", "Review": "Rev.", "Quarterly": "Q.", "Communication": "Commc'n", "Society": "Soc'y", "University": "U.", "Legal": "Legal", "Rhetoric": "Rhetoric", "Writing": "Writing", "Written": "Written", "Composition": "Composition", "Studies": "Stud.", "American": "Am.", "Association": "Ass'n", "Technology": "Tech.", "Science": "Sci.", "Engaging": "Engaging", "Yale": "Yale", "Harvard": "Harv.", "Vanderbilt": "Vand.", "Dickinson": "Dick.", "Stanford": "Stan.", "California": "Cal.", "Michigan": "Mich.", "Virginia": "Va.", "Texas": "Tex.", "Pennsylvania": "Pa.", "Columbia": "Colum.", "Georgetown": "Geo.", "Chicago": "Chi.", "New York": "N.Y.", "L": "L.", "J": "J.", "Rev": "Rev.", "Q": "Q.", "L.J.": "L.J.", "of": "of", "&": "&"}, "parties": {"Board": "Bd.", "Education": "Educ.", "Corporation": "Corp.", "Company": "Co.", "Construction": "Constr.", "Department": "Dep't", "Association": "Ass'n", "International": "Int'l", "National": "Nat'l", "Commission": "Comm'n", "Government": "Gov't", "Insurance": "Ins.", "Manufacturing": "Mfg.", "University": "Univ."}, "reporters": [[4, "Dall."], [13, "Cranch"], [25, "Wheat."], [41, "Pet."], [65, "How."], [67, "Black"], [90, "Wall."]]};
+// Offline law-review citation cleanup. All offsets refer to the original text.
+const ENDNOTES='word/endnotes.xml';
+const space='[ \\u00a0\\u202f]';
+const page='\\d{1,6}', dash='[-–—]';
+const range=page+'(?:'+space+'*'+dash+space+'*'+page+')?';
+const tail='('+page+')(?:'+space+'*,'+space+'*('+range+'))?'+space+'*\\(('+space+'*(?:[A-Za-z0-9. &]{1,32} )?\\d{4}'+space+'*)\\)';
+const reporterNames={
+  us:'U.S.',sct:'S. Ct.',f2d:'F.2d',f3d:'F.3d',f4th:'F.4th',
+  fsupp:'F. Supp.',fsupp2d:'F. Supp. 2d',fsupp3d:'F. Supp. 3d'
+};
+const normalized=s=>s.replace(/[.\s,–—-]/gu,'');
+const cue=/\b(?:supra note|infra note|ibid\.|id\.?\s+at|U\.?\s*S\.?\s*C\b|Fed\. R\.|F\.\s*(?:Supp|[234])|L\.\s*(?:Rev|J)\b)|§|\d\s+U\.?\s*S\.?\s+\d/iu;
+function pinRange(s){
+  return s.replace(/(\d+)\s*[-–—]\s*(\d+)/g,(_,a,b)=>{
+    if(a.length===b.length&&+b>+a){
+      let i=0;
+      while(i<b.length-2&&a[i]===b[i]) i++;
+      b=b.slice(i);
+    }
+    return a+'–'+b;
+  });
+}
+function historical(volume){
+  let prior=0;
+  for(const [limit,name] of abbreviations.reporters){
+    if(+volume>0&&+volume<=limit)return ' ('+(volume-prior)+' '+name+')';
+    prior=limit;
+  }
+  return '';
+}
+function journalName(name){
+  const dict=abbreviations.journals;
+  const words=name.replace(/New York/g,'N.Y.').split(/\s+/);
+  const known=new Set(Object.values(dict));
+  if(words.some(w=>!Object.hasOwn(dict,w)&&!known.has(w)))return null;
+  return words.map(w=>dict[w]||w).join(' ').replace(/L\. J\./g,'L.J.');
+}
+function party(s){
+  return s.split(' ').map((word,i)=>i&&Object.hasOwn(abbreviations.parties,word)?abbreviations.parties[word]:word).join(' ');
+}
+// Only enter clauses at a paragraph boundary, or after a recognized citation.
+// Never restart matching inside parentheses, a quotation, a URL or free prose.
+function proposals(text,note=false,warn=()=>{},source=()=>{}){
+  const hits=[];
+  hits.recognized=false;
+  if(/[“”"‘]|(?:^|\s)'[^']+'|https?:\/\/|www\./iu.test(text))return hits;
+  const pages=String.raw`\d{1,6}(?:\s*[-–—]\s*\d{1,6})?`;
+  const reporter=String.raw`(?:U\.?\s*S\.?|S\.?\s*Ct\.?|F\.?\s*(?:Supp\.?(?:\s*[23]d)?|[23]d|4th)|F\.)`;
+  const reporting=new RegExp('^(\\d{1,4})\\s+('+reporter+')(?:\\s+(\\(\\d+ (?:Dall\\.|Cranch|Wheat\\.|Pet\\.|How\\.|Black|Wall\\.)\\)))?\\s+'+tail,'u');
+  const short=new RegExp('^([A-Z][\\w.\u2019\x27-]*(?: [A-Z][\\w.-]*){0,4}),\\s*(\\d{1,4} '+reporter+') at (?:pp?\\. *)?('+pages+')','u');
+  const proper=/^[\p{Lu}][\p{L}.’'&-]*(?: (?:[\p{Lu}][\p{L}.’'&-]*|of|the|and|&|in|on|for|ex|rel\.)){0,15}$/u;
+  function add(start,before,after,type,style,token=after){
+    check(before&&text.slice(start,start+before.length)===before,'Could not isolate a citation.');
+    hits.push({start,end:start+before.length,before,after,type,style,token});
+  }
+  function parse(s,at){
+    const sig=/^((?:But see|See also|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?)\s+/i.exec(s);
+    const x=s.slice(sig?.[0].length||0), pos=at+(sig?.[0].length||0);
+    let m,used=0;
+    const put=(before,after,type,style,token)=>add(pos,before,after,type,style,token);
+    const ends=len=>/^(?:$|;|\.(?:$|\s)|\s+\()/.test(x.slice(len));
+    const hit=(re)=>{m=re.exec(x);return m&&ends(m[0].length)};
+    if(hit(/^(Id|id|Ibid|ibid)\.?(?:\s+at\s*(?:pp?\.\s*)?(\d{1,6}(?:\s*[-–—]\s*\d{1,6})?))?(?![\w])/) && (m[2]||m[0].endsWith('.'))){
+      const ibid=/ibid/i.test(m[1]), name=ibid?'Id.':m[1]+'.';
+      if(ibid)warn('Confirm that Id. refers to the immediately preceding source.');
+      put(m[0],name+(m[2]?' at '+pinRange(m[2]):''),'Id. reference','i',name);
+    } else if(hit(/^([A-Z][\p{L}.’'-]*(?: [A-Z][\p{L}.’'-]*){0,3}),\s*supra note (\d+),\s*at (?:pp?\.\s*)?(\d+(?:\s*[-–—]\s*\d+)?)/u)){
+      put(m[0],m[1]+', supra note '+m[2]+', at '+pinRange(m[3]),'Short form');
+    } else if(hit(short)){
+      put(m[0],m[1]+', '+m[2]+' at '+pinRange(m[3]),'Case pinpoint');
+    } else if(hit(/^(\d{1,2})\s+U\.?\s*S\.?\s*C\.?\s*(§§?|secs?\.|sections?)\s*(\d+[A-Za-z0-9-]*(?:\([A-Za-z0-9]+\))*)/i)){
+      put(m[0],m[1]+' U.S.C. '+(/^(§§|secs\.|sections)$/i.test(m[2])?'§§':'§')+' '+m[3],'U.S. Code');
+    } else if(hit(/^(U\.S\. Const\.) ((?:amend\.|art\.) [IVXLCDM]+)(?:,\s*(sections?|secs?\.|§§?)\s*(\d+))?/i)){
+      put(m[0],m[1]+' '+m[2]+(m[3]?', '+(/^(§§|secs\.|sections)$/i.test(m[3])?'§§':'§')+' '+m[4]:''),'Constitution','smallCaps',m[1]);
+    } else if(hit(/^(Fed\. R\. (?:(?:Civ|Crim|App)\. P\.|Evid\.)) \d+(?:\(\w+\))*/)){
+      put(m[0],m[0],'Federal rule','smallCaps',m[1]);
+    } else if(hit(/^Congressional Globe,\s*(\d+(?:st|nd|rd|th)) Congress,\s*(\d+(?:st|nd|rd|th)) Session,\s*p\.\s*(\d+) (\(\d{4}\))/)){
+      put(m[0],'Cong. Globe, '+m[1]+' Cong., '+m[2]+' Sess. '+m[3]+' '+m[4],'Congressional Globe');
+    } else {
+      const lead=/^\d/.test(x)?null:/^([^,;()]{2,160}),\s*(?=\d)/u.exec(x);
+      const body=x.slice(lead?.[0].length||0);
+      const report=reporting.exec(body);
+      if(report&&ends((lead?.[0].length||0)+report[0].length)){
+        const [,vol,rep,parallel,first,pin,date]=report;
+        const canonical=reporterNames[rep.replace(/[.\s]/g,'').toLowerCase()]||rep;
+        const parallelText=parallel?' '+parallel:canonical==='U.S.'?historical(vol):'';
+        if(lead){
+          const name=lead[1],parties=name.split(' v. ');
+          let replacement;
+          if(parties.length===2&&parties.every(p=>proper.test(p))){
+            replacement=parties.map(party).join(' v. ');
+            if(name==='Brown v. Board of Education'&&canonical==='U.S.'&&vol==='347'&&first==='483')replacement='Brown v. Bd. of Educ.';
+          } else if(/^(Ex [Pp]arte|In [Rr]e) /.test(name)&&proper.test(name.split(' ').slice(2).join(' '))){
+            replacement=name.replace(/^Ex Parte /,'Ex parte ').replace(/^In Re /,'In re ');
+          } else return 0;
+          if(note)add(pos,lead[0],replacement+', ','Case name');
+        }
+        if(canonical.startsWith('F.')&&/^\d{4}$/.test(date.trim()))warn('Add the court, e.g., (D.C. Cir. 2010).');
+        const start=pos+(lead?.[0].length||0);
+        add(start,report[0],vol+' '+canonical+parallelText+' '+first+(pin?', '+pinRange(pin):'')+' ('+date.trim()+')','Reported case');
+        used=start-pos+report[0].length;
+      } else {
+        const article=/^([^,;()]{3,80}),\s*([^,;()]{2,160}),\s*(?=\d)/u.exec(x);
+        const part=x.slice(article?.[0].length||0);
+        const j=/^(\d{1,4})\s+((?:[A-Z&][A-Za-z'’.&-]*|of)(?: +(?:[A-Z&][A-Za-z'’.&-]*|of)){1,10})\s+(\d{1,6})(?:,\s*(\d{1,6}(?:\s*[-–—]\s*\d{1,6})?))?\s*\((\d{4})\)/.exec(part);
+        if(j&&ends(x.length-part.length+j[0].length)){
+          if(article&&(!proper.test(article[1])||!/^\p{Lu}/u.test(article[2])))return 0;
+          const name=journalName(j[2]);
+          if(!article&&!/(?:Review|Journal|L\.? ?(?:Rev|J)\.?|Q\.|Communication|Commc'n)$/.test(j[2]))return 0;
+          if(!name)warn('Check journal abbreviation.');
+          const abbrev=name||j[2].replace(/L\.?\s*(Rev|J)\.?$/u,'L. $1.');
+          if(article){
+            const title=article[2],i=article[0].lastIndexOf(title);
+            add(pos+i,title,title,'Article title','i');
+            for(const comma of article[0].matchAll(/,(?!\s)/g))add(pos+comma.index,',',', ','Citation spacing');
+          }
+          const data=j[1]+' '+abbrev+' '+j[3]+(j[4]?', '+pinRange(j[4]):'')+' ('+j[5]+')';
+          add(pos+x.length-part.length,j[0],data,'Law journal','smallCaps',abbrev);
+          source('journal '+j[1]+' '+abbrev+' '+j[3],article&&article[1]+', '+article[2]);
+          used=x.length-part.length+j[0].length;
+        } else if(/^\d{1,4} [A-Z][\w.'’ &-]{1,80}(?:Journal|Review|L\.J\.|Rev\.|Q\.)\s*\(\d{4}\)/.test(part)){
+          warn('Journal citation is missing its first page.');
+          used=x.length;
+        } else if(note&&hit(/^([^,;()]{3,80}),\s*([A-Z][^,;()]{2,130}?) (?:\d+(?:[–-]\d+)? \(\d{4}\)|\(ed\. \d{4}\))/)){
+          if(!proper.test(m[1])||!m[1].includes(' ')||!proper.test(m[2])||/\b(?:Rev\.|Journal|L\.J\.|Law Review|Q\.)$/.test(m[2])){
+            warn('Book citation: author and title should be in small caps.');
+          } else {
+            const before=m[0].slice(0,m[0].indexOf(m[2],m[1].length)+m[2].length);
+            put(before,m[1]+', '+m[2],'Book author and title','smallCaps');
+            source('book '+m[1]+', '+m[2]);
+          }
+        } else return 0;
+      }
+    }
+    if(sig&&note){
+      const after=sig[1].replace(/,? e\.g\.,?$/i,', e.g.,');
+      add(at,sig[1],after,'Signal','i');
+    }
+    return pos-at+(used||m[0].length);
+  }
+  let offset=text.match(/^\s*/)[0].length;
+  while(offset<text.length){
+    const consumed=parse(text.slice(offset),offset);
+    if(!consumed)break;
+    hits.recognized=true;
+    if(offset&&text[offset-1]===';')add(offset-1,';','; ','Citation spacing');
+    offset+=consumed;
+    const separator=/^(?:;\s*|\.\s+(?=(?:See|Compare|Id\.|But see) ))/.exec(text.slice(offset));
+    if(!separator)break;
+    offset+=separator[0].length;
+  }
+  return hits.sort((a,b)=>a.start-b.start);
+}
+// Align individual characters within bounded edits. Equal characters keep
+// their original run properties. New characters inherit adjacent properties.
+function project(hit,owners) {
+  const {before:a,after:b}=hit;
+  check(a.length<=640&&b.length<=768,'Citation too long for safe comparison.');
+  const matched=[];
+  if(a===b)for(let i=0;i<a.length;i++)matched[i]=i;
+  else {
+    const lcs=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+    for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
+      lcs[i][j]=a[i]===b[j]?1+lcs[i+1][j+1]:Math.max(lcs[i+1][j],lcs[i][j+1]);
+    for(let i=0,j=0;i<a.length&&j<b.length;){
+      if(a[i]===b[j])matched[j++]=i++;
+      else if(lcs[i+1][j]>=lcs[i][j+1])i++;
+      else j++;
+    }
+  }
+  const output=[],start=hit.style?b.indexOf(hit.token):-1;
+  check(!hit.style||start>=0);
+  let owner=0;
+  for(let j=0;j<b.length;j++){
+    owner=matched[j]??owner;
+    const run=owners[hit.start+owner].run;
+    const style=hit.style&&j>=start&&j<start+hit.token.length?hit.style:null;
+    const old=style&&child(child(run,'rPr'),style);
+    const present=old&&!['0','false','off'].includes(attr(old,'val'));
+    output.push({run,text:b[j],style:present?null:style});
+  }
+  if(a===b&&!output.some(c=>c.style&&/[\p{L}\d]/u.test(c.text)))for(const c of output)c.style=null;
+  return output;
+}
+function scanParagraph(p,where,fields,state,path,story) {
+  const W=p.namespaceURI;
+  const visible=all(p,'t').map(t=>t.textContent).join('');
+  const flag=(reason,excerpt=visible)=>state.flags.push({where,reason,excerpt:excerpt.slice(0,200)});
+  const source=(...keys)=>{
+    if(path!==NOTES)return;
+    const id=attr(story,'id');
+    const names=keys.filter(Boolean).map(k=>k.toLowerCase().replace(/[^a-z0-9]/g,''));
+    const prior=names.map(k=>state.sources.get(k)).find(n=>n&&n!==id);
+    if(prior)flag('Source was cited in full in note '+prior+'; consider a short form or supra.');
+    for(const key of names)if(!state.sources.has(key))state.sources.set(key,id);
+  };
+  if(!visible.trim()) return;
+  state.paragraphs++;
+  if(visible.length>32000) {flag('Long paragraph skipped');return;}
+  if(/quote|quotation|extract/i.test(value(child(p,'pPr'),'pStyle')||'')||all(p,'*').some(n=>['txbxContent','sdt','fldSimple','fldChar','instrText','hyperlink','drawing','object','pict','sym','vanish','del','moveFrom','altChunk'].includes(n.localName)||fields.has(n)) ||
+    p.closest('*|sdt, *|txbxContent, *|hyperlink') || /[“”"]/.test(visible)) {
+    if(cue.test(visible)) flag('Protected structure, field, link or quotation');
+    return;
+  }
+  let group=[];
+  function analyze() {
+    if(!group.length) return;
+    const rs=group;group=[];
+    const text=rs.map(r=>child(r,'t').textContent).join('');
+    // A fragment following a special run is not a fresh citation boundary.
+    if(text.trim()!==visible.trim()) {
+      if(cue.test(text))flag('Citation crosses protected formatting. Review in Word.');
+      return;
+    }
+    const hits=proposals(text,path!==DOC,flag,source);
+    if(hits.recognized){
+      state.matched++;
+      if(path===NOTES)state.unknown.delete(story);
+    } else if(path!==DOC&&/^\s*(?:See |Cf\.|But see |\d+ (?:U\.|F\.)|Id\. at )/.test(text)&&cue.test(text)){
+      flag('Check citation structure and page or section numbers.');
+    }
+    const owners=[];
+    if(hits.length) for(const run of rs) {
+      const t=child(run,'t').textContent;
+      for(let i=0;i<t.length;i++) owners.push({run,text:t[i]});
+    }
+    const edits=[];
+    for(const h of hits) {
+
+      const replacement=project(h,owners);
+      const styleChange=replacement.some(c=>c.style);
+      if(h.before===h.after&&!styleChange) {state.clean++;continue;}
+      if(state.changes.length>=3000) throw new Refusal('More than 3,000 changes. Review this document in smaller sections.');
+      const item={...h,where,path,replacement,styleChange,selected:true,
+        context:text.slice(Math.max(0,h.start-45),Math.min(text.length,h.end+45))};
+      edits.push(item);state.changes.push(item);
+    }
+
+    if(edits.length) state.groups.push({owners,edits});
+  }
+  for(const node of p.children) {
+    if(node.namespaceURI===W&&node.localName==='pPr') continue;
+    const rp=child(node,'rPr');
+    if(node.namespaceURI!==W||node.localName!=='r'||children(node,'t').length!==1||
+       Array.from(node.children).some(n=>n.namespaceURI!==W||!['t','rPr'].includes(n.localName))||
+       ['rStyle','vertAlign','position','webHidden'].some(key=>child(rp,key))) {
+      analyze();
+      if(cue.test(node.textContent)) flag('Special run left intact',node.textContent);
+    } else group.push(node);
+  }
+  analyze();
+}
+
+async function scanCitations(bytes,step) {
+  const parts=await unpack(bytes);
+  await step?.(1,'Checking document structure…');
+  const jobs=[];
+  let space;
+  for(const n of [DOC,'[Content_Types].xml','_rels/.rels']) check(parts.has(n),'Select a standard .docx file.');
+  const state={parts,trees:new Map(),groups:[],changes:[],flags:[],clean:0,paragraphs:0,matched:0,unknown:new Set(),sources:new Map()};
+  for(const [path,{data}] of parts) {
+    check(!/_xmlsignatures|vbaproject|\/activex\//i.test(path),'Signed, macro-enabled or ActiveX files are unsupported.');
+    if(!/\.(xml|rels)$/i.test(path)) continue;
+    const tree=parseXml(data);
+    inspect(path,tree);
+    const kind=({[DOC]:'document',[NOTES]:'footnotes',[ENDNOTES]:'endnotes'})[path];
+    if(!kind) continue;
+    const root=tree.documentElement;
+    space=validateWordPart(root,kind,space);
+    state.trees.set(path,tree);
+    jobs.push({path,root,kind});
+  }
+  await step?.(2,'Finding paragraphs and notes…');
+  const tasks=[];
+  for(const {path,root,kind} of jobs) {
+    const roots=path===DOC?children(root,'body'):children(root,kind.slice(0,-1)).filter(n=>!attr(n,'type')||attr(n,'type')==='normal');
+    if(path===DOC) check(roots.length===1);
+    for(const story of roots) {
+      if(path===NOTES)state.unknown.add(story);
+      const fields=fieldRuns(story);
+      const label=path===DOC?'Body':(path===NOTES?'Footnote':'Endnote')+' ID '+attr(story,'id');
+      Array.from(story.getElementsByTagNameNS(space,'p')).forEach((p,i)=>tasks.push([p,label+' · ¶'+(i+1),fields,state,path,story]));
+    }
+  }
+  await step?.(3,'Scanning paragraphs for citations…');
+  for(const [i,args] of tasks.entries()) {
+    if(step && i && i%32===0) await step(3,'Scanning paragraphs for citations…',i,tasks.length);
+    scanParagraph(...args);
+  }
+  await step?.(4,'Preparing review…');
+  state.unrecognized=state.unknown.size;
+  return state;
+}
+function rewriteGroup({owners,edits}) {
+  const selected=edits.filter(e=>e.selected);
+  if(!selected.length) return;
+  const chunks=new Map();
+  function emit(c) {
+    if(!chunks.has(c.run)) chunks.set(c.run,[]);
+    const list=chunks.get(c.run);
+    if(list.length && list.at(-1).style===(c.style||null)) list.at(-1).text+=c.text;
+    else list.push({style:c.style||null,text:c.text});
+  }
+  let pos=0;
+  for(const edit of selected) {
+    while(pos<edit.start) emit(owners[pos++]);
+    edit.replacement.forEach(emit);pos=edit.end;
+  }
+  while(pos<owners.length) emit(owners[pos++]);
+  const ordered=new Set(owners.map(c=>c.run));
+  const actual=Array.from(ordered,r=>(chunks.get(r)||[]).map(c=>c.text).join('')).join('');
+  let expected=owners.map(c=>c.text).join('');
+  for(const e of selected.slice().reverse()) expected=expected.slice(0,e.start)+e.after+expected.slice(e.end);
+  check(actual===expected,'Citation boundaries failed verification. No file created.');
+  for(const run of ordered) {
+    const pieces=chunks.get(run)||[{text:''}];
+    if(pieces.length===1&&!pieces[0].style&&child(run,'t').textContent===pieces[0].text) continue;
+    for(const piece of pieces) {
+      const copy=run.cloneNode(true), t=child(copy,'t');
+      t.textContent=piece.text;
+      if(/^\s|\s$/u.test(piece.text)) t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+      if(piece.style) val(prop(copy,'rPr'),piece.style,1);
+      run.parentNode.insertBefore(copy,run);
+    }
+    run.remove();
+  }
+}
+async function exportCitations(state,step) {
+  check(!state.used,'Scan again before exporting.');
+  const paths=new Set(state.changes.filter(c=>c.selected).map(c=>c.path));
+  check(paths.size,'Select a correction first.');
+  state.used=true;
+  await step?.(1,'Checking selected corrections…');
+  const groups=state.groups.filter(g=>g.edits.some(e=>e.selected));
+  await step?.(2,'Applying corrections…');
+  for(const [i,group] of groups.entries()) {
+    if(step && i && i%16===0) await step(2,'Applying corrections…',i,groups.length);
+    rewriteGroup(group);
+  }
+  await step?.(3,'Verifying corrected text…');
+  for(const path of paths) {
+    const tree=state.trees.get(path);
+    const data=encoder.encode(new XMLSerializer().serializeToString(tree));
+    check(tree.isEqualNode(parseXml(data)),'XML round trip failed. No file created.');
+    await replacePart(state.parts,path,data);
+  }
+  await step?.(4,'Packaging Word copy…');
+  return pack(state.parts);
+}
+
+function scanCounts(state) {
+  const plural=(n,word)=>n+' '+word+(n===1?'':'s');
+  return state.changes.length+' proposed '+(state.changes.length===1?'fix':'fixes')+' · '+plural(state.flags.length,'flag')+' · '+plural(state.unrecognized,'footnote')+' with no recognized citation.';
+}
+function citationLog(state) {
+  const lines=['Folio 5.2 review | Citation correction log',
+    'Private draft excerpts. Keep this file with the corrected copy.',
+    'Locations use Word XML paragraph positions and internal note IDs.',
+    'This is a partial mechanical check. Verify citations against the sources.', '',
+    state.paragraphs+' paragraphs scanned, '+state.changes.filter(c=>c.selected).length+' of '+state.changes.length+' proposals selected.',scanCounts(state),'Folio checks form only. Footnotes it doesn\'t recognize are not verified.',''];
+  for(const c of state.changes) {
+    lines.push((c.selected?'Selected':'Skipped')+' | '+c.where+' | '+c.type,
+      'Before   '+c.before,'After    '+c.after+(c.styleChange?(c.style==='i'?' [italics]':' [small caps]'):''),'');
+  }
+  lines.push('Separate review');
+  for(const f of state.flags) lines.push(f.where+' | '+f.reason, f.excerpt,'');
+  return lines.join('\r\n');
+}
+
+// Stage units represent completed phases, never an estimate of elapsed time.
+// Yield through browser tasks, not animation frames (suspended in hidden tabs).
+function progressPanel(id) {
+  const panel=document.getElementById(id), bar=panel.querySelector('progress');
+  const caption=panel.querySelector('strong'), detail=panel.querySelector('small');
+  let last=0;
+  async function step(value,label,done=0,total=0) {
+    if(total && performance.now()-last<65) return;
+    panel.hidden=false;
+    if(caption.textContent!==label) caption.textContent=label;
+    detail.textContent=total?done+' of '+total:'';
+    bar.value=value+(total?done/total:0);
+    bar.setAttribute('aria-valuetext',label+' '+detail.textContent);
+    if(value===0) panel.scrollIntoView({block:'nearest'});
+    if(value<5) {
+      if(globalThis.scheduler?.yield) await globalThis.scheduler.yield();
+      else await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    last=performance.now();
+  }
+  return {step,reset(){panel.hidden=true;bar.value=0;caption.textContent=detail.textContent='';}};
+}
+
+function setupCorrection() {
+  const file=$('#draft'),scan=$('#scan'),apply=$('#apply'),result=$('#review'),saved=$('#saved');
+  const summary=$('#summary'),choices=$('#choices'),flags=$('#flags'),flagList=$('#flagList');
+  const meter=progressPanel('citeMeter');
+  let state;
+  const logLink=$('#logLink');
+  function updateLog(){
+    if(logLink.hasAttribute('href')) URL.revokeObjectURL(logLink.href);
+    logLink.hidden=false;
+    logLink.download=file.files[0].name.slice(0,-5)+'-citation-review.txt';
+    logLink.href=URL.createObjectURL(new Blob([citationLog(state)],{type:'text/plain;charset=utf-8'}));
+  }
+  function reset(){
+    meter.reset();
+    if(saved.hasAttribute('href')) URL.revokeObjectURL(saved.href);
+    if(logLink.hasAttribute('href')) URL.revokeObjectURL(logLink.href);
+    logLink.removeAttribute('href');logLink.hidden=true;
+    saved.removeAttribute('href');saved.hidden=true;
+    state=null;result.hidden=true;choices.replaceChildren();flagList.replaceChildren();summary.textContent='';summary.className='';
+    scan.disabled=!file.files.length;
+  }
+  function counts(){
+    updateLog();
+    const n=state.changes.filter(c=>c.selected).length;
+    apply.disabled=n===0;
+    apply.textContent='Apply '+n+' correction'+(n===1?'':'s')+' and download';
+    $('#counts').textContent=n+' of '+state.changes.length+' selected';
+  }
+  function setAll(value){
+    state.changes.forEach(c=>c.selected=value);
+    choices.querySelectorAll('input').forEach(el=>el.checked=value);
+    counts();
+  }
+  $('#every').onclick=()=>setAll(true);
+  $('#none').onclick=()=>setAll(false);
+  file.onchange=reset;
+  $('#forget').onclick=()=>{file.value='';reset();file.focus();};
+  function present(){
+    const {changes,paragraphs}=state;
+    summary.textContent=scanCounts(state)+' '+state.matched+' of '+paragraphs+' paragraphs matched a known pattern. Folio checks form only. Footnotes it doesn\'t recognize are not verified.';
+    result.hidden=false;flags.hidden=!state.flags.length;
+    flags.open=state.flags.length>0&&state.flags.length<=5;
+    $('#flagCount').textContent='Review separately ('+state.flags.length+')';
+    for(const item of state.flags) {
+      const li=document.createElement('li');
+      li.textContent=item.where+' — '+item.reason+' · '+item.excerpt;
+      flagList.append(li);
+    }
+    $('#selection').hidden=!changes.length;
+    for(const change of changes){
+      const row=document.createElement('label'),box=document.createElement('input');
+      box.type='checkbox';box.checked=true;
+      box.onchange=()=>{change.selected=box.checked;counts();};
+      const info=document.createElement('span'),context=document.createElement('small');
+      context.textContent=change.where+' · '+change.type+(change.styleChange?(change.style==='i'?' · italics':' · journal in small caps'):'');
+      const pair=document.createElement('span'),was=document.createElement('span'),now=document.createElement('span');
+      was.textContent=change.before;was.className='was';now.className='now';
+      if(change.style){
+        const pos=change.after.indexOf(change.token),part=document.createElement('span');
+        part.textContent=change.token;
+        if(change.style==='i') part.style.fontStyle='italic';
+        else part.style.fontVariant='small-caps';
+        now.append(change.after.slice(0,pos),part,change.after.slice(pos+change.token.length));
+      } else now.textContent=change.after;
+      pair.append(was,' → ',now);
+      const excerpt=document.createElement('small');excerpt.textContent=change.context;
+      info.append(context,pair,excerpt);row.append(box,info);choices.append(row);
+    }
+    counts();
+  }
+  function fail(e){
+    meter.reset();
+    summary.className='error';
+    summary.textContent='Citation processing stopped. No download. '+(e instanceof Refusal?e.message:'Check the file in Word and try a current Chrome or Edge browser.');
+    summary.scrollIntoView({block:'nearest'});
+  }
+  scan.onclick=async()=>{
+    const f=file.files[0];reset();if(!f)return;
+    if(!/\.docx$/i.test(f.name)||!f.size||f.size>20*MB){summary.textContent='Choose a .docx up to 20 MiB.';return;}
+    scan.disabled=file.disabled=$('#forget').disabled=true;
+    summary.textContent='You can switch windows. Keep this tab open.';
+    try {
+      await meter.step(0,'Opening manuscript…');
+      state=await scanCitations(new Uint8Array(await f.arrayBuffer()),meter.step);
+      present();
+      await meter.step(5,'Scan complete · '+state.changes.length+' proposed changes');
+    }
+    catch(e){fail(e);}
+    finally {scan.disabled=file.disabled=$('#forget').disabled=false;}
+  };
+  apply.onclick=async()=>{
+    if(!state||state.used)return;
+    const n=state.changes.filter(c=>c.selected).length;
+    result.hidden=true;file.disabled=scan.disabled=$('#forget').disabled=true;
+    summary.textContent='Preparing a separate copy…';
+    try {
+      await meter.step(0,'Preparing corrected copy…');
+      const blob=await exportCitations(state,meter.step);
+      saved.download=file.files[0].name.slice(0,-5)+'-citations.docx';
+      saved.href=URL.createObjectURL(blob);saved.hidden=false;
+      summary.textContent=n+' corrections applied to '+saved.download+'. Compare the copy in Word. Review notes are below.';
+      await meter.step(5,'Corrected copy ready');
+      saved.click();
+    } catch(e){fail(e);}
+    finally {
+      state=null;choices.replaceChildren();result.hidden=false;$('#selection').hidden=true;
+      file.disabled=scan.disabled=$('#forget').disabled=false;
+    }
+  };
+}
+
+'use strict';
+const $ = s => document.querySelector(s);
+const file = $('#file'), button = $('#manuscript button'), statusBox = $('#status'), link = $('#download');
+{
+  const p = profile;
+  for (const [name,value] of [['Body','12 pt · single spaced'],['Footnotes','10 pt · single spaced'],
+    ['Title & subtitle','Centered · all caps'],['Abstract label','Centered · 8 pt after'],['Heading 1','Centered · small caps'],['Heading 2','Centered · italic'],
+    ['Margins',p.side+'″ sides · '+p.vertical+'″ vertical']]) {
+    const row = document.createElement('div');
+    for (const [tag,text] of [['dt',name],['dd',value]]) {
+      const cell = document.createElement(tag);
+      cell.textContent = text;
+      row.append(cell);
+    }
+    $('#profile').append(row);
+  }
+}
+function message(text,error=false) {
+  statusBox.className = error ? 'error' : '';
+  statusBox.textContent = text;
+}
+const meter=progressPanel('formatMeter');
+function clearLink() {
+  meter.reset();
+  if (link.hasAttribute('href')) URL.revokeObjectURL(link.href);
+  link.removeAttribute('href');
+  link.hidden = true;
+}
+file.onchange = () => {
+  clearLink();
+  const f = file.files[0];
+  const valid = f && /\.docx$/i.test(f.name) && f.size && f.size <= 20971520;
+  button.disabled = !valid;
+  message(!f || valid ? '' : 'Choose a nonempty .docx up to 20 MiB.', !valid);
+};
+$('#manuscript form').onsubmit = async event => {
+  event.preventDefault();
+  const f = file.files[0];
+  if (!f || button.disabled) return;
+  clearLink();
+  button.disabled = file.disabled = $('#cg').disabled = true;
+  message('You can switch windows. Keep this tab open.');
+  try {
+    await meter.step(0,'Opening manuscript…');
+    const font=$('#cg').checked?profile.referenceFont:profile.font;
+    const {blob,report:r}=await formatDocx(new Uint8Array(await f.arrayBuffer()),font,meter.step);
+    link.download = f.name.slice(0,-5) + '-formatted.docx';
+    link.href = URL.createObjectURL(blob);
+    link.hidden = false;
+    await meter.step(5,'Formatting complete');
+    message('Copy ready — '+link.download+'. Headings found — '+r.h1+' level 1, '+r.h2+' level 2, '+r.h3+' level 3. Review headings, numbering and notes in Word. '+r.skipped+' paragraphs skipped.');
+    link.click();
+  } catch (error) {
+    meter.reset();
+    message('Formatting stopped. No download. '+(error instanceof Refusal ? error.message : 'Could not safely read this file. Check it in Word or try a current Chrome or Edge browser.'),true);
+    statusBox.scrollIntoView({block:'nearest'});
+  } finally {
+    file.disabled = button.disabled = $('#cg').disabled = false;
+  }
+};
+
+setupCitations();
+
+setupCorrection();
+</script></body></html>
