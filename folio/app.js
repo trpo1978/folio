@@ -61,6 +61,13 @@ $('#manuscript form').onsubmit = async event => {
   }
 };
 
-setupCitations();
+// Switch between the two tools.
+for(const btn of document.querySelectorAll('nav button')) btn.onclick=()=>{
+  for(const other of document.querySelectorAll('nav button')) {
+    const active=other===btn;
+    other.setAttribute('aria-pressed',String(active));
+    document.getElementById(other.getAttribute('aria-controls')).hidden=!active;
+  }
+};
 
 setupCorrection();

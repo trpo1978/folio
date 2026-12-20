@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.5 (2026-12-20)
+
+- Removed the Citation builder tab and `citation.js`. Tab switching moved to `app.js`. The Correct citations tab now links its sources (The Indigo Book and Cornell LII) directly.
+
 ## 5.4 (2026-12-19)
 
 ### Table of contents

@@ -6,7 +6,7 @@ for(const k of ['DOMParser','XMLSerializer','Node','Element','document'])globalT
 const src=p=>fs.readFileSync(path.join(__dirname,'..','folio',p),'utf8');
 const profile=JSON.stringify(JSON.parse(src('defaults.json')));
 const tables=JSON.stringify(JSON.parse(src('abbreviations.json')));
-const core="'use strict';\nconst profile="+profile+";\n"+src('engine.js')+"\n"+src('recognition.js')+"\n"+src('letter.js')+"\n"+src('citation.js')+"\nconst abbreviations="+tables+";\n"+src('correct.js')+
+const core="'use strict';\nconst profile="+profile+";\n"+src('engine.js')+"\n"+src('recognition.js')+"\n"+src('letter.js')+"\nconst abbreviations="+tables+";\n"+src('correct.js')+
  "\nglobalThis.__folio={formatDocx,scanCitations,exportCitations,scanCounts,unpack,parseXml,all,children,child,value,attr,W};";
 vm.runInThisContext(core,{filename:'folio-core.js'});
 const F=globalThis.__folio;

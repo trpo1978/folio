@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Folio 5.4 · Manuscripts and citations</title>
+<title>Folio 5.5 · Manuscripts and citations</title>
 <style>*{box-sizing:border-box}
 body{margin:0;background:#f8f7f2;color:#183830;font:16px/1.55 system-ui,sans-serif}
 .wrap{width:min(960px,90%);margin:auto}
@@ -82,9 +82,9 @@ main .label{margin-top:32px}
 </head>
 <body>
 <header><div class="wrap"><strong><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9Q11 4 3 5v23q8-1 15 4 7-5 15-4V5q-8-1-15 4v23M7 10q4 0 8 2m-8 3q4 0 8 2m-8 3q4 0 8 2M21 12q4-2 8-2m-8 7q4-2 8-2m-8 7q4-2 8-2"/></svg>Folio</strong>
-<span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> 5.4 · Works offline</span></div></header>
+<span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> 5.5 · Works offline</span></div></header>
 <main class="wrap">
-<nav aria-label="Folio tools"><button aria-pressed="true" aria-controls="manuscript">Manuscript formatter</button><button aria-pressed="false" aria-controls="correction">Correct citations</button><button aria-pressed="false" aria-controls="citations">Citation builder</button></nav>
+<nav aria-label="Folio tools"><button aria-pressed="true" aria-controls="manuscript">Manuscript formatter</button><button aria-pressed="false" aria-controls="correction">Correct citations</button></nav>
 <div id="manuscript">
 <p class="label">Law review manuscripts</p>
 <h1>Format your manuscript</h1>
@@ -157,34 +157,9 @@ main .label{margin-top:32px}
 <details><summary>How the scan works</summary>
 <p>Each check box applies one displayed citation fragment. Clear any you want to keep. The original stays untouched. The copy keeps the existing layout, although punctuation and typeface changes can affect line breaks. To change layout too, use the manuscript formatter on the corrected copy.</p>
 <p>Folio checks each citation clause in a note separately, so one unusual citation does not stop it from checking the next. It never edits quotations, URLs, fields, hyperlinks or protected runs. Check unmarked quotations, unusual citations and missing pinpoints manually. It refuses detected revisions or active tracking. Review notes are partial and refer to Word’s internal note IDs. No changes are recorded as Word revisions. Use Compare in Word.</p>
-<p>The rules use selected conventions from The Indigo Book and Cornell LII, with separate law review typography. See Citation builder for sources. This is a mechanical check, with no guarantee of Bluebook compliance.</p>
+<p>The rules use selected conventions from The Indigo Book and Cornell LII, with separate law review typography. See <a target="_blank" rel="noopener noreferrer" href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html">The Indigo Book</a> and Cornell’s <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/">Introduction to Basic Legal Citation</a>. This is a mechanical check, with no guarantee of Bluebook compliance.</p>
 </details>
 </div>
-<div id="citations" hidden>
-<p class="label">Legal citations</p>
-<h1>Build a citation</h1>
-<p class="intro">Draft one Bluebook-style full citation from your source details. Your manuscript stays separate.</p>
-<div class="grid">
-<section>
-<form id="builder" autocomplete="off">
-<label>Source type<select id="kind"><option value="case">Reported case</option><option value="statute">U.S. Code section</option><option value="article">Law journal article</option></select></label>
-<label>Typeface convention<select id="mode"><option value="law">Law review footnote</option><option value="practice">Brief or memorandum</option></select></label>
-<p id="hintCite"></p>
-<div id="inputs"></div>
-<button type="submit">Format citation <span aria-hidden="true">→</span></button>
-<div class="tools"><button id="example" type="button">Try example</button><button id="resetCite" type="button">Clear fields</button></div>
-</form></section>
-<aside><h2>Citation preview</h2>
-<div id="preview" aria-live="polite"></div>
-<button disabled id="copy" type="button">Copy citation</button>
-<p role="status" id="feedback"></p>
-<p>Folio uses local patterns. It cannot verify authorities or abbreviate names for you. No manuscript scan, short forms, signals or citation history.</p>
-<p>Law review mode uses roman case names and small caps for journal names. Brief mode italicizes case names. Article titles use italics in both modes.</p>
-</aside></div>
-<details><summary>Sources and limits</summary>
-<p>This independent drafting aid uses selected conventions from The Indigo Book 2.0 and Cornell LII’s Introduction to Basic Legal Citation. It does not reproduce or certify compliance with The Bluebook. The law review typography is a separate editorial choice.</p>
-<p>Optional reading opens external sites in a new tab. Folio sends no field values. See <a target="_blank" rel="noopener noreferrer" href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html">The Indigo Book</a> (R2, R11–12, R16, R30) and Cornell on <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/2-200">cases</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/2-300">statutes</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/2-800">articles</a>.</p>
-</details></div>
 <noscript>Enable JavaScript in this browser to format your document locally.</noscript>
 </main><script>'use strict';
 const profile = {
@@ -924,120 +899,6 @@ function letterHeadings(root,styles,fields,plan) {
   return candidates;
 }
 
-// Construct DOM nodes from plain fields. No source lookup or manuscript access.
-function citation(kind,d,law=true) {
-  const out=document.createElement('span');
-  function add(text,style='') {
-    const n=document.createElement(style==='italic'?'i':'span');
-    n.textContent=text;
-    if(style==='caps') n.style.fontVariant='small-caps';
-    out.append(n);
-  }
-  const pin=d.pin?', '+d.pin.replace(/(\d)-(\d)/g,'$1–$2'):'';
-  if(kind==='case') {
-    add(d.name,law?'':'italic');
-    add(', '+d.volume+' '+d.reporter+' '+d.page+pin+' ('+(d.court?d.court+' ':'')+d.year+').');
-  } else if(kind==='article') {
-    add(d.author+', ');
-    add(d.title,'italic');
-    add(', '+d.volume+' ');
-    add(d.journal,law?'caps':'');
-    add(' '+d.page+pin+' ('+d.year+').');
-  } else {
-    add(d.number+' U.S.C. § '+d.section.replace(/^§\s*/,'')+(d.year?' ('+d.year+')':'')+'.');
-  }
-  return out;
-}
-function setupCitations() {
-  const get=id=>document.getElementById(id);
-  const form=get('builder'),kind=get('kind'),fields=get('inputs'),preview=get('preview'),copy=get('copy');
-  const types={
-    case:['name','volume','reporter','page','pin','court','year'],
-    article:['author','title','volume','journal','page','pin','year'],
-    statute:['number','section','year']
-  };
-  const examples={
-    case:{name:'Brown v. Bd. of Educ.',volume:'347',reporter:'U.S.',page:'483',pin:'495',year:'1954'},
-    article:{author:'Alex Reed',title:'The Price of Notice',volume:'42',journal:'Example L. Rev.',page:'101',pin:'109-10',year:'2024'},
-    statute:{number:'42',section:'1983'}
-  };
-  const labels={name:'Abbreviated case name',volume:'Volume',reporter:'Reporter abbreviation',page:'First page',
-    pin:'Pinpoint page or range',court:'Court abbreviation',year:'Year',author:'Author as cited',title:'Article title',
-    journal:'Journal abbreviation',number:'U.S. Code title number',section:'One section and subsections'};
-  function clear() {
-    copy.disabled=true;
-    preview.textContent='Enter the source details and select Format citation.';
-    get('feedback').textContent='';
-  }
-  function draw() {
-    fields.replaceChildren();
-    clear();
-    for(const key of types[kind.value]) {
-      const item=document.createElement('label'), input=document.createElement('input');
-      input.name=key;
-      input.required=!(key==='pin'||key==='court'||(key==='year'&&kind.value==='statute'));
-      input.placeholder=examples[kind.value][key]|| (key==='court'?'Omit for U.S. Supreme Court':'Edition year');
-      input.maxLength=320;
-      if(['volume','number','page'].includes(key)) input.pattern='[0-9]+';
-      if(key==='year') input.pattern='[0-9]{4}';
-      if(key==='pin') input.pattern='[0-9]+([–\\x2D][0-9]+)?';
-      if(key==='section') input.pattern='(§\\s*)?[0-9][a-zA-Z0-9.\\x2D]*(\\([a-zA-Z0-9]+\\))*';
-      item.textContent=labels[key]+(input.required?'':' (optional)');
-      item.append(input);
-      fields.append(item);
-    }
-    get('hintCite').textContent={
-      case:'Use one published reporter. Leave court blank for a U.S. Supreme Court decision. Include the court for other reporters.',
-      article:'For consecutively paginated law journals. Use the published author order and abbreviated journal name. The example is fictional.',
-      statute:'For one provision of the official U.S. Code. Omit the edition year for the current code or enter a historical edition year.'
-    }[kind.value];
-  }
-  kind.onchange=draw;
-  form.oninput=e=>{e.target.setCustomValidity('');clear();};
-  form.onsubmit=e=>{
-    e.preventDefault();
-    const d=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
-    for(const field of fields.querySelectorAll('input')) {
-      if(field.required&&!d[field.name]) {
-        field.setCustomValidity('Enter a value.');field.reportValidity();return;
-      }
-    }
-    preview.replaceChildren(citation(kind.value,d,get('mode').value==='law'));
-    copy.disabled=false;
-    get('feedback').textContent='Check abbreviations, pincites and typography against your journal’s rules.';
-  };
-  get('example').onclick=()=>{
-    draw();
-    for(const [key,v] of Object.entries(examples[kind.value])) form.elements.namedItem(key).value=v;
-    form.requestSubmit();
-  };
-  get('resetCite').onclick=draw;
-  copy.onclick=async()=>{
-    const selection=window.getSelection(), range=document.createRange();
-    range.selectNodeContents(preview); selection.removeAllRanges();selection.addRange(range);
-    let ok=false;
-    try {
-      if(navigator.clipboard?.write && window.ClipboardItem) {
-        await navigator.clipboard.write([new ClipboardItem({
-          'text/html':new Blob([preview.innerHTML],{type:'text/html'}),
-          'text/plain':new Blob([preview.textContent],{type:'text/plain'})
-        })]);
-        ok=true;
-      }
-    } catch {}
-    if(!ok) try {ok=document.execCommand('copy');} catch {}
-    get('feedback').textContent=ok?'Copied. Check italics and small caps after pasting into Word.':'Citation selected. Press Command+C or Ctrl+C to copy.';
-  };
-  draw();
-  for(const btn of document.querySelectorAll('nav button')) btn.onclick=()=>{
-    for(const other of document.querySelectorAll('nav button')) {
-      const active=other===btn;
-      other.setAttribute('aria-pressed',String(active));
-      get(other.getAttribute('aria-controls')).hidden=!active;
-    }
-  };
-}
-
 const abbreviations={"journals": {"Journal": "J.", "Law": "L.", "Review": "Rev.", "Quarterly": "Q.", "Communication": "Commc'n", "Society": "Soc'y", "University": "U.", "Legal": "Legal", "Rhetoric": "Rhetoric", "Writing": "Writing", "Written": "Written", "Composition": "Composition", "Studies": "Stud.", "American": "Am.", "Association": "Ass'n", "Technology": "Tech.", "Science": "Sci.", "Engaging": "Engaging", "Yale": "Yale", "Harvard": "Harv.", "Vanderbilt": "Vand.", "Dickinson": "Dick.", "Stanford": "Stan.", "California": "Cal.", "Michigan": "Mich.", "Virginia": "Va.", "Texas": "Tex.", "Pennsylvania": "Pa.", "Columbia": "Colum.", "Georgetown": "Geo.", "Chicago": "Chi.", "New York": "N.Y.", "L": "L.", "J": "J.", "Rev": "Rev.", "Q": "Q.", "L.J.": "L.J.", "of": "of", "&": "&"}, "parties": {"Board": "Bd.", "Education": "Educ.", "Corporation": "Corp.", "Company": "Co.", "Construction": "Constr.", "Department": "Dep't", "Association": "Ass'n", "International": "Int'l", "National": "Nat'l", "Commission": "Comm'n", "Government": "Gov't", "Insurance": "Ins.", "Manufacturing": "Mfg.", "University": "Univ."}, "reporters": [[4, "Dall."], [13, "Cranch"], [25, "Wheat."], [41, "Pet."], [65, "How."], [67, "Black"], [90, "Wall."]]};
 // Offline law-review citation cleanup. All offsets refer to the original text.
 const ENDNOTES='word/endnotes.xml';
@@ -1470,7 +1331,7 @@ function scanCounts(state) {
     state.touchedNotes+' with fixes or flags · '+state.cleanNotes+' matched, no change needed · '+state.unrecognized+' not recognized.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.4 | Citation correction log',
+  const lines=['Folio 5.5 | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Locations use Word XML paragraph positions and internal note IDs.',
     'This is a partial mechanical check. Verify citations against the sources.', '',
@@ -1687,7 +1548,14 @@ $('#manuscript form').onsubmit = async event => {
   }
 };
 
-setupCitations();
+// Switch between the two tools.
+for(const btn of document.querySelectorAll('nav button')) btn.onclick=()=>{
+  for(const other of document.querySelectorAll('nav button')) {
+    const active=other===btn;
+    other.setAttribute('aria-pressed',String(active));
+    document.getElementById(other.getAttribute('aria-controls')).hidden=!active;
+  }
+};
 
 setupCorrection();
 </script></body></html>
