@@ -73,6 +73,12 @@ function journalName(name){
   // Keep the author's own apostrophe style in words that need no change.
   return words.map(w=>known.has(straight(w))?w:(dict[straight(w)]||w)).join(' ').replace(/L\. J\./g,'L.J.');
 }
+function caseMarks(name){
+  const phrase=/^(?:Ex parte|In re)\b|\bex rel\./.exec(name);
+  if(!phrase)return [[name,'-i']];
+  const before=name.slice(0,phrase.index).trim(),after=name.slice(phrase.index+phrase[0].length).trim();
+  return [[before,'-i'],[phrase[0],'i'],[after,'-i']];
+}
 function party(s){
   return s.split(' ').map((word,i)=>i&&Object.hasOwn(abbreviations.parties,word)?abbreviations.parties[word]:word).join(' ');
 }
@@ -93,7 +99,8 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
     const plain=x=>x.replace(/[\u00a0\u202f]/gu,' ');
     if(plain(before)===plain(after))after=before;
     if(token&&!after.includes(token))token=after.slice(plain(after).indexOf(plain(token)),plain(after).indexOf(plain(token))+token.length);
-    hits.push({start,end:start+before.length,before,after,type,style,token});
+    const marks=Array.isArray(style)?style.filter(([t])=>t):style?[[token,style]]:[];
+    hits.push({start,end:start+before.length,before,after,type,marks,style:marks[0]?.[1]||null,token:marks[0]?.[0]});
   }
   function parse(s,at){
     const sig=/^((?:But see|But cf\.|See also|See generally|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?)\s+/i.exec(s);
@@ -109,7 +116,8 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
     } else if(hit(/^([A-Z][\p{L}.’'-]*(?: [A-Z][\p{L}.’'-]*){0,3}),\s*supra note (\d+)(?:,\s*at (?:pp?\.\s*)?(\d+(?:\s*[-–—]\s*\d+)?))?/u)){
       put(m[0],m[1]+', supra note '+m[2]+(m[3]?', at '+pinRange(m[3]):''),'Short form','i','supra');
     } else if(hit(short)){
-      put(m[0],m[1]+', '+m[2]+' at '+pinRange(m[3]),'Case pinpoint');
+      // A short form naming one party is italicized (Bluebook 2.1(a)).
+      put(m[0],m[1]+', '+m[2]+' at '+pinRange(m[3]),'Case pinpoint','i',m[1]);
     } else if(hit(/^(\d{1,2})\s+U\.?\s*S\.?\s*C\.?\s*(§§?|secs?\.|sections?)\s*(\d+[A-Za-z0-9-]*(?:\([A-Za-z0-9]+\))*)/i)){
       put(m[0],m[1]+' U.S.C. '+(/^(§§|secs\.|sections)$/i.test(m[2])?'§§':'§')+' '+m[3],'U.S. Code');
     } else if(hit(/^(U\.S\. Const\.) ((?:amend\.|art\.) [IVXLCDM]+)(?:,\s*(sections?|secs?\.|§§?)\s*(\d+))?/i)){
@@ -119,7 +127,8 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
     } else if(hit(/^Congressional Globe,\s*(\d+(?:st|nd|rd|th)) Congress,\s*(\d+(?:st|nd|rd|th)) Session,\s*p\.\s*(\d+) (\(\d{4}\))/)){
       put(m[0],'Cong. Globe, '+m[1]+' Cong., '+m[2]+' Sess. '+m[3]+' '+m[4],'Congressional Globe');
     } else {
-      const lead=/^\d/.test(x)?null:/^([^,;()]{2,160}),\s*(?=\d)/u.exec(x);
+      // A party name may end in a business suffix set off by a comma ("Avianca, Inc.").
+      const lead=/^\d/.test(x)?null:/^([^,;()]{2,160}?(?:,\s+(?:Inc|Ltd|Co|Corp|L\.L\.C|L\.P|N\.A|S\.A)\.)?),\s*(?=\d)/u.exec(x);
       const body=x.slice(lead?.[0].length||0);
       const report=reporting.exec(body);
       if(report&&ends((lead?.[0].length||0)+report[0].length)){
@@ -129,13 +138,16 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
         if(lead){
           const name=lead[1],parties=name.split(' v. ');
           let replacement;
-          if(parties.length===2&&parties.every(p=>proper.test(p))){
+          const bare=p=>p.replace(/,\s+(?:Inc|Ltd|Co|Corp|L\.L\.C|L\.P|N\.A|S\.A)\.$/,'');
+          if(parties.length===2&&parties.every(p=>proper.test(bare(p)))){
             replacement=parties.map(party).join(' v. ');
             if(name==='Brown v. Board of Education'&&canonical==='U.S.'&&vol==='347'&&first==='483')replacement='Brown v. Bd. of Educ.';
           } else if(/^(Ex [Pp]arte|In [Rr]e) /.test(name)&&proper.test(name.split(' ').slice(2).join(' '))){
             replacement=name.replace(/^Ex Parte /,'Ex parte ').replace(/^In Re /,'In re ');
           } else return 0;
-          if(note)add(pos,lead[0],replacement+', ','Case name');
+          // Law review footnotes: case names in full citations are roman (Bluebook 2.1(a));
+          // procedural phrases stay italic.
+          if(note)add(pos,lead[0],replacement+', ','Case name',caseMarks(replacement));
         }
         if(canonical.startsWith('F.')&&/^\d{4}$/.test(date.trim()))warn('Add the court, e.g., (D.C. Cir. 2010).');
         const start=pos+(lead?.[0].length||0);
@@ -212,16 +224,23 @@ function project(hit,owners) {
       else j++;
     }
   }
-  const output=[],start=hit.style?b.indexOf(hit.token):-1;
-  check(!hit.style||start>=0);
+  const output=[],wanted=new Array(b.length).fill(null);
+  let from=0;
+  for(const [token,style] of hit.marks){
+    const start=b.indexOf(token,from);
+    check(start>=0);
+    for(let j=start;j<start+token.length;j++)wanted[j]=style;
+    from=start+token.length;
+  }
+  const on=(run,key)=>{const e=child(child(run,'rPr'),key);return !!e&&!['0','false','off'].includes(attr(e,'val'));};
   let owner=0;
   for(let j=0;j<b.length;j++){
     owner=matched[j]??owner;
     const run=owners[hit.start+owner].run;
-    const style=hit.style&&j>=start&&j<start+hit.token.length?hit.style:null;
-    const old=style&&child(child(run,'rPr'),style);
-    const present=old&&!['0','false','off'].includes(attr(old,'val'));
-    output.push({run,text:b[j],style:present?null:style});
+    const style=wanted[j];
+    // Only record a change when the run's current typeface differs.
+    const needed=style==='-i'?on(run,'i'):style?!on(run,style):false;
+    output.push({run,text:b[j],style:needed?style:null});
   }
   if(a===b&&!output.some(c=>c.style&&/[\p{L}\d]/u.test(c.text)))for(const c of output)c.style=null;
   return output;
@@ -278,7 +297,8 @@ function scanParagraph(p,where,fields,state,path,story) {
       const styleChange=replacement.some(c=>c.style);
       if(h.before===h.after&&!styleChange) {state.clean++;continue;}
       if(state.changes.length>=3000) throw new Refusal('More than 3,000 changes. Review this document in smaller sections.');
-      const item={...h,where,path,replacement,styleChange,selected:true,
+      const styles=[...new Set(replacement.map(c=>c.style).filter(Boolean))];
+      const item={...h,where,path,replacement,styleChange,styles,selected:true,
         context:text.slice(Math.max(0,h.start-45),Math.min(text.length,h.end+45))};
       edits.push(item);state.changes.push(item);
     }
@@ -372,7 +392,8 @@ function rewriteGroup({owners,edits}) {
       if(k) children(copy,'lastRenderedPageBreak').forEach(n=>n.remove());
       t.textContent=piece.text;
       if(/^\s|\s$/u.test(piece.text)) t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
-      if(piece.style) val(prop(copy,'rPr'),piece.style,1);
+      if(piece.style==='-i'){val(prop(copy,'rPr'),'i',0);child(child(copy,'rPr'),'iCs')?.remove();}
+      else if(piece.style) val(prop(copy,'rPr'),piece.style,1);
       run.parentNode.insertBefore(copy,run);
     }
     run.remove();
@@ -401,6 +422,7 @@ async function exportCitations(state,step) {
   return pack(state.parts);
 }
 
+const typefaceName=s=>({i:'italics','-i':'roman (not italic)',smallCaps:'small caps'})[s]||s;
 function scanCounts(state) {
   const plural=(n,word)=>n+' '+word+(n===1?'':'s');
   return state.changes.length+' proposed '+(state.changes.length===1?'fix':'fixes')+' · '+plural(state.flags.length,'flag')+'. Footnotes: '+
@@ -414,7 +436,7 @@ function citationLog(state) {
     state.paragraphs+' paragraphs scanned, '+state.changes.filter(c=>c.selected).length+' of '+state.changes.length+' proposals selected.',scanCounts(state),'Folio checks form only. Footnotes it doesn\'t recognize are not verified.',''];
   for(const c of state.changes) {
     lines.push((c.selected?'Selected':'Skipped')+' | '+c.where+' | '+c.type,
-      'Before   '+c.before,'After    '+c.after+(c.styleChange?(c.style==='i'?' [italics]':' [small caps]'):''),'');
+      'Before   '+c.before,'After    '+c.after+(c.styleChange?' ['+c.styles.map(typefaceName).join(', ')+']':''),'');
   }
   lines.push('Separate review');
   for(const f of state.flags) lines.push(f.where+' | '+f.reason, f.excerpt,'');

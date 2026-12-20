@@ -64,8 +64,19 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   ok(has(r,1,'Law journal','40 Rhetoric Soc’y Q. 251, 257 (2010)','smallCaps')&&!flagged(r,1,/abbreviation/),'runs 1 curly apostrophe');
   ok(has(r,5,'Federal rule',null,'smallCaps')&&has(r,6,'Federal rule',null,'smallCaps')&&!r.changes.some(c=>c.note===5&&/Escott/.test(c.before)),'runs 5-6 advisory note');
   ok(flagged(r,7,/first page/),'runs 7 missing first page');
+  // Case-name typeface in footnotes (Bluebook 2.1(a)): full citations roman, procedural
+  // phrases italic, one-party short forms italic, textual sentences untouched.
+  r=await scan(fx('case-typeface.docx'));
+  const sty=(n,t)=>r.state.changes.find(c=>/ID (\d+)/.exec(c.where)[1]==n&&c.type===t)?.styles||[];
+  ok(sty(1,'Case name').join()==='-i','case 1 italic full-cite name -> roman');
+  ok(quiet(r,2),'case 2 Mata (comma in party name) recognized, already correct');
+  ok(sty(3,'Case pinpoint').join()==='i','case 3 one-party short form -> italic');
+  ok(sty(4,'Case name').join()==='-i','case 4 Ex parte stays italic, party -> roman');
+  ok(quiet(r,5)&&quiet(r,6),'case 5 textual sentence and 6 italic short form untouched');
+  const ct=await applied(fx('case-typeface.docx'));
+  ok(ct[1].startsWith('Escott v. BarChris')&&ct[4].startsWith('[i:Ex parte ]McCardle')&&ct[3].startsWith('[i:Brown]'),'case typeface applied correctly');
   // Applying corrections produces a valid file
-  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx']){
+  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx','case-typeface.docx']){
     try{const a=await applied(fx(n));ok(Object.keys(a).length>0,'apply '+n);}catch(e){ok(false,'apply '+n+': '+e.message);}
   }
   const a=await applied(fx('folio-test-manuscript.docx'));

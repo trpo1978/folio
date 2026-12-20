@@ -52,16 +52,22 @@ function setupCorrection() {
       box.type='checkbox';box.checked=true;
       box.onchange=()=>{change.selected=box.checked;counts();};
       const info=document.createElement('span'),context=document.createElement('small');
-      context.textContent=change.where+' · '+change.type+(change.styleChange?(change.style==='i'?' · italics':' · small caps'):'');
+      context.textContent=change.where+' · '+change.type+(change.styleChange?' · '+change.styles.map(typefaceName).join(', '):'');
       const pair=document.createElement('span'),was=document.createElement('span'),now=document.createElement('span');
       was.textContent=change.before;was.className='was';now.className='now';
-      if(change.style){
-        const pos=change.after.indexOf(change.token),part=document.createElement('span');
-        part.textContent=change.token;
-        if(change.style==='i') part.style.fontStyle='italic';
-        else part.style.fontVariant='small-caps';
-        now.append(change.after.slice(0,pos),part,change.after.slice(pos+change.token.length));
-      } else now.textContent=change.after;
+      // Preview each character with the typeface it will have.
+      let last=null,span=null;
+      for(const c of change.replacement){
+        const key=c.style||'';
+        if(!span||key!==last){
+          span=document.createElement('span');last=key;
+          if(c.style==='i') span.style.fontStyle='italic';
+          else if(c.style==='-i') span.style.fontStyle='normal';
+          else if(c.style==='smallCaps') span.style.fontVariant='small-caps';
+          now.append(span);
+        }
+        span.textContent+=c.text;
+      }
       pair.append(was,' → ',now);
       const excerpt=document.createElement('small');excerpt.textContent=change.context;
       info.append(context,pair,excerpt);row.append(box,info);choices.append(row);

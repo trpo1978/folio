@@ -19,5 +19,11 @@
 - Counts now split notes into: with fixes or flags, matched with no change needed, and not recognized.
 - Correction labels say "small caps" instead of "journal in small caps" for every type.
 
+### Case-name typeface (Bluebook 2.1(a))
+- Case names in full citations in footnotes are now set roman. Procedural phrases (Ex parte, In re, ex rel.) stay italic.
+- One-party short forms ("Brown, 347 U.S. at 494") are italicized.
+- Case names in footnote textual sentences are left as written (italic).
+- Party names ending in a business suffix after a comma ("Mata v. Avianca, Inc.") are recognized.
+
 ### Tests
-- Added `tests/`: a Node harness that runs the same code as Folio.html, plus fixtures and 51 acceptance tests covering both fix plans.
+- Added `tests/`: a Node harness that runs the same code as Folio.html, plus fixtures and 58 acceptance tests covering both fix plans.
