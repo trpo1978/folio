@@ -1,0 +1,26 @@
+name: Tests
+
+# Runs Folio's acceptance tests on every push and pull request, and checks that
+# docs/index.html (the published site) was rebuilt from the current source.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install test dependencies
+        working-directory: tests
+        run: npm install
+      - name: Run acceptance tests
+        working-directory: tests
+        run: node run-tests.js
+      - name: Check that the published page matches the source
+        run: |
+          cd folio && python3 build.py && cd ..
+          git diff --exit-code docs/index.html folio/Folio.html || (echo "docs/index.html is out of date. Run python3 folio/build.py and commit the result." && exit 1)
