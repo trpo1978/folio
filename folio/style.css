@@ -67,3 +67,8 @@ main .label{margin-top:32px}
 .meter progress::-webkit-progress-value{background:#14604a;border-radius:8px}
 .meter progress::-moz-progress-bar{background:#14604a}
 #status.error,#summary.error{background:#fff1e9;border-left:4px solid #993715;padding:14px;color:#812d13;font-weight:600}
+
+.beta{font:600 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#93522d;border:1px solid #c9a58f;border-radius:999px;padding:2px 8px;margin-left:4px;align-self:center}
+#feedback{margin-left:16px;font-size:14px}
+.privacy{font-style:normal}
+@media(max-width:560px){.privacy{display:none}#feedback{margin-left:0}}

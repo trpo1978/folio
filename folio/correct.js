@@ -41,7 +41,7 @@ function nextClause(text,from){
       let j=i+1;while(/\s/.test(text[j]||''))j++;
       const rest=text.slice(j);
       if(c==='.'&&opener.test(rest))return j;
-      if(c===','&&/^see(?: also| generally)?\s/.test(rest))return j;
+      if(c===','&&/^see(?:,? e\.g\.,| also| generally)?\s/.test(rest))return j;
     }
   }
   return -1;
@@ -72,6 +72,45 @@ function journalName(name){
   if(words.some(w=>!Object.hasOwn(dict,straight(w))&&!known.has(straight(w))))return null;
   // Keep the author's own apostrophe style in words that need no change.
   return words.map(w=>known.has(straight(w))?w:(dict[straight(w)]||w)).join(' ').replace(/L\. J\./g,'L.J.');
+}
+// Books (Bluebook rule 15): [vol] AUTHOR, TITLE [pinpoint] (editor/translator, edition year).
+// Returns the parts of a book citation at the start of x, or null.
+const bookName=/^(?:\p{Lu}[\p{L}’'.-]*|\p{Lu}\.|de|del|da|di|du|van|von|der|den|la|le|St\.|III|II|IV|Jr\.|Sr\.)$/u;
+function parseBook(x,ends){
+  const paren=/\(([^()]*?\b(?:1[4-9]|20)\d\d)\)/gu;
+  for(const m of x.matchAll(paren)){
+    const end=m.index+m[0].length;
+    if(!ends(end))continue;
+    const inside=m[1];
+    // A court and year belongs to a case, not a book.
+    if(/\b(?:Cir\.|App\.|Ct\.|Sup\.|Bankr\.|D\.[A-Z]|[A-Z]\.D\.|Fed\. Cl\.)/u.test(inside))return null;
+    let head=x.slice(0,m.index).replace(/\s+$/u,'');
+    // "Author, Volume 1, at 78" is a multivolume work cited in the wrong order.
+    const mv=/^([^,;()\d]{2,80}),\s*Vol(?:ume|\.)\s*(\d+)(?:,?\s+(?:at\s+)?([\d–—-]+))?$/u.exec(head);
+    if(mv)return {end,multivolume:true,author:mv[1],volume:mv[2],pin:mv[3]||''};
+    // A pinpoint is one or more parts separated by commas: bk. II, ch. 2, § 3, 182–84, 41 n.7.
+    const part=String.raw`(?:(?:bk\.|ch\.|pt\.|art\.|vol\.)\s*[\dIVXLC]+|§§?\s*[\d.]+(?:\s*[-–—]\s*[\d.]+)?|(?:at\s+)?(?:pp?\.\s*)?\d+[a-z]?(?:\s*[-–—]\s*\d+[a-z]?)?(?:\s*nn?\.\s*\d+)?)`;
+    const pinRe=new RegExp(String.raw`(?:,?\s+)(${part}(?:,\s*${part})*)$`,'u');
+    const pin=pinRe.exec(head);
+    const pinText=pin?pin[1]:'';
+    const pinStart=pin?pin.index+pin[0].length-pinText.length:head.length;
+    if(pin)head=head.slice(0,pin.index);
+    const vol=/^(\d{1,3})\s+/u.exec(head);
+    const lead=vol?vol[0].length:0;
+    const rest=head.slice(lead);
+    // Authors end at the first comma, or at the comma after "& Last Name".
+    const amp=rest.lastIndexOf(' & ');
+    const cut=rest.indexOf(',',amp>=0?amp:0);
+    if(cut<0)return null;
+    const gap=/^,\s*/u.exec(rest.slice(cut))[0].length;
+    const author=rest.slice(0,cut),title=rest.slice(cut+gap);
+    const names=author.split(/,\s+|\s+&\s+/u);
+    if(!names.every(n=>{const w=n.split(/\s+/u);return w.length<=6&&w.every(t=>bookName.test(t));}))return null;
+    if(!/^[\p{Lu}\d“"‘]/u.test(title)||title.length<2||title.length>250)return null;
+    if(/[()]|\breprinted in\b|,\s+\d{1,4}\s+\p{Lu}|\b\d{1,4}\s+(?:The\s+)?\p{Lu}[\p{L}.’' &-]*\s+\d+\b|,\s+in\s+\p{Lu}|\b\d{1,4}\s+\p{Lu}[\p{L}.’' &-]+\s+\d+$|\b(?:Rev\.|J\.|L\.J\.|Q\.|Journal|Review)$/u.test(title))return null;
+    return {end,authorStart:lead,author,titleStart:lead+cut+gap,title,gap,pin:pinText,pinStart,paren:m[0],parenStart:m.index,volume:vol?.[1]};
+  }
+  return null;
 }
 function caseMarks(name){
   const phrase=/^(?:Ex parte|In re)\b|\bex rel\./.exec(name);
@@ -105,7 +144,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
   function parse(s,at){
     const sig=/^((?:But see|But cf\.|See also|See generally|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?)\s+/i.exec(s);
     const x=s.slice(sig?.[0].length||0), pos=at+(sig?.[0].length||0);
-    let m,used=0;
+    let m,book,used=0;
     const put=(before,after,type,style,token)=>add(pos,before,after,type,style,token);
     const ends=len=>/^(?:$|;|\.(?:$|\s)|\s+\()/.test(x.slice(len));
     const hit=(re)=>{m=re.exec(x);return m&&ends(m[0].length)};
@@ -113,7 +152,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
       const ibid=/ibid/i.test(m[1]), name=ibid?'Id.':m[1]+'.';
       if(ibid)warn('Confirm that Id. refers to the immediately preceding source.');
       put(m[0],name+(m[2]?' at '+pinRange(m[2]):''),'Id. reference','i',name);
-    } else if(hit(/^([A-Z][\p{L}.’'-]*(?: [A-Z][\p{L}.’'-]*){0,3}),\s*supra note (\d+)(?:,\s*at (?:pp?\.\s*)?(\d+(?:\s*[-–—]\s*\d+)?))?/u)){
+    } else if(hit(/^([A-Z][\p{L}.’'-]*(?: [A-Z][\p{L}.’'-]*){0,3}),\s*supra note (\d+)(?:,\s*at (?:pp?\.\s*)?(\d+(?:\s*[-–—]\s*\d+)?(?:\s*nn?\.\s*\d+(?:[-–]\d+)?)?))?/u)){
       put(m[0],m[1]+', supra note '+m[2]+(m[3]?', at '+pinRange(m[3]):''),'Short form','i','supra');
     } else if(hit(short)){
       // A short form naming one party is italicized (Bluebook 2.1(a)).
@@ -176,14 +215,21 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
                   (article&&/^\d{1,4} [A-Z][\w.'’ &-]{1,80}\s*\(\d{4}\)/.test(part))){
           warn('Journal citation is missing its first page.');
           used=x.length;
-        } else if(note&&hit(/^([^,;()]{3,80}),\s*([A-Z][^,;()]{2,130}?) (?:\d+(?:[–-]\d+)? \(\d{4}\)|\(ed\. \d{4}\))/)){
-          if(!proper.test(m[1])||!m[1].includes(' ')||!proper.test(m[2])||/\b(?:Rev\.|Journal|L\.J\.|Law Review|Q\.)$/.test(m[2])){
-            warn('Book citation: put the author and title in small caps.');
+        } else if(note&&(book=parseBook(x,ends))){
+          const b=book;
+          if(b.multivolume){
+            warn('Multivolume work: put the volume number before the author, e.g., '+b.volume+' '+b.author+' '+(b.pin||'PAGE')+' (Bluebook rule 3.1).');
           } else {
-            const before=m[0].slice(0,m[0].indexOf(m[2],m[1].length)+m[2].length);
-            put(before,m[1]+', '+m[2],'Book author and title','smallCaps');
-            source('book '+m[1]+', '+m[2]);
+            const span=x.slice(b.authorStart,b.titleStart+b.title.length);
+            add(pos+b.authorStart,span,b.author+', '+b.title,'Book author and title',[[b.author,'smallCaps'],[b.title,'smallCaps']]);
+            source('book '+b.author+', '+b.title);
+            // Bluebook pinpoints take no "p." and editions are "2d", "3d", "ed.".
+            const page=/^(?:at\s+)?pp?\.\s*/u.exec(b.pin);
+            if(page)add(pos+b.pinStart,b.pin,b.pin.slice(page[0].length),'Book pinpoint');
+            const edition=b.paren.replace(/\b(\d+)(?:nd|rd)\s+(?=ed\.|edition)/gu,'$1d ').replace(/\bedition\b/gu,'ed.');
+            if(edition!==b.paren)add(pos+b.parenStart,b.paren,edition,'Book edition');
           }
+          used=b.end;
         } else return 0;
       }
     }
@@ -445,7 +491,7 @@ function scanCounts(state) {
     state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation Folio recognizes.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.6 | Citation correction log',
+  const lines=['Folio 5.7 (beta) | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Locations use Word XML paragraph positions and internal note IDs.',
     'This is a partial mechanical check. Verify citations against the sources.', '',

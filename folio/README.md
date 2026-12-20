@@ -1,4 +1,4 @@
-# Folio 5.6
+# Folio 5.7 (beta)
 
 Folio formats Word manuscripts and proposes citation corrections in the browser.
 Open Folio.html in a current version of Chrome or Edge. File processing takes

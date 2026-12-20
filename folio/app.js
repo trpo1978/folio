@@ -63,6 +63,13 @@ $('#manuscript form').onsubmit = async event => {
   }
 };
 
+// Feedback goes to the address in defaults.json; the link stays hidden until one is set.
+if(profile.feedbackEmail){
+  const f=$('#feedback');
+  f.href='mailto:'+profile.feedbackEmail+'?subject='+encodeURIComponent('Folio feedback')+'&body='+encodeURIComponent(
+    'What I was doing (formatting or checking citations):\n\nWhat happened:\n\nWhat I expected:\n\nBrowser and computer (for example, Chrome on a Mac):\n\nPlease don\'t attach a manuscript unless you\'re comfortable sharing it.\n');
+  f.hidden=false;
+}
 // Switch between the two tools.
 for(const btn of document.querySelectorAll('nav button')) btn.onclick=()=>{
   for(const other of document.querySelectorAll('nav button')) {

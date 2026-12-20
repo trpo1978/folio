@@ -86,11 +86,26 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   const ct=await applied(fx('case-typeface.docx'));
   ok(ct[1].startsWith('Escott v. BarChris')&&ct[4].startsWith('[i:Ex parte ]McCardle')&&ct[3].startsWith('[i:Brown]'),'case typeface applied correctly');
   // Applying corrections produces a valid file
-  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx','case-typeface.docx']){
+  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx','case-typeface.docx','books.docx']){
     try{const a=await applied(fx(n));ok(Object.keys(a).length>0,'apply '+n);}catch(e){ok(false,'apply '+n+': '+e.message);}
   }
   const a=await applied(fx('folio-test-manuscript.docx'));
   ok(/\[sc:Yale L\.J\.\]/.test(a[3])&&/\[i:See, e\.g\.,\]/.test(a[4])&&/\[i:supra\]/.test(a[12]),'applied formatting lands on the right words');
+  // Books (Bluebook rule 15)
+  r=await scan(fx('books.docx'));
+  const bk=(n,t)=>r.state.changes.filter(c=>c.where==='Footnote '+n&&c.type===t);
+  const sc=(n,a)=>bk(n,'Book author and title').some(c=>c.after===a&&c.styles.join()==='smallCaps');
+  ok(sc(1,'Michael R. Smith, Advanced Legal Writing: Theories and Strategies in Persuasive Writing')&&bk(1,'Book edition')[0]?.after==='(3d ed. 2013)','book 1: title with colon, 3rd ed. -> 3d ed.');
+  ok(sc(2,'J.L. Austin, How to Do Things with Words'),'book 2: no pinpoint');
+  ok(sc(3,'Clifford Winston, Robert W. Crandall & Vikram Maheshri, First Thing We Do, Let’s Deregulate All the Lawyers')&&sc(3,'Deborah L. Rhode, Access to Justice')&&bk(3,'Book pinpoint')[0]?.after==='45','book 3: several authors, comma in title, second book, p. removed');
+  ok(sc(4,'Aristotle, On Rhetoric: A Theory of Civic Discourse'),'book 4: bk./ch. pinpoint, translator, parenthetical');
+  ok(flagged(r,5,/Multivolume/)&&!r.changes.some(c=>c.note===5),'book 5: multivolume flagged, not changed');
+  ok(sc(6,'Cicero, De Oratore'),'book 6: section pinpoint');
+  ok(quiet(r,7)&&quiet(r,8),'book 7-8: prose and Restatement untouched');
+  ok(!bk(9,'Book author and title').length,'book 9: journal article not treated as a book');
+  ok(quiet(r,10),'book 10: already small caps');
+  ok(sc(11,'Wayne C. Booth, The Rhetoric of Fiction')&&bk(11,'Book edition')[0]?.after==='(2d ed. 1983)','book 11: 2nd edition -> 2d ed.');
+  ok(r.changes.some(c=>c.note===12&&c.type==='Short form'),'book 12: supra with n. pinpoint');
   // Faculty-facing labels use printed footnote numbers
   r=await scan(fx('folio-test-manuscript.docx'));
   ok(r.state.changes.every(c=>/^(Footnote \d+|Main text, paragraph \d+)( |$|,)/.test(c.where)),'labels use footnote numbers');

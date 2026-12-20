@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.7 beta (2026-12-20)
+
+### Books (Bluebook rule 15)
+- Recognizes book citations: one or more authors (including "A, B & C"), titles with colons or commas, pinpoints such as 125, 78–81, bk. I, ch. 2, 1356a, or §§ 182–84, and parentheticals with editors, translators, editions and publishers.
+- Suggests small caps for the author and title, removes "p."/"pp." from pinpoints, and corrects editions ("3rd ed." to "3d ed.", "2nd edition" to "2d ed.").
+- Flags a multivolume work cited as "Author, Volume 1" (the volume goes before the author, rule 3.1).
+- Repeated full citations to the same book are flagged, as journal articles already were.
+- Supra short forms accept note pinpoints ("at 41 n.7").
+- Clauses introduced by ", see, e.g.," are now checked.
+- New fixture `tests/fixtures/books.docx` and 12 tests (81 in all).
+
+### Beta
+- "Beta" tag next to the Folio name; page title reads "Folio (beta)".
+- "Send feedback" link in the header opens an email with a short template. It appears once `feedbackEmail` is set in `folio/defaults.json`.
+
 ## 5.6 (2026-12-20)
 
 Cleanup for faculty users.
