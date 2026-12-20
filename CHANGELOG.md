@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.9 beta (2026-12-20)
+
+### Citation corrector: four new areas
+- **State and regional reporters** (A., N.E., N.W., S.E., S.W., P., So., Cal. Rptr., N.Y.S., F. App'x, B.R., L. Ed., with their series): spacing normalized (N.W.2d, So. 2d), "Fed. Appx." to F. App'x, and a flag when the date parenthetical has no court (Bluebook 10.4). **Westlaw**: YEAR WL NUMBER, at *PAGE (COURT Month Day, Year), months abbreviated (table T12), and a flag when the exact date is missing (10.8.1).
+- **Regulations**: C.F.R. form ("40 CFR 51.100" to "40 C.F.R. § 51.100", "part" to "pt.") with a flag for a missing edition year; Federal Register form ("88 FR 12345" to "88 Fed. Reg. 12,345", months abbreviated) with a flag for a missing date (14.2).
+- **Subsequent history** (10.7): aff'd, rev'd, cert. denied, vacated, overruled by, superseded by statute and the rest are italicized; a missing comma before the phrase is added, and a comma after it only before a bare citation, never before a case name.
+- **Newspapers and websites** (16.6, 18.2.2): article titles italic (labels such as "Editorial" stay roman), newspaper names abbreviated and in small caps, months abbreviated, print and online forms; "(last visited …)" lowercased with abbreviated months; a flag for a web citation with no date.
+- A geographic unit that is itself a party is not abbreviated ("Missouri ex rel. Gaines", "City of New York"); "Southeastern" and similar words use their T6 abbreviations.
+- Tested by an independent AI cite-checker on about 155 new footnotes (no false flags; four areas 100% correct), then fixed for its findings. 121 tests in all.
+
 ## 5.8 beta (2026-12-20)
 
 Fixes from three independent AI test passes (messy Word drafts, a law review cite-checker, and a first-time faculty user). Their fixtures are in `tests/fixtures/testers/`, and 20 regression tests cover their findings (104 tests in all).

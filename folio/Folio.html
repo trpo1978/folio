@@ -925,7 +925,7 @@ function letterHeadings(root,styles,fields,plan) {
   return candidates;
 }
 
-const abbreviations={"journals": {"Journal": "J.", "Law": "L.", "Review": "Rev.", "Quarterly": "Q.", "Communication": "Commc'n", "Society": "Soc'y", "University": "U.", "Legal": "Legal", "Rhetoric": "Rhetoric", "Writing": "Writing", "Written": "Written", "Composition": "Composition", "Studies": "Stud.", "American": "Am.", "Association": "Ass'n", "Technology": "Tech.", "Science": "Sci.", "Engaging": "Engaging", "Yale": "Yale", "Harvard": "Harv.", "Vanderbilt": "Vand.", "Dickinson": "Dick.", "Stanford": "Stan.", "California": "Cal.", "Michigan": "Mich.", "Virginia": "Va.", "Texas": "Tex.", "Pennsylvania": "Pa.", "Columbia": "Colum.", "Georgetown": "Geo.", "Chicago": "Chi.", "L": "L.", "J": "J.", "Rev": "Rev.", "Q": "Q.", "L.J.": "L.J.", "&": "&", "Minnesota": "Minn.", "Wisconsin": "Wis.", "Iowa": "Iowa", "Illinois": "Ill.", "Ohio": "Ohio", "Indiana": "Ind.", "Florida": "Fla.", "Georgia": "Ga.", "Washington": "Wash.", "Oregon": "Or.", "Colorado": "Colo.", "Arizona": "Ariz.", "Maryland": "Md.", "Missouri": "Mo.", "Kentucky": "Ky.", "Tennessee": "Tenn.", "Alabama": "Ala.", "Louisiana": "La.", "Oklahoma": "Okla.", "Kansas": "Kan.", "Nebraska": "Neb.", "Connecticut": "Conn.", "Massachusetts": "Mass.", "Carolina": "Carolina", "North": "N.", "South": "S.", "East": "E.", "West": "W.", "Northwestern": "Nw.", "Southern": "S.", "Western": "W.", "Eastern": "E.", "Northern": "N.", "Southwestern": "Sw.", "William": "Wm.", "Forum": "F.", "Online": "Online", "Bulletin": "Bull.", "Annual": "Ann.", "Survey": "Surv.", "Comment": "Comment", "Commentary": "Comment.", "Criminal": "Crim.", "Constitutional": "Const.", "Comparative": "Compar.", "International": "Int'l", "National": "Nat'l", "Policy": "Pol'y", "Public": "Pub.", "Politics": "Pol.", "Political": "Pol.", "Economics": "Econ.", "Economic": "Econ.", "Environmental": "Env't", "Environment": "Env't", "Business": "Bus.", "Human": "Hum.", "Family": "Fam.", "Health": "Health", "Medicine": "Med.", "Medical": "Med.", "Ethics": "Ethics", "Federal": "Fed.", "Tax": "Tax", "Taxation": "Tax'n", "Labor": "Lab.", "Employment": "Emp.", "Intellectual": "Intell.", "Property": "Prop.", "Journalism": "Journalism", "History": "Hist.", "Historical": "Hist.", "Philosophy": "Phil.", "Research": "Rsch.", "Education": "Educ.", "Educational": "Educ.", "Practice": "Prac.", "Professional": "Pro.", "Responsibility": "Resp.", "Feminism": "Feminism", "Gender": "Gender", "Race": "Race", "Social": "Soc.", "Sociology": "Socio.", "Psychology": "Psych.", "Information": "Info.", "Computer": "Comput.", "Digital": "Digit.", "Media": "Media", "Entertainment": "Ent.", "Sports": "Sports", "Energy": "Energy", "Natural": "Nat.", "Resources": "Res.", "Land": "Land", "Water": "Water", "Urban": "Urb.", "Development": "Dev.", "Affairs": "Aff.", "Government": "Gov't", "Legislation": "Legis.", "Legislative": "Legis.", "Administrative": "Admin.", "Regulation": "Regul.", "Judicial": "Jud.", "Judiciary": "Judiciary", "Courts": "Cts.", "Court": "Ct.", "Supreme": "Sup.", "Contemporary": "Contemp.", "Problems": "Probs.", "Bag": "Bag", "Green": "Green", "Hamline": "Hamline", "Mitchell": "Mitchell", "Notre": "Notre", "Dame": "Dame", "Duke": "Duke", "Cornell": "Cornell", "Emory": "Emory", "Fordham": "Fordham", "School": "Sch.", "Institute": "Inst.", "Center": "Ctr.", "and": "&", "Univ.": "U."}, "parties": {"Board": "Bd.", "Education": "Educ.", "Corporation": "Corp.", "Company": "Co.", "Construction": "Constr.", "Department": "Dep't", "Association": "Ass'n", "International": "Int'l", "National": "Nat'l", "Commission": "Comm'n", "Government": "Gov't", "Insurance": "Ins.", "Manufacturing": "Mfg.", "University": "Univ.", "Corrections": "Corr.", "Correction": "Corr."}, "reporters": [[4, "Dall."], [13, "Cranch"], [25, "Wheat."], [41, "Pet."], [65, "How."], [67, "Black"], [90, "Wall."]], "journalPhrases": {"New York University": "N.Y.U.", "New York": "N.Y.", "Boston College": "B.C.", "Boston University": "B.U.", "North Carolina": "N.C.", "South Carolina": "S.C.", "West Virginia": "W. Va.", "New Jersey": "N.J.", "New Mexico": "N.M.", "New Hampshire": "N.H.", "Rhode Island": "R.I.", "North Dakota": "N.D.", "South Dakota": "S.D.", "Civil Rights-Civil Liberties": "C.R.-C.L.", "Civil Rights": "C.R.", "Civil Liberties": "C.L.", "Notre Dame": "Notre Dame", "William & Mary": "Wm. & Mary", "William and Mary": "Wm. & Mary"}, "states": {"North Carolina": "N.C.", "South Carolina": "S.C.", "North Dakota": "N.D.", "South Dakota": "S.D.", "West Virginia": "W. Va.", "New Hampshire": "N.H.", "New Jersey": "N.J.", "New Mexico": "N.M.", "New York": "N.Y.", "Rhode Island": "R.I.", "Alabama": "Ala.", "Arizona": "Ariz.", "Arkansas": "Ark.", "California": "Cal.", "Colorado": "Colo.", "Connecticut": "Conn.", "Delaware": "Del.", "Florida": "Fla.", "Georgia": "Ga.", "Hawaii": "Haw.", "Illinois": "Ill.", "Indiana": "Ind.", "Kansas": "Kan.", "Kentucky": "Ky.", "Louisiana": "La.", "Maine": "Me.", "Maryland": "Md.", "Massachusetts": "Mass.", "Michigan": "Mich.", "Minnesota": "Minn.", "Mississippi": "Miss.", "Missouri": "Mo.", "Montana": "Mont.", "Nebraska": "Neb.", "Nevada": "Nev.", "Oklahoma": "Okla.", "Oregon": "Or.", "Pennsylvania": "Pa.", "Tennessee": "Tenn.", "Texas": "Tex.", "Vermont": "Vt.", "Virginia": "Va.", "Washington": "Wash.", "Wisconsin": "Wis.", "Wyoming": "Wyo."}};
+const abbreviations={"journals": {"Journal": "J.", "Law": "L.", "Review": "Rev.", "Quarterly": "Q.", "Communication": "Commc'n", "Society": "Soc'y", "University": "U.", "Legal": "Legal", "Rhetoric": "Rhetoric", "Writing": "Writing", "Written": "Written", "Composition": "Composition", "Studies": "Stud.", "American": "Am.", "Association": "Ass'n", "Technology": "Tech.", "Science": "Sci.", "Engaging": "Engaging", "Yale": "Yale", "Harvard": "Harv.", "Vanderbilt": "Vand.", "Dickinson": "Dick.", "Stanford": "Stan.", "California": "Cal.", "Michigan": "Mich.", "Virginia": "Va.", "Texas": "Tex.", "Pennsylvania": "Pa.", "Columbia": "Colum.", "Georgetown": "Geo.", "Chicago": "Chi.", "L": "L.", "J": "J.", "Rev": "Rev.", "Q": "Q.", "L.J.": "L.J.", "&": "&", "Minnesota": "Minn.", "Wisconsin": "Wis.", "Iowa": "Iowa", "Illinois": "Ill.", "Ohio": "Ohio", "Indiana": "Ind.", "Florida": "Fla.", "Georgia": "Ga.", "Washington": "Wash.", "Oregon": "Or.", "Colorado": "Colo.", "Arizona": "Ariz.", "Maryland": "Md.", "Missouri": "Mo.", "Kentucky": "Ky.", "Tennessee": "Tenn.", "Alabama": "Ala.", "Louisiana": "La.", "Oklahoma": "Okla.", "Kansas": "Kan.", "Nebraska": "Neb.", "Connecticut": "Conn.", "Massachusetts": "Mass.", "Carolina": "Carolina", "North": "N.", "South": "S.", "East": "E.", "West": "W.", "Northwestern": "Nw.", "Southern": "S.", "Western": "W.", "Eastern": "E.", "Northern": "N.", "Southwestern": "Sw.", "William": "Wm.", "Forum": "F.", "Online": "Online", "Bulletin": "Bull.", "Annual": "Ann.", "Survey": "Surv.", "Comment": "Comment", "Commentary": "Comment.", "Criminal": "Crim.", "Constitutional": "Const.", "Comparative": "Compar.", "International": "Int'l", "National": "Nat'l", "Policy": "Pol'y", "Public": "Pub.", "Politics": "Pol.", "Political": "Pol.", "Economics": "Econ.", "Economic": "Econ.", "Environmental": "Env't", "Environment": "Env't", "Business": "Bus.", "Human": "Hum.", "Family": "Fam.", "Health": "Health", "Medicine": "Med.", "Medical": "Med.", "Ethics": "Ethics", "Federal": "Fed.", "Tax": "Tax", "Taxation": "Tax'n", "Labor": "Lab.", "Employment": "Emp.", "Intellectual": "Intell.", "Property": "Prop.", "Journalism": "Journalism", "History": "Hist.", "Historical": "Hist.", "Philosophy": "Phil.", "Research": "Rsch.", "Education": "Educ.", "Educational": "Educ.", "Practice": "Prac.", "Professional": "Pro.", "Responsibility": "Resp.", "Feminism": "Feminism", "Gender": "Gender", "Race": "Race", "Social": "Soc.", "Sociology": "Socio.", "Psychology": "Psych.", "Information": "Info.", "Computer": "Comput.", "Digital": "Digit.", "Media": "Media", "Entertainment": "Ent.", "Sports": "Sports", "Energy": "Energy", "Natural": "Nat.", "Resources": "Res.", "Land": "Land", "Water": "Water", "Urban": "Urb.", "Development": "Dev.", "Affairs": "Aff.", "Government": "Gov't", "Legislation": "Legis.", "Legislative": "Legis.", "Administrative": "Admin.", "Regulation": "Regul.", "Judicial": "Jud.", "Judiciary": "Judiciary", "Courts": "Cts.", "Court": "Ct.", "Supreme": "Sup.", "Contemporary": "Contemp.", "Problems": "Probs.", "Bag": "Bag", "Green": "Green", "Hamline": "Hamline", "Mitchell": "Mitchell", "Notre": "Notre", "Dame": "Dame", "Duke": "Duke", "Cornell": "Cornell", "Emory": "Emory", "Fordham": "Fordham", "School": "Sch.", "Institute": "Inst.", "Center": "Ctr.", "and": "&", "Univ.": "U."}, "parties": {"Board": "Bd.", "Education": "Educ.", "Corporation": "Corp.", "Company": "Co.", "Construction": "Constr.", "Department": "Dep't", "Association": "Ass'n", "International": "Int'l", "National": "Nat'l", "Commission": "Comm'n", "Government": "Gov't", "Insurance": "Ins.", "Manufacturing": "Mfg.", "University": "Univ.", "Corrections": "Corr.", "Correction": "Corr.", "Southeastern": "Se.", "Southwestern": "Sw.", "Northeastern": "Ne.", "Northwestern": "Nw."}, "reporters": [[4, "Dall."], [13, "Cranch"], [25, "Wheat."], [41, "Pet."], [65, "How."], [67, "Black"], [90, "Wall."]], "journalPhrases": {"New York University": "N.Y.U.", "New York": "N.Y.", "Boston College": "B.C.", "Boston University": "B.U.", "North Carolina": "N.C.", "South Carolina": "S.C.", "West Virginia": "W. Va.", "New Jersey": "N.J.", "New Mexico": "N.M.", "New Hampshire": "N.H.", "Rhode Island": "R.I.", "North Dakota": "N.D.", "South Dakota": "S.D.", "Civil Rights-Civil Liberties": "C.R.-C.L.", "Civil Rights": "C.R.", "Civil Liberties": "C.L.", "Notre Dame": "Notre Dame", "William & Mary": "Wm. & Mary", "William and Mary": "Wm. & Mary"}, "states": {"North Carolina": "N.C.", "South Carolina": "S.C.", "North Dakota": "N.D.", "South Dakota": "S.D.", "West Virginia": "W. Va.", "New Hampshire": "N.H.", "New Jersey": "N.J.", "New Mexico": "N.M.", "New York": "N.Y.", "Rhode Island": "R.I.", "Alabama": "Ala.", "Arizona": "Ariz.", "Arkansas": "Ark.", "California": "Cal.", "Colorado": "Colo.", "Connecticut": "Conn.", "Delaware": "Del.", "Florida": "Fla.", "Georgia": "Ga.", "Hawaii": "Haw.", "Illinois": "Ill.", "Indiana": "Ind.", "Kansas": "Kan.", "Kentucky": "Ky.", "Louisiana": "La.", "Maine": "Me.", "Maryland": "Md.", "Massachusetts": "Mass.", "Michigan": "Mich.", "Minnesota": "Minn.", "Mississippi": "Miss.", "Missouri": "Mo.", "Montana": "Mont.", "Nebraska": "Neb.", "Nevada": "Nev.", "Oklahoma": "Okla.", "Oregon": "Or.", "Pennsylvania": "Pa.", "Tennessee": "Tenn.", "Texas": "Tex.", "Vermont": "Vt.", "Virginia": "Va.", "Washington": "Wash.", "Wisconsin": "Wis.", "Wyoming": "Wyo."}, "newspapers": {"New York Times": "N.Y. Times", "N.Y. Times": "N.Y. Times", "Washington Post": "Wash. Post", "Wash. Post": "Wash. Post", "Wall Street Journal": "Wall St. J.", "Wall St. J.": "Wall St. J.", "Los Angeles Times": "L.A. Times", "L.A. Times": "L.A. Times", "Chicago Tribune": "Chi. Trib.", "Chi. Trib.": "Chi. Trib.", "Star Tribune": "Star Trib.", "Star Trib.": "Star Trib.", "Boston Globe": "Bos. Globe", "Bos. Globe": "Bos. Globe", "USA Today": "USA Today", "Financial Times": "Fin. Times", "Fin. Times": "Fin. Times", "The Guardian": "Guardian", "Guardian": "Guardian", "Pioneer Press": "Pioneer Press", "St. Paul Pioneer Press": "St. Paul Pioneer Press", "The Atlantic": "Atlantic", "Atlantic": "Atlantic", "New Yorker": "New Yorker", "The New Yorker": "New Yorker", "Politico": "Politico", "Bloomberg": "Bloomberg", "Reuters": "Reuters", "Christian Science Monitor": "Christian Sci. Monitor", "Christian Sci. Monitor": "Christian Sci. Monitor", "Economist": "Economist", "The Economist": "Economist", "Time": "Time", "Newsweek": "Newsweek", "Slate": "Slate", "Vox": "Vox", "NPR": "NPR", "Axios": "Axios", "Law360": "Law360", "Bloomberg Law": "Bloomberg L.", "ABA Journal": "ABA J.", "ABA J.": "ABA J.", "National Law Journal": "Nat'l L.J.", "Nat'l L.J.": "Nat'l L.J.", "Minnesota Lawyer": "Minn. Law.", "Minn. Law.": "Minn. Law.", "Harper's Magazine": "Harper's Mag.", "Harper's Mag.": "Harper's Mag.", "Harper’s Magazine": "Harper's Mag.", "Minneapolis Star Tribune": "Star Trib.", "Star Tribune (Minneapolis)": "Star Trib. (Minneapolis)", "Star Trib. (Minneapolis)": "Star Trib. (Minneapolis)"}, "months": {"January": "Jan.", "February": "Feb.", "March": "Mar.", "April": "Apr.", "May": "May", "June": "June", "July": "July", "August": "Aug.", "September": "Sept.", "October": "Oct.", "November": "Nov.", "December": "Dec.", "Jan": "Jan.", "Feb": "Feb.", "Mar": "Mar.", "Apr": "Apr.", "Jun": "June", "Jul": "July", "Aug": "Aug.", "Sep": "Sept.", "Sep.": "Sept.", "Sept": "Sept.", "Oct": "Oct.", "Nov": "Nov.", "Dec": "Dec.", "Jun.": "June", "Jul.": "July"}};
 // Offline law-review citation cleanup. All offsets refer to the original text.
 
 const space='[ \\u00a0\\u202f]';
@@ -934,8 +934,23 @@ const range=page+'(?:'+space+'*'+dash+space+'*'+page+')?';
 const tail='('+page+')(?:'+space+'*,'+space+'*('+range+'))?'+space+'*\\(('+space+'*(?:[A-Za-z0-9. &]{1,32} )?\\d{4}'+space+'*)\\)';
 const reporterNames={
   us:'U.S.',sct:'S. Ct.',f2d:'F.2d',f3d:'F.3d',f4th:'F.4th',
-  fsupp:'F. Supp.',fsupp2d:'F. Supp. 2d',fsupp3d:'F. Supp. 3d'
+  fsupp:'F. Supp.',fsupp2d:'F. Supp. 2d',fsupp3d:'F. Supp. 3d',
+  // Regional and state reporters (Bluebook table T1). Adjacent single capitals close up
+  // ("N.W.2d"); "So. 2d" and "Cal. Rptr. 3d" keep their space.
+  a:'A.',a2d:'A.2d',a3d:'A.3d',ne:'N.E.',ne2d:'N.E.2d',ne3d:'N.E.3d',nw:'N.W.',nw2d:'N.W.2d',
+  se:'S.E.',se2d:'S.E.2d',sw:'S.W.',sw2d:'S.W.2d',sw3d:'S.W.3d',p:'P.',p2d:'P.2d',p3d:'P.3d',
+  so:'So.',so2d:'So. 2d',so3d:'So. 3d',calrptr:'Cal. Rptr.',calrptr2d:'Cal. Rptr. 2d',calrptr3d:'Cal. Rptr. 3d',
+  fedappx:"F. App'x",nys:'N.Y.S.',nys2d:'N.Y.S.2d',nys3d:'N.Y.S.3d',"fapp'x":"F. App'x","fapp’x":"F. App'x",br:'B.R.',led:'L. Ed.',led2d:'L. Ed. 2d'
 };
+// Reporters whose citations need the court in the date parenthetical (all but the Supreme Court's).
+const needsCourt=c=>!['U.S.','S. Ct.','L. Ed.','L. Ed. 2d'].includes(c);
+// Months in citations (Bluebook table T12).
+function months(s){
+  return s.replace(/\b(January|February|March|April|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b\.?/g,
+    w=>abbreviations.months[w]||abbreviations.months[w.replace(/\.$/,'')]||w);
+}
+// Subsequent history (Bluebook 10.7). The phrase is italic; a comma sets it off.
+const HISTORY=String.raw`(?:aff[’']d|rev[’']d|cert\. (?:denied|granted|dismissed)|vacated(?: and remanded)?|overruled(?: in part)? by|abrogated by|superseded by statute(?:,? as stated in)?|appeal dismissed|reh[’']g(?: en banc)? (?:denied|granted)|modified|withdrawn)(?: in part| mem\.| on other grounds| per curiam| sub nom\.)*`;
 const normalized=s=>s.replace(/[.\s,–—-]/gu,'');
 const straight=s=>s.replace(/[’‘]/g,"'");
 // Inline markers that carry no text and must not split a citation.
@@ -977,6 +992,10 @@ function nextClause(text,from){
       const rest=text.slice(j);
       if(c==='.'&&opener.test(rest))return j;
       if(c===','&&/^(?:see(?:,? e\.g\.,| also| generally)?|with)\s/.test(rest))return j;
+      if(c===','&&new RegExp('^'+HISTORY,'u').test(rest))return j;
+    } else if(c===' '&&text[i-1]===')'&&depth===0){
+      let j=i;while(/\s/.test(text[j]||''))j++;
+      if(new RegExp('^'+HISTORY,'u').test(text.slice(j)))return j;
     }
   }
   return -1;
@@ -1066,6 +1085,30 @@ function parseBook(x,ends){
   }
   return null;
 }
+// Newspapers and magazines (Bluebook 16.6). Returns the parts of the citation at the start of x, or null.
+function newspaper(x,ends){
+  const names=Object.keys(abbreviations.newspapers).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const month='(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\.?';
+  const page='[A-Z]?\\d+[A-Z]?(?:\\s*[-–]\\s*[A-Z]?\\d+[A-Z]?)?';
+  const re=new RegExp('^(.{3,300}?),\\s+('+names.join('|')+')(?:,\\s+|\\s+\\()('+month+'\\s+\\d{1,2},\\s+\\d{4})\\)?(?:,\\s+at\\s+'+page+'(?:,\\s*'+page+')*)?(?:,\\s+(?:https?:\\/\\/|www\\.)\\S+?)?(?=$|;|\\.(?:\\s|$)|\\s+\\()','u');
+  const m=re.exec(x);
+  if(!m||!ends(m[0].length))return null;
+  const prefix=m[1];
+  // The match must be a single citation: no sentence break or signal inside the author and title.
+  if(/\p{Ll}{2,}[.!?]\s+\p{Lu}|(?:^|,\s+|\.\s+)(?:see|See|cf\.|Cf\.|accord|But see)\s/u.test(prefix))return null;
+  // Split "Author, Title" when the first part reads as names; otherwise it is all title.
+  const cut=prefix.indexOf(', ');
+  const names_=cut>0?prefix.slice(0,cut).split(/\s+(?:&|and)\s+|,\s+/u):[];
+  const isAuthor=cut>0&&names_.every(n=>{const w=n.split(/\s+/u);return w.length>=2&&w.length<=5&&w.every(t=>bookName.test(t));});
+  let titleStart=isAuthor?cut+2:0;
+  // Labels such as "Editorial," stay roman (Bluebook 16.6).
+  const label=/^(?:Editorial|Opinion|Op-Ed|Letter to the Editor|Commentary|Obituary),\s+/.exec(prefix.slice(titleStart));
+  if(label)titleStart+=label[0].length;
+  const title=prefix.slice(titleStart);
+  if(!/^[\p{Lu}\d“"‘]/u.test(title))return null;
+  const paperStart=m[0].indexOf(m[2],prefix.length);
+  return {end:m[0].length,title,titleStart,paper:m[2],abbr:abbreviations.newspapers[m[2]],paperStart,date:m[3],dateStart:m[0].indexOf(m[3],paperStart+m[2].length)};
+}
 function caseMarks(name){
   const phrase=/^(?:Ex parte|In re)\b|\bex rel\./.exec(name);
   if(!phrase)return [[name,'-i']];
@@ -1081,7 +1124,8 @@ function party(s){
   if(Object.hasOwn(initials,s))return initials[s];
   let name=s;
   // A state is abbreviated when it is part of a party's name, not when it is the party.
-  if(!Object.hasOwn(abbreviations.states,s))
+  const place=Object.keys(abbreviations.states).join('|');
+  if(!new RegExp('^(?:(?:City|County|State|Commonwealth|Town|Village|Borough|Parish|People of the State) of )?(?:'+place+')(?: ex rel\\..*)?$').test(s))
     for(const [state,abbr] of Object.entries(abbreviations.states))name=name.replace(new RegExp('\\b'+state+'\\b','g'),abbr);
   return name.split(' ').map(word=>Object.hasOwn(abbreviations.parties,word)?abbreviations.parties[word]:word).join(' ');
 }
@@ -1092,7 +1136,7 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
   hits.recognized=false;
   const shielded=protectedSpans(text);
   const pages=String.raw`\*?\d{1,6}(?:\s*[-–—]\s*\d{1,6})?(?:\s*(?:&\s*)?nn?\.\s*\d+(?:\s*[-–]\s*\d+)?)?(?:,\s*\*?\d{1,6}(?:\s*[-–—]\s*\d{1,6})?(?:\s*(?:&\s*)?nn?\.\s*\d+)?)*`;
-  const reporter=String.raw`(?:U\.?\s*S\.?|S\.?\s*Ct\.?|F\.?\s*(?:Supp\.?(?:\s*[23]d)?|[23]d|4th)|F\.)`;
+  const reporter=String.raw`(?:U\.?\s*S\.?|S\.?\s*Ct\.?|F\.\s*App[’']x|Fed\.\s*Appx\.?|F\.?\s*(?:Supp\.?(?:\s*[23]d)?|[23]d|4th)|F\.|L\.\s*Ed\.(?:\s*2d)?|B\.\s*R\.|Cal\.\s*Rptr\.(?:\s*[23]d)?|N\.\s*Y\.\s*S\.(?:\s*[23]d)?|So\.(?:\s*[23]d)?|(?:N\.\s*[EW]|S\.\s*[EW])\.(?:\s*[23]d)?|A\.(?:\s*[23]d)?|P\.(?:\s*[23]d)?)`;
   const reporting=new RegExp('^(\\d{1,4})\\s+('+reporter+')(?:\\s+(\\(\\d+ (?:Dall\\.|Cranch|Wheat\\.|Pet\\.|How\\.|Black|Wall\\.)\\)))?\\s+'+tail,'u');
   const short=new RegExp('^([A-Z][\\w.\u2019\x27-]*(?: [A-Z][\\w.-]*){0,4}),\\s*(\\d{1,4} '+reporter+') at (?:pp?\\. *)?('+pages+')','u');
   const proper=/^[\p{Lu}][\p{L}.’'&-]*(?: (?:[\p{Lu}][\p{L}.’'&-]*|of|the|and|&|in|on|for|ex|rel\.)){0,15}$/u;
@@ -1105,12 +1149,23 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
     const marks=Array.isArray(style)?style.filter(([t])=>t):style?[[token,style]]:[];
     hits.push({start,end:start+before.length,before,after,type,marks,style:marks[0]?.[1]||null,token:marks[0]?.[0]});
   }
+  // A subsequent-history phrase is italicized even when the citation after it is a form Folio doesn't know.
   function parse(s,at){
-    const sig=/^((?:But see|But cf\.|See also|See generally|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?|with)\s+/i.exec(s);
-    const x=s.slice(sig?.[0].length||0), pos=at+(sig?.[0].length||0);
-    let m,book,used=0;
+    const n=parse0(s,at);
+    if(n||!note)return n;
+    const h=new RegExp('^('+HISTORY+')(,?)\\s+','u').exec(s);
+    if(!h)return 0;
+    add(at,h[1],h[1],'Subsequent history','i');
+    return h[0].length;
+  }
+  function parse0(s,at){
+    const hist=new RegExp('^('+HISTORY+')(,?)\\s+','u').exec(s);
+    const sig=hist?null:/^((?:But see|But cf\.|See also|See generally|See|Compare|Accord|Contra|Cf\.|E\.g\.)(?:,? e\.g\.,?)?,?|with)\s+/i.exec(s);
+    const skip=hist?hist[0].length:sig?.[0].length||0;
+    const x=s.slice(skip), pos=at+skip;
+    let m,book,paper,used=0;
     const put=(before,after,type,style,token)=>add(pos,before,after,type,style,token);
-    const ends=len=>/^(?:$|;|\.(?:$|\s)|\s+\(|,\s+with\s)/.test(x.slice(len));
+    const ends=len=>new RegExp('^(?:$|;|\\.(?:$|\\s)|\\s+\\(|,\\s+with\\s|,?\\s+'+HISTORY+')','u').test(x.slice(len));
     const hit=(re)=>{m=re.exec(x);return m&&ends(m[0].length)};
     if(hit(new RegExp('^(Id|id|Ibid|ibid)\\.?(?:\\s+at\\s*(?:pp?\\.\\s*)?('+pages+'))?(?![\\w])','u')) && (m[2]||m[0].endsWith('.'))){
       // After a signal, "id." is lowercase (Bluebook 4.1).
@@ -1146,6 +1201,27 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
       put(m[0],m[1].trimEnd()+' '+(/^(secs\.|sections)$/i.test(m[2])?'§§':'§')+' '+m[3],'State statute');
     } else if(hit(/^(Fed\. R\. (?:(?:Civ|Crim|App)\. P\.|Evid\.)) \d+(?:\(\w+\))*(?: advisory committee[’']s note(?: to (?:\d{4} )?amendments?)?(?: (?:to )?\d{4} amendments?)?)?/)){
       put(m[0],m[0],'Federal rule','smallCaps',m[1]);
+    } else if(hit(/^(\d{1,2})\s+(?:C\.?\s*F\.?\s*R\.?|CFR)\s*(§§?|secs?\.|sections?|pts?\.|parts?)?\s*(\d+(?:\.\d+)*[a-z]?(?:\([a-z0-9]+\))*(?:\s*[-–—]\s*\d+(?:\.\d+)*[a-z]?)?)(?:\s*\((\d{4})\))?/i)){
+      // Code of Federal Regulations (Bluebook 14.2): TITLE C.F.R. § SECTION (YEAR).
+      const sec=m[3].replace(/\s*[-–—]\s*/,'–');
+      const kind=/^p/i.test(m[2]||'')?(/s/i.test(m[2].replace(/\.$/,'').slice(2))?'pts.':'pt.'):(/^(§§|secs\.|sections)$/i.test(m[2]||'')||sec.includes('–')?'§§':'§');
+      put(m[0],m[1]+' C.F.R. '+kind+' '+sec+(m[4]?' ('+m[4]+')':''),'Regulation');
+      if(!m[4])warn('Add the year of the C.F.R. edition, e.g., (2024) (Bluebook 14.2).');
+    } else if(hit(/^(?:([^;()]{3,250}?),\s+)?(\d{1,3})\s+(?:Fed\.?\s*Reg\.?|FR)\s+(\d[\d,]*)(?:,\s*(\d[\d,]*))?(?:\s*\(([^()]{4,60})\))?/)){
+      // Federal Register (Bluebook 14.2): VOL Fed. Reg. PAGE (Month Day, Year), with commas in five-digit numbers (6.2(a)).
+      const num=n=>{const d=n.replace(/,/g,'');return d.length>=5?d.replace(/\B(?=(\d{3})+(?!\d))/g,','):d;};
+      const start=m[1]?m[0].indexOf(m[2]+' ',m[1].length):0;
+      const piece=m[0].slice(start);
+      put(m[0].slice(0,start)+piece,m[0].slice(0,start)+m[2]+' Fed. Reg. '+num(m[3])+(m[4]?', '+num(m[4]):'')+(m[5]?' ('+months(m[5].trim())+')':''),'Federal Register');
+      if(!m[5])warn('Add the date of publication, e.g., (Mar. 1, 2023) (Bluebook 14.2).');
+    } else if(note&&(paper=newspaper(x,ends))){
+      // Newspapers (Bluebook 16.6): Author, Title, NEWSPAPER, Month Day, Year, at PAGE.
+      const n=paper;
+      if(n.title)add(pos+n.titleStart,n.title,n.title,'Article title','i');
+      add(pos+n.paperStart,n.paper,n.abbr,'Newspaper','smallCaps',n.abbr);
+      const date=months(n.date);
+      if(date!==n.date)add(pos+n.dateStart,n.date,date,'Date');
+      used=n.end;
     } else if(hit(/^Congressional Globe,\s*(\d+(?:st|nd|rd|th)) Congress,\s*(\d+(?:st|nd|rd|th)) Session,\s*p\.\s*(\d+) (\(\d{4}\))/)){
       put(m[0],'Cong. Globe, '+m[1]+' Cong., '+m[2]+' Sess. '+m[3]+' '+m[4],'Congressional Globe');
     } else {
@@ -1153,10 +1229,11 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
       const lead=/^\d/.test(x)?null:/^([^,;()]{2,160}?(?:,\s+(?:Inc|Ltd|Co|Corp|L\.L\.C|L\.P|N\.A|S\.A)\.)?),\s*(?=\d)/u.exec(x);
       const body=x.slice(lead?.[0].length||0);
       const report=reporting.exec(body);
-      if(report&&ends((lead?.[0].length||0)+report[0].length)){
-        const [,vol,rep,parallel,first,pin,date]=report;
-        const canonical=reporterNames[rep.replace(/[.\s]/g,'').toLowerCase()]||rep;
-        const parallelText=parallel?' '+parallel:canonical==='U.S.'?historical(vol):'';
+      const wl=report?null:/^(\d{4})\s+WL\s+(\d+)(?:,\s*(?:at\s*)?\*\s*(\d+(?:\s*[-–—]\s*\*?\d+)?))?\s*\(([^()]{2,80})\)/.exec(body);
+      if((report&&ends((lead?.[0].length||0)+report[0].length))||(wl&&ends((lead?.[0].length||0)+wl[0].length))){
+        const [,vol,rep,parallel,first,pin,date]=report||[];
+        const canonical=report?reporterNames[rep.replace(/[.\s]/g,'').toLowerCase()]||rep:'WL';
+        const parallelText=!report?'':parallel?' '+parallel:canonical==='U.S.'?historical(vol):'';
         if(lead){
           const name=lead[1],parties=name.split(' v. ');
           let replacement;
@@ -1171,11 +1248,23 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
           // procedural phrases stay italic.
           if(note)add(pos,lead[0],replacement+', ','Case name',[...caseMarks(replacement),[', ','-i']]);
         }
-        if(canonical.startsWith('F.')&&/^\d{4}$/.test(date.trim()))warn('Add the court, e.g., (D.C. Cir. 2010).');
+        if(wl){
+          // Westlaw (Bluebook 10.8.1): YEAR WL NUMBER, at *PAGE (COURT Month Day, Year).
+          const paren=months(wl[4].trim());
+          if(!/(?:Jan|Feb|Mar|Apr|May|June|July|Aug|Sept|Oct|Nov|Dec)\.? \d{1,2}, \d{4}$/.test(paren))
+            warn('Westlaw citations need the court and exact date, e.g., (D. Minn. Jan. 5, 2023) (Bluebook 10.8.1).');
+          const cite=wl[1]+' WL '+wl[2]+(wl[3]?', at *'+wl[3].replace(/\s*[-–—]\s*\*?/,'–'):'')+' ('+paren+')';
+          const start=pos+(lead?.[0].length||0);
+          add(start,wl[0],cite,'Westlaw citation',note?'-i':null,cite);
+          used=start-pos+wl[0].length;
+        } else {
+        if(needsCourt(canonical)&&/^\d{4}$/.test(date.trim()))
+          warn('Add the court to the date parenthetical, e.g., '+(canonical.startsWith('F.')?'(D.C. Cir. 2010)':canonical==='B.R.'?'(Bankr. D. Minn. 2010)':'(Minn. 2005)')+' (Bluebook 10.4).');
         const start=pos+(lead?.[0].length||0);
         const cite=vol+' '+canonical+parallelText+' '+first+(pin?', '+pinRange(pin):'')+' ('+date.trim()+')';
         add(start,report[0],cite,'Case citation',note?'-i':null,cite);
         used=start-pos+report[0].length;
+        }
       } else {
         // Author[, Jr.], [Note,] Title, VOL JOURNAL PAGE (YEAR). The designation stays roman (Bluebook 16.7.1).
         const article=/^([^,;()]{3,80}?(?:,\s+(?:Jr\.|Sr\.|II|III|IV))?),\s*(?:(Note|Comment|Recent Case|Recent Development|Book Review|Book Note|Essay|Symposium(?: Foreword| Introduction| Afterword)?|Foreword|Afterword|Introduction|Response|Reply|Tribute|Lecture|Article|Commentary),\s+)?([^;()]{2,200}?),\s*(?=\d{1,4}\s+\p{Lu})/u.exec(x);
@@ -1219,6 +1308,15 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
         } else return 0;
       }
     }
+    if(hist&&note){
+      add(at,hist[1],hist[1],'Subsequent history','i');
+      // The history phrase is set off by a comma: "aff'd, 400 U.S. 1".
+      // A comma follows the phrase only before a bare citation ("aff'd, 550 U.S. 1"),
+      // not before a case name ("overruled by Dobbs v. …").
+      if(!hist[2]&&/^\d/.test(x))add(at+hist[1].length,hist[0].slice(hist[1].length),', ','Citation punctuation');
+      if(hist[2]&&!/^\d/.test(x))add(at+hist[1].length,hist[0].slice(hist[1].length),' ','Citation punctuation');
+      if(/\)\s$/.test(text.slice(0,at)))add(at-1,text[at-1],', ','Citation punctuation');
+    }
     if(sig&&note){
       const after=sig[1].replace(/,? e\.g\.,?$/i,', e.g.,');
       add(at,sig[1],after,'Signal','i');
@@ -1234,6 +1332,23 @@ function proposals(text,note=false,warn=()=>{},source=()=>{}){
       if(offset&&text[offset-1]===';')add(offset-1,';','; ','Citation spacing');
     }
     offset=nextClause(text,offset+Math.max(consumed,1));
+  }
+  // Websites (Bluebook 18.2.2): a "(last visited …)" parenthetical is lowercase with abbreviated months;
+  // a URL citation with no date needs one.
+  if(note){
+    for(const v of text.matchAll(/\((last visited|Last visited|Last Visited|Last visited on|last visited on)\s+([^()]{6,40})\)/g)){
+      const fixed='(last visited '+months(v[2].trim())+')';
+      if(fixed!==v[0]&&!hits.some(h=>h.start<v.index+v[0].length&&h.end>v.index))add(v.index,v[0],fixed,'Website date');
+      hits.recognized=true;
+    }
+    // Check each citation (split at semicolons) that has a web address for a date of its own.
+    for(const clause of text.split(/;\s+/)){
+      if(/(?:https?:\/\/|www\.)\S+/.test(clause)&&!/last visited/i.test(clause)&&
+         !/\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.? \d{1,2}, \d{4}\b|\([^()]*\b(?:1[5-9]|20)\d\d\)/.test(clause)){
+        warn('Website citation: add the date the page was posted or updated, or "(last visited Month Day, Year)" (Bluebook 18.2.2(c)).');
+        break;
+      }
+    }
   }
   const safe=hits.filter(h=>!shielded.some(([a,b])=>h.start<b&&h.end>a));
   safe.recognized=hits.recognized;
@@ -1478,7 +1593,7 @@ function scanCounts(state) {
     state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation Folio recognizes.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.8 (beta) | Citation correction log',
+  const lines=['Folio 5.9 (beta) | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Footnote numbers match the numbers in your draft.',
     'This is a partial mechanical check. Verify citations against the sources.', '',

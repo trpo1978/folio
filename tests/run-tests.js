@@ -86,7 +86,7 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   const ct=await applied(fx('case-typeface.docx'));
   ok(ct[1].startsWith('Escott v. BarChris')&&ct[4].startsWith('[i:Ex parte ]McCardle')&&ct[3].startsWith('[i:Brown]'),'case typeface applied correctly');
   // Applying corrections produces a valid file
-  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx','case-typeface.docx','books.docx']){
+  for(const n of ['folio-test-manuscript.docx','converter-styles.docx','real-world-runs.docx','after-unrecognized-clause.docx','case-typeface.docx','books.docx','coverage.docx']){
     try{const a=await applied(fx(n));ok(Object.keys(a).length>0,'apply '+n);}catch(e){ok(false,'apply '+n+': '+e.message);}
   }
   const a=await applied(fx('folio-test-manuscript.docx'));
@@ -148,6 +148,31 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   ok(r.state.changes.some(c=>c.where==='Footnote 4'&&c.after==='42 U.S.C. §§ 1981–1983'),'U.S.C. range gets §§ and an en dash');
   r=await scan(T('cites-more.docx'));
   ok(r.state.changes.some(c=>c.where==='Footnote 6'&&c.after.includes('Am. U. L. Rev.'))&&r.state.changes.some(c=>c.where==='Footnote 14'&&c.after.startsWith('Regents of the Univ. of Cal.')),'Am. U. L. Rev.; state names abbreviated inside party names');
+  // State and regional reporters, Westlaw, C.F.R., Federal Register, subsequent history, newspapers, websites
+  r=await scan(fx('coverage.docx'));
+  const cv=await applied(fx('coverage.docx'));
+  ok(cv[1].includes('700 N.W.2d 500')&&cv[2].includes('50 So. 2d 100'),'regional reporter spacing (N.W.2d, So. 2d)');
+  ok(quiet(r,3)&&r.state.cleanNotes>=3,'correct Cal. Rptr. 3d citation left alone');
+  ok(flagged(r,4,/court/),'regional reporter missing the court is flagged');
+  ok(cv[5].includes('(D. Minn. Jan. 5, 2023)')&&flagged(r,6,/exact date/)&&!r.changes.some(c=>c.note===19&&c.type!=='Signal'),'Westlaw months abbreviated; missing date flagged; correct WL cite unchanged');
+  ok(cv[7]==='40 C.F.R. § 51.100 (2024).'&&cv[8].startsWith('29 C.F.R. pt. 1630')&&flagged(r,8,/year/),'C.F.R. form and missing year');
+  ok(cv[9].includes('88 Fed. Reg. 12,345 (Mar. 1, 2023)')&&flagged(r,10,/date of publication/),'Federal Register form and missing date');
+  ok(cv[11].includes("[i:aff'd], 550 U.S. 1")&&cv[12].includes('(1973), [i:overruled by] Dobbs')&&quiet(r,13)&&quiet(r,20),'subsequent history italic, commas only where Bluebook puts them');
+  ok(cv[14].startsWith('Adam Liptak, [i:Justices Weigh Case], [sc:N.Y. Times], Jan. 5, 2023, at A1')&&cv[15].startsWith('[i:Court Rules on Map], [sc:Star Trib.]'),'newspapers: title italic, paper abbreviated in small caps, month abbreviated');
+  ok(flagged(r,16,/Website/)&&cv[17].includes('(last visited Jan. 5, 2024)')&&quiet(r,18),'websites: missing date flagged, last visited fixed, prose untouched');
+  // Second AI test pass on the new areas
+  let lk=await applied(T('cites2-look.docx'));
+  ok(lk[3].startsWith('Critics disagreed. Jane Doe, Court Rules')&&lk[4].startsWith('For the backstory, [i:see] Jane Doe, [i:Court Rules]'),'prose before a newspaper citation is never italicized');
+  ok(lk[1].includes('Editorial, [i:Court Rules]')&&lk[2].includes('Opinion, [i:Court Rules]'),'Editorial/Opinion labels stay roman');
+  lk=await applied(T('cites2-news.docx'));
+  ok(lk[22].startsWith('The Wall Street Journal editorial board disagreed. [i:See] Editorial, [i:Court Rules]'),'newspaper after a prose sentence');
+  ok(lk[3].includes('[sc:N.Y. Times], June 1, 2023, at A1, A15')&&lk[7].includes('[sc:N.Y. Times] (June 1, 2023), https://'),'newspaper with several pages, and online form');
+  lk=await applied(T('cites-cases.docx'));
+  ok(lk[21].startsWith('Missouri')&&lk[26].includes('City of New York')&&lk[35].includes('Se. Pa.'),'a place that is the party is not abbreviated; Southeastern -> Se.');
+  lk=await applied(T('cites2-history.docx'));
+  ok(lk[12].includes('[i:overruled by] Brown')&&lk[15].includes('[i:superseded by statute]'),'history phrase italic before unrecognized citations');
+  lk=await applied(T('cites2-reporters.docx'));
+  ok(lk[20].includes("200 F. App'x 100")&&lk[28].includes('at *3 (')&&lk[29].includes('at *3–4 ('),"Fed. Appx. -> F. App'x; Westlaw star pages");
   // Faculty-facing labels use printed footnote numbers
   r=await scan(fx('folio-test-manuscript.docx'));
   ok(r.state.changes.every(c=>/^(Footnote \d+|Main text, paragraph \d+)( |$|,)/.test(c.where)),'labels use footnote numbers');
