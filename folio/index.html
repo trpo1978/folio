@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Folio 5.3 · Manuscripts and citations</title>
+<title>Folio 5.4 · Manuscripts and citations</title>
 <style>__CSS__</style>
 
 </head>
 <body>
 <header><div class="wrap"><strong><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9Q11 4 3 5v23q8-1 15 4 7-5 15-4V5q-8-1-15 4v23M7 10q4 0 8 2m-8 3q4 0 8 2m-8 3q4 0 8 2M21 12q4-2 8-2m-8 7q4-2 8-2m-8 7q4-2 8-2"/></svg>Folio</strong>
-<span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> 5.3 · Works offline</span></div></header>
+<span><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> 5.4 · Works offline</span></div></header>
 <main class="wrap">
 <nav aria-label="Folio tools"><button aria-pressed="true" aria-controls="manuscript">Manuscript formatter</button><button aria-pressed="false" aria-controls="correction">Correct citations</button><button aria-pressed="false" aria-controls="citations">Citation builder</button></nav>
 <div id="manuscript">
@@ -23,6 +23,7 @@
 <label for="file">Choose a manuscript</label>
 <p id="hint">Word document (.docx) · Up to 20 MiB</p>
 <input id="file" type="file" accept=".docx" aria-describedby="hint">
+<label class="choice"><input id="toc" type="checkbox" checked> Add a table of contents after the abstract</label>
 <label class="choice"><input id="cg" type="checkbox"> Use CG Times if installed</label>
 <p class="fontnote">The default is Times New Roman. Word may substitute a missing font.</p>
 <button disabled>Format <span aria-hidden="true">→</span></button>
@@ -43,7 +44,7 @@
 </aside>
 </div>
 <details><summary>What changes in my copy?</summary>
-<p>Use a separate paragraph for ABSTRACT. Folio adds 8 points below the label and leaves existing blank lines in place. For reliable results use Word’s Title and Heading 1–3 styles. Review directly formatted headings after download.</p>
+<p>Use a separate paragraph for ABSTRACT. Folio adds 8 points below the label and leaves existing blank lines in place. If you leave “Add a table of contents” checked, Folio inserts a Word table of contents after the abstract (or after the author line if there is no abstract), listing every heading that follows. When you open the copy, Word asks whether to update fields; choose Yes to fill in page numbers. Folio skips this step if your draft already has a table of contents. For reliable results use Word’s Title and Heading 1–3 styles. Review directly formatted headings after download.</p>
 <p>Folio sets portrait US Letter and margins and directly formats recognized paragraphs and ordinary text runs, including pasted fonts, sizes and spacing. It replaces title and heading colors and paragraph borders. It leaves wording, citations, headings and numbering in place. It does not check Bluebook rules. Folio centers recognized lettered headings and removes uniform heading bold. Word keeps control of automatic labels. Check alignment and numbering in Word. Folio skips ordinary lists, tables, fields, links and special runs during direct formatting. Changing the document’s default font can affect inherited text there. Narrower pages can affect wrapping. Review wide objects in Word.</p>
 <p>Use a trusted single-section draft. Signed files, macros, protection and externally linked resources other than hyperlinks are unsupported. Tracking or unresolved revisions will stop formatting. Check the copy in Word for page breaks, note references, fields, links and figures before sharing. Metadata, comments and external hyperlinks remain.</p>
 <p>Folio processes your file in memory in this browser. Choose a private download folder outside cloud sync and save under a new name. Close the tab when finished.</p></details>

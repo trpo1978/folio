@@ -1,4 +1,4 @@
-# Folio 5.3
+# Folio 5.4
 
 Folio formats Word manuscripts and proposes citation corrections in the browser.
 Open Folio.html in a current version of Chrome or Edge. File processing takes

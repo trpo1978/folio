@@ -38,24 +38,26 @@ $('#manuscript form').onsubmit = async event => {
   const f = file.files[0];
   if (!f || button.disabled) return;
   clearLink();
-  button.disabled = file.disabled = $('#cg').disabled = true;
+  button.disabled = file.disabled = $('#cg').disabled = $('#toc').disabled = true;
   message('You can switch windows. Keep this tab open.');
   try {
     await meter.step(0,'Opening manuscript…');
     const font=$('#cg').checked?profile.referenceFont:profile.font;
-    const {blob,report:r}=await formatDocx(new Uint8Array(await f.arrayBuffer()),font,meter.step);
+    const {blob,report:r}=await formatDocx(new Uint8Array(await f.arrayBuffer()),font,meter.step,{contents:$('#toc').checked});
     link.download = f.name.slice(0,-5) + '-formatted.docx';
     link.href = URL.createObjectURL(blob);
     link.hidden = false;
     await meter.step(5,'Formatting complete');
-    message('Copy ready — '+link.download+'. Headings found — '+r.h1+' level 1, '+r.h2+' level 2, '+r.h3+' level 3. Review headings, numbering and notes in Word. '+r.skipped+' paragraphs skipped.');
+    const toc=!r.contents?'':r.contents.added?' Table of contents added with '+r.contents.count+' headings. When Word asks to update fields, choose Yes to add page numbers.':
+      r.contents.reason==='existing'?' Your draft already has a table of contents, so Folio left it alone.':' No headings found after the abstract, so no table of contents was added.';
+    message('Copy ready — '+link.download+'. Headings found — '+r.h1+' level 1, '+r.h2+' level 2, '+r.h3+' level 3.'+toc+' Review headings, numbering and notes in Word. '+r.skipped+' paragraphs skipped.');
     link.click();
   } catch (error) {
     meter.reset();
     message('Formatting stopped. No download. '+(error instanceof Refusal ? error.message : 'Could not safely read this file. Check it in Word or try a current Chrome or Edge browser.'),true);
     statusBox.scrollIntoView({block:'nearest'});
   } finally {
-    file.disabled = button.disabled = $('#cg').disabled = false;
+    file.disabled = button.disabled = $('#cg').disabled = $('#toc').disabled = false;
   }
 };
 

@@ -429,7 +429,7 @@ function scanCounts(state) {
     state.touchedNotes+' with fixes or flags · '+state.cleanNotes+' matched, no change needed · '+state.unrecognized+' not recognized.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.3 | Citation correction log',
+  const lines=['Folio 5.4 | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Locations use Word XML paragraph positions and internal note IDs.',
     'This is a partial mechanical check. Verify citations against the sources.', '',

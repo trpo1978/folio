@@ -11,8 +11,8 @@ const core="'use strict';\nconst profile="+profile+";\n"+src('engine.js')+"\n"+s
 vm.runInThisContext(core,{filename:'folio-core.js'});
 const F=globalThis.__folio;
 const bytes=f=>new Uint8Array(fs.readFileSync(f));
-async function format(file){
-  const {blob,report}=await F.formatDocx(bytes(file));
+async function format(file,options){
+  const {blob,report}=await F.formatDocx(bytes(file),undefined,undefined,options);
   const out=new Uint8Array(await blob.arrayBuffer());
   const parts=await F.unpack(out);
   const doc=F.parseXml(parts.get('word/document.xml').data);
@@ -32,7 +32,7 @@ async function format(file){
   const pg=F.all(doc,'pgSz')[0];
   return {report,paras,page:[pg.getAttributeNS(pg.namespaceURI,'w'),pg.getAttributeNS(pg.namespaceURI,'h')],
     noteParas:notes?F.all(notes,'footnote').filter(n=>!n.getAttributeNS(n.namespaceURI,'type')||n.getAttributeNS(n.namespaceURI,'type')==='normal').map(n=>F.all(n,'p').map(desc)[0]):[],
-    xml:parts.get('word/document.xml').data, stylesXml:new TextDecoder().decode(parts.get('word/styles.xml').data)};
+    xml:new TextDecoder().decode(parts.get('word/document.xml').data), settingsXml:parts.has('word/settings.xml')?new TextDecoder().decode(parts.get('word/settings.xml').data):'', out, stylesXml:new TextDecoder().decode(parts.get('word/styles.xml').data)};
 }
 async function scan(file){
   const st=await F.scanCitations(bytes(file));

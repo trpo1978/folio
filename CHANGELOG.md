@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.4 (2026-12-19)
+
+### Table of contents
+- New option, on by default: "Add a table of contents after the abstract." Folio inserts a Word table of contents after the abstract (or after the author line when there is no abstract) listing every heading that follows. The entries are filled in right away, and Word adds page numbers when it updates fields on opening.
+- Headings before the table of contents, such as a title set in Heading 1, are left out of it.
+- Drafts that already have a table of contents are left alone.
+
+- 10 new acceptance tests (68 in all).
+
 ## 5.3 (2026-12-19)
 
 ### Formatter

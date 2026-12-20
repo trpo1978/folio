@@ -308,6 +308,7 @@ async function formatStory(root,styles,notes,report,font,step) {
       if(letter.uniformBold) val(mark,'b',0);
     }
     report[notes?'notes':'paragraphs']++;
+    if(!notes) report.order.push({p,role});
     for(const r of runs) {
       const rp=child(r,'rPr');
       const character=value(rp,'rStyle');
@@ -324,7 +325,89 @@ async function formatStory(root,styles,notes,report,font,step) {
     }
   }
 }
-async function formatDocx(bytes,font=profile.font,step) {
+// Table of contents: a Word TOC field placed after the front matter (title, author,
+// abstract). Its entries are filled in now so the copy reads correctly before Word
+// updates the field; Word adds page numbers when it updates fields on opening.
+const SETTINGS='word/settings.xml';
+function frontMatterEnd(order){
+  const abs=order.findIndex(o=>o.role==='abstract');
+  if(abs>=0){
+    let k=abs+1,n=0;
+    while(k<order.length&&order[k].role==='body'&&n<4){k++;n++;}
+    // A long untitled introduction can follow the abstract. Without a heading to
+    // mark the end, treat only the first paragraph as the abstract.
+    const used=k<order.length&&/^h[123]$/.test(order[k].role)?n:Math.min(1,n);
+    return abs+used;
+  }
+  let k=0;
+  while(k<order.length&&['title','subtitle','author'].includes(order[k].role))k++;
+  // A title set in a heading style and followed by a byline is front matter too.
+  if(!k&&/^h[123]$/.test(order[0]?.role||'')&&order[1]?.role==='author')k=2;
+  return k-1;
+}
+function addContents(body,order,font){
+  const W=body.namespaceURI,doc=body.ownerDocument;
+  const text=p=>all(p,'t').map(t=>t.textContent).join('').trim().replace(/\s+/gu,' ');
+  const existing=all(body,'instrText').some(n=>/(^|\s)TOC\b/.test(n.textContent))||
+    all(body,'fldSimple').some(n=>/(^|\s)TOC\b/.test(attr(n,'instr')||''))||
+    children(body,'p').some(p=>/^(table of )?contents$/i.test(text(p)));
+  if(existing)return {added:false,reason:'existing'};
+  const end=frontMatterEnd(order);
+  const entries=order.slice(end+1).filter(o=>/^h[123]$/.test(o.role));
+  if(!entries.length)return {added:false,reason:'no headings'};
+  // Headings before the contents (e.g. a title in Heading 1) must not appear in it.
+  for(const o of order.slice(0,end+1))if(/^h[123]$/.test(o.role))val(prop(o.p,'pPr'),'outlineLvl',9);
+  for(const o of entries)val(prop(o.p,'pPr'),'outlineLvl',+o.role[1]-1);
+  const el=name=>doc.createElementNS(W,body.prefix?body.prefix+':'+name:name);
+  const run=(content,rule,display)=>{
+    const r=el('r'),rp=el('rPr');r.append(rp);applyText(rp,rule,display,font);
+    if(content!=null){const t=el('t');t.textContent=content;if(/^\s|\s$/.test(content))t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');r.append(t);}
+    return r;
+  };
+  const field=(type)=>{const r=run(null,profile.layout.body,false),f=el('fldChar');set(f,{fldCharType:type});r.append(f);return r;};
+  const label=el('p'),lp=el('pPr');label.append(lp);
+  applyParagraph(lp,profile.layout.abstract,true);
+  applyText(prop(lp,'rPr'),profile.layout.abstract,true,font);
+  const heading=run('Table of Contents',profile.layout.abstract,true);
+  // Match the abstract label's weight so the two front-matter labels look alike.
+  const abstractRun=children(order.find(o=>o.role==='abstract')?.p||el('p'),'r').find(r=>all(r,'t').some(t=>t.textContent.trim()));
+  const b=child(child(abstractRun,'rPr'),'b');
+  if(b&&!['0','false','off'].includes(attr(b,'val')))val(child(heading,'rPr'),'b',1);
+  label.append(heading);
+  const rule={points:12,alignment:'left'};
+  const paras=entries.map((o,i)=>{
+    const p=el('p'),pp=el('pPr');p.append(pp);
+    applyParagraph(pp,{...rule,inset:0,first:0},false);
+    set(prop(pp,'ind'),{left:twips(0.3*(+o.role[1]-1))});
+    if(i===entries.length-1)set(prop(pp,'spacing'),{after:240});
+    if(i===0){
+      p.append(field('begin'));
+      const r=run(null,profile.layout.body,false),it=el('instrText');
+      it.textContent=' TOC \\h \\z \\u ';it.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+      r.append(it);p.append(r,field('separate'));
+    }
+    p.append(run(text(o.p),rule,false));
+    if(i===entries.length-1)p.append(field('end'));
+    return p;
+  });
+  const anchor=end>=0?order[end].p:null;
+  const before=anchor?anchor.nextSibling:order[0].p;
+  for(const n of [label,...paras])body.insertBefore(n,before);
+  return {added:true,count:entries.length};
+}
+function askToUpdateFields(settings){
+  const root=settings.documentElement,W=root.namespaceURI;
+  if(children(root,'updateFields').length)return;
+  // Keep schema order: updateFields comes before these settings.
+  const later=['hdrShapeDefaults','footnotePr','endnotePr','compat','docVars','rsids','mathPr','attachedSchema','themeFontLang','clrSchemeMapping',
+    'doNotIncludeSubdocsInStats','doNotAutoCompressPictures','forceUpgrade','captions','readModeInkLockDown','smartTagType','schemaLibrary',
+    'shapeDefaults','doNotEmbedSmartTags','decimalSymbol','listSeparator'];
+  const next=Array.from(root.children).find(e=>later.includes(e.localName));
+  const u=root.ownerDocument.createElementNS(W,root.prefix?root.prefix+':updateFields':'updateFields');
+  root.insertBefore(u,next||null);
+  set(u,{val:'true'});
+}
+async function formatDocx(bytes,font=profile.font,step,options={}) {
   try {new DecompressionStream('deflate-raw');new CompressionStream('deflate-raw');}
   catch {throw new Refusal('Use a current desktop version of Chrome or Edge.');}
   const parts=await unpack(bytes), trees=new Map(), linked=new Set();
@@ -341,7 +424,7 @@ async function formatDocx(bytes,font=profile.font,step) {
     if(kind) space=validateWordPart(tree.documentElement,kind,space);
     if(name==='word/numbering.xml') numbering=tree.documentElement;
     if(name==='word/numbering.xml') for(const ref of tree.getElementsByTagNameNS(space,'pStyle')) linked.add(attr(ref,'val'));
-    if([DOC,STY,NOTES].includes(name)) {
+    if([DOC,STY,NOTES].includes(name)||(name===SETTINGS&&options.contents)) {
       trees.set(name,tree);
     }
   }
@@ -362,10 +445,16 @@ async function formatDocx(bytes,font=profile.font,step) {
   const styles=styleIndex(trees.get(STY));
   styles.linked=linked;
   styles.numbering=numbering;
-  const report={h1:0,h2:0,h3:0,paragraphs:0,notes:0,runs:0,skipped:0,special:0,centered:0,detected:0,manual:0,automatic:0};
+  const report={order:[],contents:null,h1:0,h2:0,h3:0,paragraphs:0,notes:0,runs:0,skipped:0,special:0,centered:0,detected:0,manual:0,automatic:0};
   await step?.(2,'Formatting paragraphs…');
   await formatStory(body,styles,false,report,font,step);
   check(report.paragraphs,'No supported prose or heading paragraphs found. Check paragraph styles in Word.');
+  if(options.contents){
+    report.contents=addContents(body,report.order,font);
+    if(report.contents.added&&trees.has(SETTINGS))askToUpdateFields(trees.get(SETTINGS));
+    else trees.delete(SETTINGS);
+  }
+  delete report.order;
   await step?.(3,'Processing footnotes…');
   const notes=trees.has(NOTES)?children(trees.get(NOTES).documentElement,'footnote'):[];
   for(const [i,note] of notes.entries()) {

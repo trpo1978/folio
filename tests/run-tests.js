@@ -28,6 +28,16 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
     ok(f.paras.find(p=>p.text==='Author Name').jc==='center',name+': author line centered');
     ok(f.noteParas.every(n=>n.sizes.every(s=>s==='20')),name+': footnotes 10 pt');
   }
+  // Table of contents
+  for(const [name,count,after] of [['folio-test-manuscript.docx',4,'This test manuscript'],['converter-styles.docx',4,'This fixture uses'],['page-break-markers.docx',4,'This fixture uses']]){
+    f=await format(fx(name),{contents:true});
+    const i=f.paras.findIndex(p=>p.text==='Table of Contents');
+    ok(f.report.contents.added&&f.report.contents.count===count,name+': contents lists '+count+' headings');
+    ok(i>0&&f.paras[i-1].text.startsWith(after)&&f.paras[i].jc==='center','TOC placed right after the abstract in '+name);
+    ok(/<w:instrText[^>]*> TOC \\h \\z \\u <\/w:instrText>/.test(f.xml)&&/updateFields/.test(f.settingsXml),name+': TOC field and update-on-open set');
+  }
+  f=await format(fx('folio-test-manuscript.docx'),{contents:false});
+  ok(!f.paras.some(p=>p.text==='Table of Contents')&&!/updateFields/.test(f.settingsXml),'no TOC when the option is off');
   // Citations: test manuscript
   let r=await scan(fx('folio-test-manuscript.docx'));
   ok(has(r,1,'Reported case','5 U.S. (1 Cranch) 137, 177 (1803)'),'cite 1 Cranch');
