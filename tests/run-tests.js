@@ -40,17 +40,17 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   ok(!f.paras.some(p=>p.text==='Table of Contents')&&!/updateFields/.test(f.settingsXml),'no TOC when the option is off');
   // Citations: test manuscript
   let r=await scan(fx('folio-test-manuscript.docx'));
-  ok(has(r,1,'Reported case','5 U.S. (1 Cranch) 137, 177 (1803)'),'cite 1 Cranch');
-  ok(has(r,2,'Id. reference','Id. at 178','i'),'cite 2 Id.');
+  ok(has(r,1,'Case citation','5 U.S. (1 Cranch) 137, 177 (1803)'),'cite 1 Cranch');
+  ok(has(r,2,'Id.','Id. at 178','i'),'cite 2 Id.');
   ok(has(r,3,'Article title',null,'i')&&has(r,3,'Law journal','101 Yale L.J. 1193, 1197 (1992)','smallCaps'),'cite 3 article + journal');
-  ok(has(r,4,'Signal','See, e.g.,','i')&&has(r,4,'Reported case','60 U.S. (19 How.) 393 (1857)')&&has(r,4,'Case name','Ex parte McCardle, ')&&has(r,4,'Reported case','74 U.S. (7 Wall.) 506 (1869)'),'cite 4 signal, parallels, Ex parte');
+  ok(has(r,4,'Signal','See, e.g.,','i')&&has(r,4,'Case citation','60 U.S. (19 How.) 393 (1857)')&&has(r,4,'Case name','Ex parte McCardle, ')&&has(r,4,'Case citation','74 U.S. (7 Wall.) 506 (1869)'),'cite 4 signal, parallels, Ex parte');
   ok(has(r,5,'U.S. Code','42 U.S.C. § 1983'),'cite 5 U.S.C.');
   ok(has(r,6,'Constitution','U.S. Const. amend. XIV, § 1','smallCaps'),'cite 6 Constitution');
   ok(has(r,7,'Congressional Globe','Cong. Globe, 39th Cong., 1st Sess. 1088 (1866)'),'cite 7 Cong. Globe');
   ok(flagged(r,8,/court/i),'cite 8 court flag');
-  ok(has(r,9,'Case name','Brown v. Bd. of Educ., ')&&has(r,9,'Reported case','347 U.S. 483, 493–95 (1954)'),'cite 9 Brown + range');
-  ok(has(r,10,'Id. reference','Id.','i')&&flagged(r,10,/Id\./),'cite 10 ibid');
-  ok(has(r,11,'Book author and title',null,'smallCaps')||flagged(r,11,/Book/),'cite 11 book');
+  ok(has(r,9,'Case name','Brown v. Bd. of Educ., ')&&has(r,9,'Case citation','347 U.S. 483, 493–95 (1954)'),'cite 9 Brown + range');
+  ok(has(r,10,'Id.','Id.','i')&&flagged(r,10,/Id\./),'cite 10 ibid');
+  ok(has(r,11,'Book author and title',null,'smallCaps!')||flagged(r,11,/Book/),'cite 11 book');
   ok(r.changes.filter(c=>c.note===12).every(c=>c.type==='Short form'&&c.style==='i')&&!r.flags.some(f=>f.note===12),'cite 12 supra (italic only)');
   ok(quiet(r,13),'cite 13 untouched');
   ok(has(r,14,'Case pinpoint','Brown, 347 U.S. at 494'),'cite 14 at p.');
@@ -94,7 +94,7 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   // Books (Bluebook rule 15)
   r=await scan(fx('books.docx'));
   const bk=(n,t)=>r.state.changes.filter(c=>c.where==='Footnote '+n&&c.type===t);
-  const sc=(n,a)=>bk(n,'Book author and title').some(c=>c.after===a&&c.styles.join()==='smallCaps');
+  const sc=(n,a)=>bk(n,'Book author and title').some(c=>c.after===a&&c.styles.join()==='smallCaps!');
   ok(sc(1,'Michael R. Smith, Advanced Legal Writing: Theories and Strategies in Persuasive Writing')&&bk(1,'Book edition')[0]?.after==='(3d ed. 2013)','book 1: title with colon, 3rd ed. -> 3d ed.');
   ok(sc(2,'J.L. Austin, How to Do Things with Words'),'book 2: no pinpoint');
   ok(sc(3,'Clifford Winston, Robert W. Crandall & Vikram Maheshri, First Thing We Do, Let’s Deregulate All the Lawyers')&&sc(3,'Deborah L. Rhode, Access to Justice')&&bk(3,'Book pinpoint')[0]?.after==='45','book 3: several authors, comma in title, second book, p. removed');
@@ -106,6 +106,48 @@ const body=p=>p.jc==='both'&&p.first==='360'&&p.before==='0'&&p.after==='0'&&p.s
   ok(quiet(r,10),'book 10: already small caps');
   ok(sc(11,'Wayne C. Booth, The Rhetoric of Fiction')&&bk(11,'Book edition')[0]?.after==='(2d ed. 1983)','book 11: 2nd edition -> 2d ed.');
   ok(r.changes.some(c=>c.note===12&&c.type==='Short form'),'book 12: supra with n. pinpoint');
+  // Regression tests from the AI testers (Dec 2026)
+  const T=n=>fx('testers/'+n);
+  for(const name of ['s01d_title_comma','s16a_two_authors_and','s16c_author_star','s20_no_abstract_no_intro_label']){
+    f=await format(T(name+'.docx'),{contents:true});
+    ok(f.paras[0].caps&&f.paras[0].jc==='center'&&f.paras[1].italic&&f.paras[1].jc==='center',name+': title in caps and byline centered italic');
+  }
+  f=await format(T('s19_heading_variants.docx'),{contents:true});
+  ok(f.paras.some(p=>p.text.startsWith('II. Congress, the Court')&&p.smallCaps&&p.jc==='center'),'heading with commas recognized');
+  f=await format(T('s17_heading_footnote.docx'),{contents:true});
+  ok(f.report.h2===1&&f.paras.some(p=>p.text==='A. The Record'&&p.jc==='center'&&p.italic),'heading with a footnote recognized');
+  f=await format(T('s02b_autonumber_normal_bold.docx'),{contents:true});
+  ok(f.report.h1>=3&&f.paras.findIndex(p=>p.text==='Table of Contents')<f.paras.findIndex(p=>p.text==='Introduction'&&p.smallCaps),'auto-numbered headings recognized; TOC before the Introduction');
+  f=await format(T('s06_block_quotes.docx'),{contents:true});
+  ok(f.paras.some(p=>p.text.startsWith('No State shall')&&p.sizes[0]==='21'),'indented block quotation kept as a quotation');
+  f=await format(T('s09_endnotes.docx'));
+  ok(f.report.notes>0,'endnotes formatted');
+  r=await scan(T('cites-secondary.docx'));
+  const art=(n)=>r.state.changes.find(c=>c.where==='Footnote '+n&&c.type==='Article title');
+  ok(art(5)?.after==='Rethinking Standing'&&art(6)?.after==='Rethinking Standing','Note/Comment designation stays roman');
+  ok(!r.flags.some(x=>/journal abbreviation/.test(x.reason)),'no false journal-abbreviation flags');
+  r=await scan(T('cites-jr.docx'));
+  ok(r.state.changes.find(c=>c.where==='Footnote 1'&&c.type==='Article title')?.after==='Judicial Supremacy','"Jr." is not part of the title');
+  r=await scan(T('cites-more.docx'));
+  const jr=n=>r.state.changes.find(c=>c.where==='Footnote '+n&&c.type==='Law journal')?.after||'';
+  ok(jr(1).includes('U. Chi. L. Rev.')&&jr(2).includes('N.Y.U. L. Rev.')&&jr(7).includes('Yale J.L. & Tech.'),'T13 abbreviations close up correctly');
+  r=await scan(T('cites-statutes.docx'));
+  ok(!r.state.changes.some(c=>c.where==='Footnote 32'),'correct Congressional Globe cite left alone');
+  ok(r.state.changes.some(c=>c.where==='Footnote 20'&&c.after==='U.S. Const. amend. XIV'),'amend. 14 -> amend. XIV');
+  r=await scan(T('cites-short.docx'));
+  ok(!r.flags.some(x=>/didn.t recognize|couldn.t read/.test(x.reason)),'no noisy "couldn\'t read" flags on Id. forms');
+  ok(r.state.changes.some(c=>c.where==='Footnote 26'&&c.after==='with'),'Compare ... with ... recognized');
+  r=await scan(T('cites-misc.docx'));
+  ok(!r.flags.some(x=>x.note<=2&&/first page/.test(x.reason)),'briefs and transcripts not flagged as journals');
+  r=await scan(T('cites-edge.docx'));
+  ok(r.state.changes.some(c=>c.where==='Footnote 4'&&c.type==='Case citation'&&c.styles.includes('-i')),'italic reporter and date set roman');
+  r=await scan(T('cites-prose.docx'));
+  ok(!r.flags.some(x=>/first page/.test(x.reason)),'prose not flagged as journal');
+  r=await scan(T('cites-usc2.docx'));
+  ok(![1,2,3].some(n=>r.state.changes.some(c=>c.where==='Footnote '+n&&/§§/.test(c.after))),'hyphenated U.S.C. section is not a range');
+  ok(r.state.changes.some(c=>c.where==='Footnote 4'&&c.after==='42 U.S.C. §§ 1981–1983'),'U.S.C. range gets §§ and an en dash');
+  r=await scan(T('cites-more.docx'));
+  ok(r.state.changes.some(c=>c.where==='Footnote 6'&&c.after.includes('Am. U. L. Rev.'))&&r.state.changes.some(c=>c.where==='Footnote 14'&&c.after.startsWith('Regents of the Univ. of Cal.')),'Am. U. L. Rev.; state names abbreviated inside party names');
   // Faculty-facing labels use printed footnote numbers
   r=await scan(fx('folio-test-manuscript.docx'));
   ok(r.state.changes.every(c=>/^(Footnote \d+|Main text, paragraph \d+)( |$|,)/.test(c.where)),'labels use footnote numbers');

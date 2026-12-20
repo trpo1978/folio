@@ -46,7 +46,7 @@ main .label{margin-top:32px}
 #citations aside p{margin-top:18px}
 @media(max-width:500px){nav button{font-size:13px;padding:9px 6px}}
 #summary:not(:empty){margin:22px 0;padding:16px;background:#eaf0e9;color:#193d32;border-left:3px solid #124b3b;overflow-wrap:anywhere}
-#choices{max-height:52vh;overflow:auto;border:1px solid #ccd3cb;border-radius:8px;background:white;margin:16px 0}
+#choices{border:1px solid #ccd3cb;border-radius:8px;background:white;margin:16px 0}
 #choices label{display:flex;align-items:flex-start;gap:14px;padding:18px;border-bottom:1px solid #d9ded8;cursor:pointer;font:19px/1.5 Georgia,serif;overflow-wrap:anywhere}
 #choices label:hover,#choices label:focus-within{background:#f4f7f3}
 #choices input{flex:none;width:20px;height:20px;margin:1px;accent-color:#164838}
@@ -55,7 +55,7 @@ main .label{margin-top:32px}
 .was,.now{white-space:pre-wrap}
 .was{color:#89381e}.now{color:#114a34}
 #counts{align-self:center;margin-left:10px}
-#flagList{max-height:40vh;overflow:auto;overflow-wrap:anywhere}
+#flagList{overflow-wrap:anywhere}
 #flagList li{padding:7px}
 #apply{justify-content:center}
 
@@ -72,3 +72,4 @@ main .label{margin-top:32px}
 #feedback{margin-left:16px;font-size:14px}
 .privacy{font-style:normal}
 @media(max-width:560px){.privacy{display:none}#feedback{margin-left:0}}
+#status:focus,#summary:focus{outline:none}

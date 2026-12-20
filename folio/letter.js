@@ -19,8 +19,9 @@ function listLevel(tree,props) {
   const def=child(overrides[0],'lvl') || one(base,'lvl','ilvl',level);
   if(!def || attr(def,'ilvl')!==level || child(def,'isLgl')) return unknown;
   const pattern=value(def,'lvlText')||'';
-  return {letter:value(def,'numFmt')==='upperLetter' &&
-    ['%'+(+level+1)+'.','%'+(+level+1)+')'].includes(pattern)};
+  const format=value(def,'numFmt');
+  const plainLabel=['%'+(+level+1)+'.','%'+(+level+1)+')'].includes(pattern);
+  return {letter:format==='upperLetter' && plainLabel,format:plainLabel?format:null,level:+level};
 }
 
 function letterHeadings(root,styles,fields,plan) {
@@ -53,7 +54,7 @@ function letterHeadings(root,styles,fields,plan) {
     }
     const title=text.slice(prefix?.[0].length||0).trim().replace(/\s+/gu,' ');
     const runs=children(p,'r');
-    if(runs.some(r=>fields.has(r)) || all(p,'*').some(n=>['hyperlink','fldSimple','fldChar','instrText','drawing','object','pict','sdt','vanish','sym','br','cr','framePr','bidi','footnoteReference','endnoteReference'].includes(n.localName))) return;
+    if(runs.some(r=>fields.has(r)) || all(p,'*').some(n=>['hyperlink','fldSimple','fldChar','instrText','drawing','object','pict','sdt','vanish','sym','br','cr','framePr','bidi'].includes(n.localName))) return;
     if(text.slice(prefix?.[0].length||0).includes('\t')) return;
     // A typed label can be plain, or broken into several runs before a tab.
     let offset=0;

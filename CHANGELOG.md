@@ -1,5 +1,30 @@
 # Changelog
 
+## 5.8 beta (2026-12-20)
+
+Fixes from three independent AI test passes (messy Word drafts, a law review cite-checker, and a first-time faculty user). Their fixtures are in `tests/fixtures/testers/`, and 20 regression tests cover their findings (104 tests in all).
+
+### Formatter
+- Titles with commas or a question mark, bylines with two or more authors ("and", "&") or a note mark, and drafts with no abstract or "Introduction" label are now recognized.
+- Headings with commas, headings with a footnote, underlined headings, "Part III:" headings, and headings numbered by Word's automatic numbering are recognized and listed in the table of contents.
+- Indented block quotations typed as ordinary paragraphs keep the block-quote layout, and Word's italic Quote style is set roman.
+- Bylines whose author footnote uses a symbol (*) are recognized.
+- Endnotes are formatted like footnotes. Hyperlinked text, lists and tables use 12-point Times to match the body.
+
+### Citation corrector
+- Fixed wrong suggestions: "Note," "Comment," "Symposium Foreword" and similar designations and "Jr." are no longer italicized as part of an article title; T13 abbreviations omit "of"/"the" and close up single capitals correctly (U. Chi. L. Rev., N.Y.U. L. Rev., Yale J.L. & Tech.); correct Congressional Globe cites are left alone; table T6 words are abbreviated at the start of a party name (Bd. of Educ. v. Pico) and NLRB-style agency initials are used; italic reporters and dates in footnote citations are set roman; books that are italic and small caps lose the italics.
+- Quieter flags: Id., supra and short-form pinpoints with notes, star pages and several pages (at 494 n.11, at *3, at 494, 496), infra, U.S.C.A., and section ranges are recognized. The "missing first page" flag no longer fires on briefs, transcripts, prose or journals whose names contain "and." Journal names not in the table are accepted as written instead of flagged.
+- A hyphen inside a U.S. Code section number (§ 2000e-5) is kept as part of the number; real ranges get §§ and an en dash (Bluebook 3.3(b)). "U." for an institution stays set off (Am. U. L. Rev.). State names inside a party name are abbreviated (Regents of the Univ. of Cal.; Minn. Dep't of Corr.).
+- New: federal and state constitutions (art./amend. in lowercase, Roman numerals, § for sections), state statutes ("sec." to §), "Compare … with …", "See id." (lowercase after a signal).
+
+### Page
+- Specific, plain error messages for .doc, PDF and other non-Word files, empty files, files over 20 MB, and files Folio can't open. Scan is disabled for files Folio can't read.
+- Keyboard and screen-reader focus moves to the result after formatting, scanning and applying.
+- Typeface-only suggestions say what changes ("Set in small caps: …") instead of repeating the text; each check box has a short accessible name.
+- The suggestion list shows in full instead of in a small scrolling box, and stays on screen after "Apply and download" so selections can be changed.
+- Clearer download messages; a changed option clears an out-of-date result; "No footnotes found" message; excerpts start and end on whole words; plain wording in the saved list of changes.
+- The intro says Folio is in beta.
+
 ## 5.7 beta (2026-12-20)
 
 ### Books (Bluebook rule 15)

@@ -52,7 +52,7 @@ async function unpack(bytes) {
   const u=i=>view.getUint16(i,true), l=i=>view.getUint32(i,true);
   const end=bytes.length-22;
   check(end>=0 && end<20*MB && l(end)===0x06054b50 && !l(end+4) && !u(end+20),
-    'Choose an unencrypted .docx up to 20 MiB without a ZIP comment.');
+    'Folio couldn\'t open this file. Open it in Word, choose File › Save As › Word Document (.docx), and try again.');
   let pos=l(end+16), total=0;
   const count=u(end+10), start=pos, parts=new Map(), names=new Set();
   check(count<=1500 && count===u(end+8) && pos+l(end+12)===end);
@@ -144,7 +144,7 @@ function inspect(path,tree) {
 }
 // Apply local properties only. Editing Normal globally would also reflow unrelated
 // styles, lists, headers, tables and comments through inheritance.
-const NOTES='word/footnotes.xml';
+const NOTES='word/footnotes.xml', ENDNOTES='word/endnotes.xml';
 const order={
   styles:'docDefaults latentStyles style',docDefaults:'rPrDefault pPrDefault',rPrDefault:'rPr',
   sectPr:'headerReference footerReference footnotePr endnotePr type pgSz pgMar paperSrc pgBorders lnNumType pgNumType cols formProt vAlign noEndnote titlePg textDirection bidi rtlGutter docGrid printerSettings sectPrChange',
@@ -288,13 +288,13 @@ async function formatStory(root,styles,notes,report,font,step) {
       return num && !(role==='subtitle' && i>0 && !styles.linked.has(id) &&
         num.children.length===1 && child(num,'ilvl'));
     });
-    if(!role || (numbered && !letter?.automatic && !/^h[123]$/.test(roleFor(p,styles,id))) || props.some(q=>child(q,'framePr')||child(q,'bidi')) ||
+    if(!role || (numbered && !letter?.automatic && !/^h[123]$/.test(plan.get(p)||roleFor(p,styles,id))) || props.some(q=>child(q,'framePr')||child(q,'bidi')) ||
        (!display && props.some(q=>['hanging','hangingChars'].some(k=>child(q,'ind')?.hasAttributeNS(W,k)))) ||
        !ancestors.length || attr(ancestors[0],'type')!=='paragraph') {
       report.skipped++; continue;
     }
     const rule=profile.layout[role];
-    const runs=children(p,'r').filter(r=>!fields.has(r) && children(r,'t').some(t=>t.textContent.trim()) &&
+    const runs=[...children(p,'r'),...children(p,'hyperlink').flatMap(h=>children(h,'r'))].filter(r=>!fields.has(r) && children(r,'t').some(t=>t.textContent.trim()) &&
       Array.from(r.children).every(e=>e.namespaceURI===W && ['rPr','t','tab','br','cr','softHyphen','noBreakHyphen','lastRenderedPageBreak'].includes(e.localName)));
     if(!runs.length) {report.skipped++;continue;}
     if(plan.has(p)) report.detected++;
@@ -313,13 +313,16 @@ async function formatStory(root,styles,notes,report,font,step) {
       const rp=child(r,'rPr');
       const character=value(rp,'rStyle');
       const face=child(rp,'rFonts');
-      if((character && !['DefaultParagraphFont','Emphasis','Strong','TitleChar','SubtitleChar','Heading1Char','Heading2Char','Heading3Char'].includes(character)) ||
+      if((character && !['DefaultParagraphFont','Emphasis','Strong','TitleChar','SubtitleChar','Heading1Char','Heading2Char','Heading3Char','Hyperlink','FollowedHyperlink'].includes(character)) ||
          child(rp,'vertAlign') || child(rp,'position') || child(rp,'vanish') ||
          (face && ['ascii','hAnsi'].some(key=>/symbol|ding|math|icon/i.test(attr(face,key)||'')))) {
         report.special++;continue;
       }
       const local=prop(r,'rPr');
       applyText(local,rule,display,font);
+      // Word's built-in Quote style is italic; block quotations are set roman
+      // unless the author italicized the words themselves.
+      if(role==='quote'&&!child(rp,'i')&&ancestors.some(st=>{const i=child(child(st,'rPr'),'i');return i&&!['0','false','off'].includes(attr(i,'val'));}))val(local,'i',0);
       if(letter?.uniformBold) val(local,'b',0);
       report.runs++;
     }
@@ -420,11 +423,11 @@ async function formatDocx(bytes,font=profile.font,step,options={}) {
     if(!/\.(xml|rels)$/i.test(name)) continue;
     const tree=parseXml(data);
     inspect(name,tree);
-    const kind=({[DOC]:'document',[STY]:'styles',[NOTES]:'footnotes','word/numbering.xml':'numbering'})[name];
+    const kind=({[DOC]:'document',[STY]:'styles',[NOTES]:'footnotes',[ENDNOTES]:'endnotes','word/numbering.xml':'numbering'})[name];
     if(kind) space=validateWordPart(tree.documentElement,kind,space);
     if(name==='word/numbering.xml') numbering=tree.documentElement;
     if(name==='word/numbering.xml') for(const ref of tree.getElementsByTagNameNS(space,'pStyle')) linked.add(attr(ref,'val'));
-    if([DOC,STY,NOTES].includes(name)||(name===SETTINGS&&options.contents)) {
+    if([DOC,STY,NOTES,ENDNOTES].includes(name)||(name===SETTINGS&&options.contents)) {
       trees.set(name,tree);
     }
   }
@@ -441,6 +444,8 @@ async function formatDocx(bytes,font=profile.font,step,options={}) {
   const defaults=prop(prop(prop(trees.get(STY).documentElement,'docDefaults'),'rPrDefault'),'rPr');
   const fonts=prop(defaults,'rFonts');
   set(fonts,{ascii:font,hAnsi:font,asciiTheme:null,hAnsiTheme:null});
+  // Text Folio leaves alone (lists, tables) still matches the 12-point body.
+  val(defaults,'sz',profile.layout.body.points*2);val(defaults,'szCs',profile.layout.body.points*2);
   for(const k of ['cs','eastAsia']) if(/^(Calibri|Aptos)$/i.test(attr(fonts,k)||'')) set(fonts,{[k]:font});
   const styles=styleIndex(trees.get(STY));
   styles.linked=linked;
@@ -456,14 +461,15 @@ async function formatDocx(bytes,font=profile.font,step,options={}) {
   }
   delete report.order;
   await step?.(3,'Processing footnotes…');
-  const notes=trees.has(NOTES)?children(trees.get(NOTES).documentElement,'footnote'):[];
+  const notes=[...(trees.has(NOTES)?children(trees.get(NOTES).documentElement,'footnote'):[]),
+    ...(trees.has(ENDNOTES)?children(trees.get(ENDNOTES).documentElement,'endnote'):[])];
   for(const [i,note] of notes.entries()) {
-    if(step && i && i%16===0) await step(3,'Processing footnotes…',i,notes.length);
+    if(step && i && i%16===0) await step(3,'Processing notes…',i,notes.length);
     if(!attr(note,'type') || attr(note,'type')==='normal') await formatStory(note,styles,true,report,font);
   }
   await step?.(4,'Verifying and packaging copy…');
   for(const [name,tree] of trees) {
-    if(name===NOTES && !report.notes) continue;
+    if((name===NOTES||name===ENDNOTES) && !report.notes) continue;
     const data=encoder.encode(new XMLSerializer().serializeToString(tree));
     check(tree.isEqualNode(parseXml(data)),'Could not preserve XML safely. No copy created.');
     await replacePart(parts,name,data);

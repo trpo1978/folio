@@ -33,11 +33,17 @@ function setupCorrection() {
   }
   $('#every').onclick=()=>setAll(true);
   $('#none').onclick=()=>setAll(false);
-  file.onchange=reset;
+  file.onchange=()=>{
+    reset();
+    const problem=fileProblem(file.files[0]);
+    scan.disabled=!file.files[0]||!!problem;
+    if(problem){summary.className='error';summary.textContent=problem;}
+  };
   $('#forget').onclick=()=>{file.value='';reset();file.focus();};
   function present(){
     const {changes,paragraphs}=state;
-    summary.textContent=scanCounts(state)+' Folio checks citation form only. It does not confirm that sources exist or say what they are cited for, and it does not check footnotes it doesn\'t recognize.';
+    summary.textContent=state.notes.size?scanCounts(state)+' Folio checks citation form only.':
+      'No footnotes found in this document, so there was nothing to check.'+(changes.length?' (Folio did find '+changes.length+' citation'+(changes.length===1?'':'s')+' in the main text.)':'');
     result.hidden=false;flags.hidden=!state.flags.length;
     flags.open=state.flags.length>0&&state.flags.length<=5;
     $('#flagCount').textContent='Review separately ('+state.flags.length+')';
@@ -49,7 +55,7 @@ function setupCorrection() {
     $('#selection').hidden=!changes.length;
     for(const change of changes){
       const row=document.createElement('label'),box=document.createElement('input');
-      box.type='checkbox';box.checked=true;
+      box.type='checkbox';box.checked=change.selected;
       box.onchange=()=>{change.selected=box.checked;counts();};
       const info=document.createElement('span'),context=document.createElement('small');
       context.textContent=change.where+' · '+change.type+(change.styleChange?' · '+change.styles.map(typefaceName).join(', '):'');
@@ -63,13 +69,20 @@ function setupCorrection() {
           span=document.createElement('span');last=key;
           if(c.style==='i') span.style.fontStyle='italic';
           else if(c.style==='-i') span.style.fontStyle='normal';
-          else if(c.style==='smallCaps') span.style.fontVariant='small-caps';
+          else if(c.style==='smallCaps'||c.style==='smallCaps!') {span.style.fontVariant='small-caps';if(c.style==='smallCaps!')span.style.fontStyle='normal';}
           now.append(span);
         }
         span.textContent+=c.text;
       }
-      pair.append(was,' → ',now);
+      // When only the typeface changes, say what changes instead of repeating the text.
+      if(change.before===change.after){
+        const what=({i:'Make italic: ','-i':'Make roman (not italic): ',smallCaps:'Set in small caps: ','smallCaps!':'Set in small caps: '})[change.styles[0]]||'Change typeface: ';
+        pair.append(what,now);
+      } else pair.append(was,' → ',now);
       const excerpt=document.createElement('small');excerpt.textContent=change.context;
+      excerpt.id='ctx'+changes.indexOf(change);
+      box.setAttribute('aria-label',change.where+': '+pair.textContent);
+      box.setAttribute('aria-describedby',excerpt.id);
       info.append(context,pair,excerpt);row.append(box,info);choices.append(row);
     }
     counts();
@@ -77,12 +90,13 @@ function setupCorrection() {
   function fail(e){
     meter.reset();
     summary.className='error';
-    summary.textContent='Citation processing stopped. No download. '+(e instanceof Refusal?e.message:'Check the file in Word and try a current Chrome or Edge browser.');
-    summary.scrollIntoView({block:'nearest'});
+    summary.textContent=(e instanceof Refusal?e.message:'Folio couldn’t read this file safely. Open it in Word, save a new copy as .docx, and try again. If that doesn’t help, try a current version of Chrome, Edge or Safari.');
+    summary.focus();
   }
   scan.onclick=async()=>{
     const f=file.files[0];reset();if(!f)return;
-    if(!/\.docx$/i.test(f.name)||!f.size||f.size>20*MB){summary.textContent='Choose a .docx up to 20 MiB.';return;}
+    const problem=fileProblem(f);
+    if(problem){summary.className='error';summary.textContent=problem;summary.focus();return;}
     scan.disabled=file.disabled=$('#forget').disabled=true;
     summary.textContent='You can switch windows. Keep this tab open.';
     try {
@@ -90,6 +104,7 @@ function setupCorrection() {
       state=await scanCitations(new Uint8Array(await f.arrayBuffer()),meter.step);
       present();
       await meter.step(5,'Scan complete · '+state.changes.length+' suggested fix'+(state.changes.length===1?'':'es'));
+      summary.focus();
     }
     catch(e){fail(e);}
     finally {scan.disabled=file.disabled=$('#forget').disabled=false;}
@@ -97,6 +112,7 @@ function setupCorrection() {
   apply.onclick=async()=>{
     if(!state||state.used)return;
     const n=state.changes.filter(c=>c.selected).length;
+    const picks=state.changes.map(c=>c.selected);
     result.hidden=true;file.disabled=scan.disabled=$('#forget').disabled=true;
     summary.textContent='Preparing a separate copy…';
     try {
@@ -104,12 +120,19 @@ function setupCorrection() {
       const blob=await exportCitations(state,meter.step);
       saved.download=file.files[0].name.slice(0,-5)+'-citations.docx';
       saved.href=URL.createObjectURL(blob);saved.hidden=false;
-      summary.textContent=n+' corrections applied to '+saved.download+'. Compare the copy in Word. Review notes are below.';
       await meter.step(5,'Corrected copy ready');
       saved.click();
+      // Keep the list so the user can change selections and download again.
+      const f=file.files[0];
+      state=await scanCitations(new Uint8Array(await f.arrayBuffer()));
+      state.changes.forEach((c,i)=>{if(i<picks.length)c.selected=picks[i];});
+      choices.replaceChildren();flagList.replaceChildren();present();
+      summary.textContent=n+' fix'+(n===1?' was':'es were')+' applied and saved to your Downloads folder as '+saved.download+'. Your original is unchanged. To change your choices, adjust the check boxes below and download again.';
+      summary.className='';
+      summary.focus();
     } catch(e){fail(e);}
     finally {
-      state=null;choices.replaceChildren();result.hidden=false;$('#selection').hidden=true;
+      result.hidden=!state;
       file.disabled=scan.disabled=$('#forget').disabled=false;
     }
   };
