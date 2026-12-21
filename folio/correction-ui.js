@@ -42,8 +42,8 @@ function setupCorrection() {
   $('#forget').onclick=()=>{file.value='';reset();file.focus();};
   function present(){
     const {changes,paragraphs}=state;
-    summary.textContent=state.notes.size?scanCounts(state)+' Folio checks citation form only.':
-      'No footnotes found in this document, so there was nothing to check.'+(changes.length?' (Folio did find '+changes.length+' citation'+(changes.length===1?'':'s')+' in the main text.)':'');
+    summary.textContent=state.notes.size?scanCounts(state)+' The tool checks citation form only.':
+      'No footnotes found in this document, so there was nothing to check.'+(changes.length?' (The tool did find '+changes.length+' citation'+(changes.length===1?'':'s')+' in the main text.)':'');
     result.hidden=false;flags.hidden=!state.flags.length;
     flags.open=state.flags.length>0&&state.flags.length<=5;
     $('#flagCount').textContent='Review separately ('+state.flags.length+')';
@@ -90,7 +90,7 @@ function setupCorrection() {
   function fail(e){
     meter.reset();
     summary.className='error';
-    summary.textContent=(e instanceof Refusal?e.message:'Folio couldn’t read this file safely. Open it in Word, save a new copy as .docx, and try again. If that doesn’t help, try a current version of Chrome, Edge or Safari.');
+    summary.textContent=(e instanceof Refusal?e.message:'We couldn’t read this file safely. Open it in Word, save a new copy as .docx, and try again. If that doesn’t help, try a current version of Chrome, Edge or Safari.');
     summary.focus();
   }
   scan.onclick=async()=>{

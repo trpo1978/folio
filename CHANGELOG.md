@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.10 beta (2026-12-21)
+
+- Renamed from Folio to Law Scholar's Desk. The page and messages refer to "the tool" rather than repeating the name. The web address is unchanged for now.
+- Correct citations is now the first tab; its introduction notes that the rules are drawn from The Indigo Book.
+- Added an FAQ (linked from the header) and a link to Professor Volokh's template.
+
 ## 5.10 beta (2026-12-20)
 
 - Magazines dated by month or season ("May 2022", "Fall 2021") are now recognized: article title italic, magazine name in small caps and abbreviated (Harper's Mag., Nat'l Rev.).

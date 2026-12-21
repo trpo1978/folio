@@ -1,6 +1,6 @@
-# Folio
+# Law Scholar's Desk
 
-Folio formats Word manuscripts in a law review layout based on Eugene Volokh's UCLA
+Law Scholar's Desk (formerly Folio) formats Word manuscripts in a law review layout based on Eugene Volokh's UCLA
 article template, and proposes Bluebook citation corrections. Everything runs in the
 browser: files never leave the user's computer.
 

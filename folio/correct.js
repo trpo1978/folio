@@ -530,7 +530,7 @@ function scanParagraph(p,where,fields,state,path,story) {
       state.matched++;
       if(path===NOTES)state.unknown.delete(story);
     } else if(path!==DOC&&/^\s*(?:See |Cf\.|But see |\d+ (?:U\.|F\.)|Id\. at )/.test(text)&&cue.test(text)){
-      flag('Folio didn\'t recognize this citation\'s form, so it wasn\'t checked.');
+      flag('The tool didn\'t recognize this citation\'s form, so it wasn\'t checked.');
     }
     const owners=[];
     if(hits.length) for(const run of rs) {
@@ -690,14 +690,14 @@ const typefaceName=s=>({i:'italics','-i':'roman (not italic)',smallCaps:'small c
 function scanCounts(state) {
   const plural=(n,word)=>n+' '+word+(n===1?'':'s');
   return state.changes.length+' suggested '+(state.changes.length===1?'fix':'fixes')+' and '+plural(state.flags.length,'item')+' to review. Footnotes: '+
-    state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation Folio recognizes.';
+    state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation the tool recognizes.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.10 (beta) | Citation correction log',
+  const lines=['Law Scholar’s Desk 5.10 (beta) | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Footnote numbers match the numbers in your draft.',
     'This is a partial mechanical check. Verify citations against the sources.', '',
-    state.paragraphs+' paragraphs scanned, '+state.changes.filter(c=>c.selected).length+' of '+state.changes.length+' proposals selected.',scanCounts(state),'Folio checks form only. Footnotes it doesn\'t recognize are not verified.',''];
+    state.paragraphs+' paragraphs scanned, '+state.changes.filter(c=>c.selected).length+' of '+state.changes.length+' proposals selected.',scanCounts(state),'The tool checks form only. Footnotes it doesn\'t recognize are not verified.',''];
   for(const c of state.changes) {
     lines.push((c.selected?'Selected':'Skipped')+' | '+c.where+' | '+c.type,
       'Before   '+c.before,'After    '+c.after+(c.styleChange?' ['+c.styles.map(typefaceName).join(', ')+']':''),'');

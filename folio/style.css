@@ -82,3 +82,8 @@ main .label{margin-top:32px}
 .faq details p{margin:10px 0 4px 20px}
 #faqLink{margin-left:16px;font-size:14px}@media(max-width:560px){#faqLink{margin-left:0}}
 .faq ol{margin:10px 0 4px;padding-left:22px}.faq li{margin:4px 0}
+header strong{white-space:nowrap}
+@media(max-width:560px){header strong{font-size:22px}header strong svg{width:24px;height:26px}header .beta{font-size:10px;padding:2px 6px}header div{gap:8px}#feedback,#faqLink{font-size:13px}}
+@media(max-width:400px){header strong{font-size:19px}}
+#feedback,#faqLink{white-space:nowrap}
+@media(max-width:420px){header div{height:auto;flex-wrap:wrap;padding:12px 0;row-gap:6px}}

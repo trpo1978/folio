@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Folio (beta) · Citations and manuscripts</title>
+<title>Law Scholar’s Desk (beta) · Citations and manuscripts</title>
 <style>*{box-sizing:border-box}
 body{margin:0;background:#f8f7f2;color:#183830;font:16px/1.55 system-ui,sans-serif}
 .wrap{width:min(960px,90%);margin:auto}
@@ -89,18 +89,23 @@ main .label{margin-top:32px}
 .faq details p{margin:10px 0 4px 20px}
 #faqLink{margin-left:16px;font-size:14px}@media(max-width:560px){#faqLink{margin-left:0}}
 .faq ol{margin:10px 0 4px;padding-left:22px}.faq li{margin:4px 0}
+header strong{white-space:nowrap}
+@media(max-width:560px){header strong{font-size:22px}header strong svg{width:24px;height:26px}header .beta{font-size:10px;padding:2px 6px}header div{gap:8px}#feedback,#faqLink{font-size:13px}}
+@media(max-width:400px){header strong{font-size:19px}}
+#feedback,#faqLink{white-space:nowrap}
+@media(max-width:420px){header div{height:auto;flex-wrap:wrap;padding:12px 0;row-gap:6px}}
 </style>
 
 </head>
 <body>
-<header><div class="wrap"><strong><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9Q11 4 3 5v23q8-1 15 4 7-5 15-4V5q-8-1-15 4v23M7 10q4 0 8 2m-8 3q4 0 8 2m-8 3q4 0 8 2M21 12q4-2 8-2m-8 7q4-2 8-2m-8 7q4-2 8-2"/></svg>Folio <span class="beta" title="Folio is being tested. Please check every copy in Word.">Beta</span></strong>
+<header><div class="wrap"><strong><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9Q11 4 3 5v23q8-1 15 4 7-5 15-4V5q-8-1-15 4v23M7 10q4 0 8 2m-8 3q4 0 8 2m-8 3q4 0 8 2M21 12q4-2 8-2m-8 7q4-2 8-2m-8 7q4-2 8-2"/></svg>Law Scholar’s Desk <span class="beta" title="Law Scholar’s Desk is being tested. Please check every copy in Word.">Beta</span></strong>
 <span><svg class="privacy" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> <i class="privacy">Your files stay on your computer</i><a id="faqLink" href="#faq">FAQ</a><a hidden id="feedback">Send feedback</a></span></div></header>
 <main class="wrap">
-<nav aria-label="Folio tools"><button aria-pressed="true" aria-controls="correction">Correct citations</button><button aria-pressed="false" aria-controls="manuscript">Manuscript formatter</button></nav>
+<nav aria-label="Law Scholar’s Desk tools"><button aria-pressed="true" aria-controls="correction">Correct citations</button><button aria-pressed="false" aria-controls="manuscript">Manuscript formatter</button></nav>
 <div id="manuscript" hidden>
 <p class="label">Law review manuscripts</p>
 <h1>Format your manuscript</h1>
-<p class="intro">Choose a Word draft and download a formatted copy. Folio is in beta, so please look over each copy in Word.</p>
+<p class="intro">Choose a Word draft and download a formatted copy. The tool is in beta, so please look over each copy in Word.</p>
 <div class="grid">
 <section>
 <form>
@@ -126,16 +131,16 @@ main .label{margin-top:32px}
 </aside>
 </div>
 <details><summary>What changes in my copy?</summary>
-<p><b>Tips for the best results.</b> Put the word Abstract on its own line above the abstract. If you can, use Word’s Title and Heading 1–3 styles; Folio also recognizes headings that are bold or centered, or that start with I., II., A., B. and so on.</p>
-<p><b>What Folio changes.</b> Page size, margins, fonts, type sizes, spacing and alignment, following the profile above. It does not change your wording, citations or heading numbers. To fix citations, use the Correct citations tab.</p>
-<p><b>Table of contents.</b> With the box checked, Folio adds a table of contents after the abstract (or after your name if there is no abstract) listing every heading that follows. When you open the copy, Word asks whether to update the document’s fields. Choose Yes to add page numbers. If your draft already has a table of contents, Folio leaves it alone.</p>
-<p><b>What Folio leaves alone.</b> Lists, tables, images and equations keep their own formatting, so check them in Word. Comments stay in the copy.</p>
-<p><b>Before you start.</b> Accept or reject any tracked changes first; Folio won’t format a draft that has them. Drafts with section breaks, macros or password protection aren’t supported. Your original file is never changed. Folio saves a new copy.</p></details>
+<p><b>Tips for the best results.</b> Put the word Abstract on its own line above the abstract. If you can, use Word’s Title and Heading 1–3 styles; the tool also recognizes headings that are bold or centered, or that start with I., II., A., B. and so on.</p>
+<p><b>What the tool changes.</b> Page size, margins, fonts, type sizes, spacing and alignment, following the profile above. It does not change your wording, citations or heading numbers. To fix citations, use the Correct citations tab.</p>
+<p><b>Table of contents.</b> With the box checked, the tool adds a table of contents after the abstract (or after your name if there is no abstract) listing every heading that follows. When you open the copy, Word asks whether to update the document’s fields. Choose Yes to add page numbers. If your draft already has a table of contents, the tool leaves it alone.</p>
+<p><b>What the tool leaves alone.</b> Lists, tables, images and equations keep their own formatting, so check them in Word. Comments stay in the copy.</p>
+<p><b>Before you start.</b> Accept or reject any tracked changes first; the tool won’t format a draft that has them. Drafts with section breaks, macros or password protection aren’t supported. Your original file is never changed. The tool saves a new copy.</p></details>
 </div>
 <div id="correction">
 <p class="label">Manuscript-wide review</p>
 <h1>Correct citations</h1>
-<p class="intro">Folio checks Bluebook-style law review footnotes, using citation rules drawn from <a href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html" target="_blank" rel="noopener noreferrer">The Indigo Book</a>, a free guide to Bluebook citation. Scan your manuscript, review the suggested fixes, and download a separate Word copy.</p>
+<p class="intro">The tool checks Bluebook-style law review footnotes, using citation rules drawn from <a href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html" target="_blank" rel="noopener noreferrer">The Indigo Book</a>, a free guide to Bluebook citation. Scan your manuscript, review the suggested fixes, and download a separate Word copy.</p>
 <div class="grid">
 <section>
 <label for="draft">Choose a manuscript</label>
@@ -149,7 +154,7 @@ main .label{margin-top:32px}
 <div class="tools"><button type="button" id="forget">Clear file and results</button></div>
 </section>
 <aside><h2>Law review conventions</h2>
-<p>Folio suggests fixes to signals, case names, federal and state reporters, Westlaw citations, subsequent history, page ranges, the U.S. Code, constitutions, federal rules, regulations, journals, books, newspapers, magazines, websites and blogs in your footnotes. You choose which fixes to apply. Check abbreviations and reporter parallels against your sources.</p>
+<p>The tool suggests fixes to signals, case names, federal and state reporters, Westlaw citations, subsequent history, page ranges, the U.S. Code, constitutions, federal rules, regulations, journals, books, newspapers, magazines, websites and blogs in your footnotes. You choose which fixes to apply. Check abbreviations and reporter parallels against your sources.</p>
 <p>It cannot confirm that a source exists, that a page number is right, or what <i>Id.</i> refers to. Citations it doesn’t recognize pass without comment.</p>
 </aside>
 </div>
@@ -166,27 +171,27 @@ main .label{margin-top:32px}
 <details id="flags"><summary id="flagCount">Review separately</summary><ul id="flagList"></ul></details>
 </div>
 <details><summary>How the scan works</summary>
-<p>Each suggestion has a check box. Uncheck any you don’t want, then choose Apply and download. Folio saves a corrected copy and never changes your original. Suggestions are listed by footnote number. Items under “Review separately” are possible problems Folio can’t fix on its own, such as a missing court or first page.</p>
-<p>Folio checks each citation in a footnote separately. It never edits quoted text or web addresses. Accept or reject any tracked changes first; Folio won’t scan a draft that has them. Changes in the copy are not marked as tracked changes, so use Word’s Compare feature if you want to see every edit. To format the corrected copy too, run it through the Manuscript formatter.</p>
+<p>Each suggestion has a check box. Uncheck any you don’t want, then choose Apply and download. The tool saves a corrected copy and never changes your original. Suggestions are listed by footnote number. Items under “Review separately” are possible problems the tool can’t fix on its own, such as a missing court or first page.</p>
+<p>The tool checks each citation in a footnote separately. It never edits quoted text or web addresses. Accept or reject any tracked changes first; the tool won’t scan a draft that has them. Changes in the copy are not marked as tracked changes, so use Word’s Compare feature if you want to see every edit. To format the corrected copy too, run it through the Manuscript formatter.</p>
 <p>The rules use selected conventions from The Indigo Book and Cornell LII, with separate law review typography. See <a target="_blank" rel="noopener noreferrer" href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html">The Indigo Book</a> and Cornell’s <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/">Introduction to Basic Legal Citation</a>. This is a mechanical check, with no guarantee of Bluebook compliance.</p>
 </details>
 </div>
 <section class="faq" id="faq" aria-labelledby="faqTitle" tabindex="-1">
 <h2 id="faqTitle">Frequently asked questions</h2>
-<details><summary>Will Folio change my original document?</summary>
-<p>No. Folio never touches the file you choose. It makes a new copy with the changes and downloads it, usually to your Downloads folder. Your original stays exactly as it was, so you can always go back to it.</p></details>
+<details><summary>Will this change my original document?</summary>
+<p>No. The tool never touches the file you choose. It makes a new copy with the changes and downloads it, usually to your Downloads folder. Your original stays exactly as it was, so you can always go back to it.</p></details>
 <details><summary>What is the new copy called?</summary>
 <p>The copy has your file’s name with a short ending added, such as “-formatted” or “-citations,” so you can tell it apart from your original.</p></details>
 <details><summary>Is my manuscript uploaded anywhere?</summary>
-<p>No. Everything happens in your web browser, on your own computer. Your manuscript isn’t sent to Folio, to a server or to anyone else, and you don’t need an account.</p></details>
-<details><summary>Does Folio rewrite my text?</summary>
+<p>No. Everything happens in your web browser, on your own computer. Your manuscript isn’t sent to a server or to anyone else, and you don’t need an account.</p></details>
+<details><summary>Does it rewrite my text?</summary>
 <p>No. The formatter changes only the look of the document: fonts, spacing, margins and headings. The citation checker suggests fixes, and nothing changes unless you check the box next to a fix and choose Apply and download.</p></details>
 <details><summary>Can I use both tools on the same paper?</summary>
 <p>Yes. Correct your citations first, then run the corrected copy through the Manuscript formatter.</p></details>
 <details><summary>How do I see exactly what changed?</summary>
 <p>In Word, you can use the Compare feature under the Review tab to compare your original with the new copy. Word will mark every difference.</p></details>
 <details><summary>Something looks wrong. What should I do?</summary>
-<p>Folio is in beta, so please look over each copy before you use it. If something looks off, use the Send feedback link at the top of the page and tell us what happened. It helps to attach the draft if you’re comfortable sharing it.</p></details>
+<p>The tool is in beta, so please look over each copy before you use it. If something looks off, use the Send feedback link at the top of the page and tell us what happened. It helps to attach the draft if you’re comfortable sharing it.</p></details>
 </section>
 <noscript>Enable JavaScript in this browser to format your document locally.</noscript>
 </main><script>'use strict';
@@ -332,7 +337,7 @@ async function unpack(bytes) {
   const u=i=>view.getUint16(i,true), l=i=>view.getUint32(i,true);
   const end=bytes.length-22;
   check(end>=0 && end<20*MB && l(end)===0x06054b50 && !l(end+4) && !u(end+20),
-    'Folio couldn\'t open this file. Open it in Word, choose File › Save As › Word Document (.docx), and try again.');
+    'We couldn\'t open this file. Open it in Word, choose File › Save As › Word Document (.docx), and try again.');
   let pos=l(end+16), total=0;
   const count=u(end+10), start=pos, parts=new Map(), names=new Set();
   check(count<=1500 && count===u(end+8) && pos+l(end+12)===end);
@@ -1484,7 +1489,7 @@ function scanParagraph(p,where,fields,state,path,story) {
       state.matched++;
       if(path===NOTES)state.unknown.delete(story);
     } else if(path!==DOC&&/^\s*(?:See |Cf\.|But see |\d+ (?:U\.|F\.)|Id\. at )/.test(text)&&cue.test(text)){
-      flag('Folio didn\'t recognize this citation\'s form, so it wasn\'t checked.');
+      flag('The tool didn\'t recognize this citation\'s form, so it wasn\'t checked.');
     }
     const owners=[];
     if(hits.length) for(const run of rs) {
@@ -1644,14 +1649,14 @@ const typefaceName=s=>({i:'italics','-i':'roman (not italic)',smallCaps:'small c
 function scanCounts(state) {
   const plural=(n,word)=>n+' '+word+(n===1?'':'s');
   return state.changes.length+' suggested '+(state.changes.length===1?'fix':'fixes')+' and '+plural(state.flags.length,'item')+' to review. Footnotes: '+
-    state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation Folio recognizes.';
+    state.touchedNotes+' with suggestions or items to review, '+state.cleanNotes+' with citations that look right, '+state.unrecognized+' with no citation the tool recognizes.';
 }
 function citationLog(state) {
-  const lines=['Folio 5.10 (beta) | Citation correction log',
+  const lines=['Law Scholar’s Desk 5.10 (beta) | Citation correction log',
     'Private draft excerpts. Keep this file with the corrected copy.',
     'Footnote numbers match the numbers in your draft.',
     'This is a partial mechanical check. Verify citations against the sources.', '',
-    state.paragraphs+' paragraphs scanned, '+state.changes.filter(c=>c.selected).length+' of '+state.changes.length+' proposals selected.',scanCounts(state),'Folio checks form only. Footnotes it doesn\'t recognize are not verified.',''];
+    state.paragraphs+' paragraphs scanned, '+state.changes.filter(c=>c.selected).length+' of '+state.changes.length+' proposals selected.',scanCounts(state),'The tool checks form only. Footnotes it doesn\'t recognize are not verified.',''];
   for(const c of state.changes) {
     lines.push((c.selected?'Selected':'Skipped')+' | '+c.where+' | '+c.type,
       'Before   '+c.before,'After    '+c.after+(c.styleChange?' ['+c.styles.map(typefaceName).join(', ')+']':''),'');
@@ -1728,8 +1733,8 @@ function setupCorrection() {
   $('#forget').onclick=()=>{file.value='';reset();file.focus();};
   function present(){
     const {changes,paragraphs}=state;
-    summary.textContent=state.notes.size?scanCounts(state)+' Folio checks citation form only.':
-      'No footnotes found in this document, so there was nothing to check.'+(changes.length?' (Folio did find '+changes.length+' citation'+(changes.length===1?'':'s')+' in the main text.)':'');
+    summary.textContent=state.notes.size?scanCounts(state)+' The tool checks citation form only.':
+      'No footnotes found in this document, so there was nothing to check.'+(changes.length?' (The tool did find '+changes.length+' citation'+(changes.length===1?'':'s')+' in the main text.)':'');
     result.hidden=false;flags.hidden=!state.flags.length;
     flags.open=state.flags.length>0&&state.flags.length<=5;
     $('#flagCount').textContent='Review separately ('+state.flags.length+')';
@@ -1776,7 +1781,7 @@ function setupCorrection() {
   function fail(e){
     meter.reset();
     summary.className='error';
-    summary.textContent=(e instanceof Refusal?e.message:'Folio couldn’t read this file safely. Open it in Word, save a new copy as .docx, and try again. If that doesn’t help, try a current version of Chrome, Edge or Safari.');
+    summary.textContent=(e instanceof Refusal?e.message:'We couldn’t read this file safely. Open it in Word, save a new copy as .docx, and try again. If that doesn’t help, try a current version of Chrome, Edge or Safari.');
     summary.focus();
   }
   scan.onclick=async()=>{
@@ -1857,9 +1862,9 @@ function fileProblem(f){
   if(!f) return '';
   const ext=(f.name.match(/\.([^.]+)$/)||[,''])[1].toLowerCase();
   if(ext==='doc') return 'This is an older Word file (.doc). Open it in Word, choose File › Save As › Word Document (.docx), and choose the new file here.';
-  if(ext!=='docx') return 'Folio needs a Word document (.docx)'+(ext?', and this is a .'+ext+' file':'')+'. Save your draft as .docx from Word, Pages or Google Docs, then choose it here.';
+  if(ext!=='docx') return 'This needs a Word document (.docx)'+(ext?', and this is a .'+ext+' file':'')+'. Save your draft as .docx from Word, Pages or Google Docs, then choose it here.';
   if(!f.size) return 'This file is empty. Check that you chose the right file.';
-  if(f.size>20*1048576) return 'This file is '+Math.round(f.size/1048576)+' MB, and Folio’s limit is 20 MB. Large images are the usual cause; in Word, try File › Compress Pictures, then save a copy.';
+  if(f.size>20*1048576) return 'This file is '+Math.round(f.size/1048576)+' MB, and the limit is 20 MB. Large images are the usual cause; in Word, try File › Compress Pictures, then save a copy.';
   return '';
 }
 file.onchange = () => {
@@ -1885,16 +1890,16 @@ $('#manuscript form').onsubmit = async event => {
     link.hidden = false;
     await meter.step(5,'Formatting complete');
     const toc=!r.contents?'':r.contents.added?' Table of contents added with '+r.contents.count+' headings. When Word asks to update fields, choose Yes to add page numbers.':
-      r.contents.reason==='existing'?' Your draft already has a table of contents, so Folio left it alone.':' No headings found after the abstract, so no table of contents was added.';
+      r.contents.reason==='existing'?' Your draft already has a table of contents, so it was left it alone.':' No headings found after the abstract, so no table of contents was added.';
     const n=(k,one,many)=>k+' '+(k===1?one:many);
     const found=[r.h1&&n(r.h1,'main heading','main headings'),r.h2&&n(r.h2,'subheading','subheadings'),r.h3&&n(r.h3,'third-level heading','third-level headings')].filter(Boolean);
-    message('Your formatted copy was saved to your Downloads folder as '+link.download+'. Folio found '+(found.length?found.join(', '):'no headings')+'.'+toc+
+    message('Your formatted copy was saved to your Downloads folder as '+link.download+'. It found '+(found.length?found.join(', '):'no headings')+'.'+toc+
       (r.skipped?' '+n(r.skipped,'paragraph was','paragraphs were')+' left as is (lists, tables or special formatting).':'')+' Look it over in Word before you send it.');
     link.click();
     statusBox.focus();
   } catch (error) {
     meter.reset();
-    message((error instanceof Refusal ? error.message : 'Folio couldn’t read this file safely. Open it in Word, save a new copy as .docx, and try again. If that doesn’t help, try a current version of Chrome, Edge or Safari.'),true);
+    message((error instanceof Refusal ? error.message : 'We couldn’t read this file safely. Open it in Word, save a new copy as .docx, and try again. If that doesn’t help, try a current version of Chrome, Edge or Safari.'),true);
     statusBox.focus();
   } finally {
     file.disabled = button.disabled = $('#toc').disabled = false;
@@ -1904,7 +1909,7 @@ $('#manuscript form').onsubmit = async event => {
 // Feedback goes to the address in defaults.json; the link stays hidden until one is set.
 if(profile.feedbackEmail){
   const f=$('#feedback');
-  f.href='mailto:'+profile.feedbackEmail+'?subject='+encodeURIComponent('Folio feedback')+'&body='+encodeURIComponent(
+  f.href='mailto:'+profile.feedbackEmail+'?subject='+encodeURIComponent('Law Scholar’s Desk feedback')+'&body='+encodeURIComponent(
     'What I was doing (formatting or checking citations):\n\nWhat happened:\n\nWhat I expected:\n\nBrowser and computer (for example, Chrome on a Mac):\n\nPlease don\'t attach a manuscript unless you\'re comfortable sharing it.\n');
   f.hidden=false;
 }

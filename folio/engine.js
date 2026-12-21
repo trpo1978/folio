@@ -52,7 +52,7 @@ async function unpack(bytes) {
   const u=i=>view.getUint16(i,true), l=i=>view.getUint32(i,true);
   const end=bytes.length-22;
   check(end>=0 && end<20*MB && l(end)===0x06054b50 && !l(end+4) && !u(end+20),
-    'Folio couldn\'t open this file. Open it in Word, choose File › Save As › Word Document (.docx), and try again.');
+    'We couldn\'t open this file. Open it in Word, choose File › Save As › Word Document (.docx), and try again.');
   let pos=l(end+16), total=0;
   const count=u(end+10), start=pos, parts=new Map(), names=new Set();
   check(count<=1500 && count===u(end+8) && pos+l(end+12)===end);
