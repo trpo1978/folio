@@ -73,3 +73,8 @@ main .label{margin-top:32px}
 .privacy{font-style:normal}
 @media(max-width:560px){.privacy{display:none}#feedback{margin-left:0}}
 #status:focus,#summary:focus{outline:none}
+
+.faq{border:0;border-top:1px solid #ccd3cb;border-radius:0;padding:28px 0 70px;margin-top:10px}
+.faq h2{margin:0 0 10px}
+.faq details{margin:0;padding:14px 0;border-top:0;border-bottom:1px solid #e1e6e0}
+.faq details p{margin:10px 0 4px}
