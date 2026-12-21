@@ -74,8 +74,11 @@ main .label{margin-top:32px}
 @media(max-width:560px){.privacy{display:none}#feedback{margin-left:0}}
 #status:focus,#summary:focus{outline:none}
 
-.faq{border:0;border-top:1px solid #ccd3cb;border-radius:0;padding:28px 0 70px;margin-top:10px}
-.faq h2{margin:0 0 10px}
-.faq details{margin:0;padding:14px 0;border-top:0;border-bottom:1px solid #e1e6e0}
-.faq details p{margin:10px 0 4px}
+.faq{border:1px solid #ced5cc;border-radius:12px;padding:clamp(22px,3vw,36px);margin:-30px 0 70px;scroll-margin-top:20px}
+.faq:focus{outline:none}
+.faq h2{margin:0 0 8px}
+.faq details{margin:0;padding:14px 4px;border-top:0;border-bottom:1px solid #e1e6e0}
+.faq details:last-child{border-bottom:0}
+.faq details p{margin:10px 0 4px 20px}
+#faqLink{margin-left:16px;font-size:14px}@media(max-width:560px){#faqLink{margin-left:0}}
 .faq ol{margin:10px 0 4px;padding-left:22px}.faq li{margin:4px 0}

@@ -81,17 +81,20 @@ main .label{margin-top:32px}
 @media(max-width:560px){.privacy{display:none}#feedback{margin-left:0}}
 #status:focus,#summary:focus{outline:none}
 
-.faq{border:0;border-top:1px solid #ccd3cb;border-radius:0;padding:28px 0 70px;margin-top:10px}
-.faq h2{margin:0 0 10px}
-.faq details{margin:0;padding:14px 0;border-top:0;border-bottom:1px solid #e1e6e0}
-.faq details p{margin:10px 0 4px}
+.faq{border:1px solid #ced5cc;border-radius:12px;padding:clamp(22px,3vw,36px);margin:-30px 0 70px;scroll-margin-top:20px}
+.faq:focus{outline:none}
+.faq h2{margin:0 0 8px}
+.faq details{margin:0;padding:14px 4px;border-top:0;border-bottom:1px solid #e1e6e0}
+.faq details:last-child{border-bottom:0}
+.faq details p{margin:10px 0 4px 20px}
+#faqLink{margin-left:16px;font-size:14px}@media(max-width:560px){#faqLink{margin-left:0}}
 .faq ol{margin:10px 0 4px;padding-left:22px}.faq li{margin:4px 0}
 </style>
 
 </head>
 <body>
 <header><div class="wrap"><strong><svg width="33" height="35" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9Q11 4 3 5v23q8-1 15 4 7-5 15-4V5q-8-1-15 4v23M7 10q4 0 8 2m-8 3q4 0 8 2m-8 3q4 0 8 2M21 12q4-2 8-2m-8 7q4-2 8-2m-8 7q4-2 8-2"/></svg>Folio <span class="beta" title="Folio is being tested. Please check every copy in Word.">Beta</span></strong>
-<span><svg class="privacy" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> <i class="privacy">Your files stay on your computer</i><a hidden id="feedback">Send feedback</a></span></div></header>
+<span><svg class="privacy" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 0 1 6 0v3M8 11v3"/></svg> <i class="privacy">Your files stay on your computer</i><a id="faqLink" href="#faq">FAQ</a><a hidden id="feedback">Send feedback</a></span></div></header>
 <main class="wrap">
 <nav aria-label="Folio tools"><button aria-pressed="true" aria-controls="manuscript">Manuscript formatter</button><button aria-pressed="false" aria-controls="correction">Correct citations</button></nav>
 <div id="manuscript">
@@ -168,7 +171,7 @@ main .label{margin-top:32px}
 <p>The rules use selected conventions from The Indigo Book and Cornell LII, with separate law review typography. See <a target="_blank" rel="noopener noreferrer" href="https://law.resource.org/pub/us/code/blue/indigobook-2.0.html">The Indigo Book</a> and Cornell’s <a target="_blank" rel="noopener noreferrer" href="https://www.law.cornell.edu/citation/">Introduction to Basic Legal Citation</a>. This is a mechanical check, with no guarantee of Bluebook compliance.</p>
 </details>
 </div>
-<section class="faq" aria-labelledby="faqTitle">
+<section class="faq" id="faq" aria-labelledby="faqTitle" tabindex="-1">
 <h2 id="faqTitle">Frequently asked questions</h2>
 <details><summary>Will Folio change my original document?</summary>
 <p>No. Folio never touches the file you choose. It makes a new copy with the changes and downloads it, usually to your Downloads folder. Your original stays exactly as it was, so you can always go back to it.</p></details>
